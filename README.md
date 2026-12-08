@@ -36,7 +36,7 @@ npm run dev                    # http://localhost:3000
 | `npm start` | serve the build the way production does |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | eslint |
-| `npm test` | 151 unit tests, Node's own runner |
+| `npm test` | 158 unit tests, Node's own runner |
 | `npm run test:e2e` | 174 Playwright checks against a production build |
 
 The unit tests need no browser and no network. The end-to-end suite builds

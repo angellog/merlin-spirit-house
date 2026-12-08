@@ -165,3 +165,77 @@ describe("and the pages still say what they do promise", () => {
     assert.ok(found, "the banner's refusal line has gone missing");
   });
 });
+
+/**
+ * The blog is where most strangers arrive, and it carried the same copy —
+ * plus two things the pages did not: a quoted success rate ("roughly seventy
+ * percent"), which `05-boundaries.md` forbids by name, and three posts
+ * claiming twenty-five years of practice while the rest of the site says
+ * thirteen.
+ */
+const BLOG_BANNED: [string, RegExp, string][] = [
+  [
+    "a success percentage",
+    /\b(?:roughly |about )?(?:seventy|eighty|ninety|\d{2})\s*(?:percent|per cent|%)\s*(?:of (?:cases|clients))?\b/i,
+    "05-boundaries.md forbids success percentages by name",
+  ],
+  [
+    "a years-of-practice figure that contradicts the site",
+    /\b(?:twenty-five|fifteen|twenty|thirty)\s+years\s+of\s+(?:practice|experience)\b|\bover\s+(?:twenty-five|twenty|thirty)\s+years\b/i,
+    "the site says thirteen years; a second figure makes both unbelievable",
+  ],
+  [
+    "a count of clients",
+    /\b(?:thousands|hundreds) of (?:cases|couples|clients|people (?:I|we) have)\b|\b(?:helped|reunited|brought back|healed) (?:thousands|hundreds)\b/i,
+    "no record exists that could support a count",
+  ],
+  [
+    "a result on a timescale",
+    /\b(?:cleared|resolved|results?|changes?)\s+within\s+\d+\s*(?:to\s*\d+\s*)?(?:hours|days|weeks)\b/i,
+    "time the work, never the result",
+  ],
+  [
+    "a diagnosis from a description",
+    /\byou are almost certainly (?:dealing with|cursed|under)\b|\bleave no room for doubt\b/i,
+    "nobody can know this from a description, least of all a web page",
+  ],
+];
+
+describe("and the blog does not either", () => {
+  const posts = readdirSync("content/blog")
+    .filter((f) => f.endsWith(".mdx"))
+    .map((f) => join("content/blog", f));
+
+  it("finds the posts to check", () => {
+    assert.ok(posts.length >= 8, `only found ${posts.length} posts`);
+  });
+
+  for (const [label, pattern, why] of BLOG_BANNED) {
+    it(`no post contains ${label}`, () => {
+      const offenders: string[] = [];
+      for (const post of posts) {
+        const source = readFileSync(post, "utf8");
+        for (const match of source.matchAll(new RegExp(pattern, "gi"))) {
+          if (declined(source, match.index ?? 0)) continue;
+          offenders.push(`${post}: "${match[0]}"`);
+          break;
+        }
+      }
+      assert.deepEqual(offenders, [], `${why}\n  ${offenders.join("\n  ")}`);
+    });
+  }
+
+  it("every post still names the practice's own figure, or no figure at all", () => {
+    for (const post of posts) {
+      const source = readFileSync(post, "utf8");
+      const years = [...source.matchAll(/\b(?:over\s+)?([a-z-]+|\d+)\s+years\s+(?:of\s+)?(?:practice|experience|doing this)\b/gi)];
+      for (const match of years) {
+        const figure = match[1].toLowerCase();
+        assert.ok(
+          figure === "thirteen" || figure === "13",
+          `${post} says "${match[0]}" — the site says thirteen`,
+        );
+      }
+    }
+  });
+});

@@ -395,6 +395,48 @@ cannot come back quietly.
 A grammar bug surfaced in the same pass: the service template's head read
 "What traditional healing actually are". It now agrees with the title.
 
+### The blog, which was worse
+
+The eight posts are where most strangers arrive, and they carried the same
+copy plus two things the pages did not.
+
+- **A quoted success rate.** "In the majority of cases — roughly seventy
+  percent — clients begin to see tangible results within 7 to 21 days."
+  `05-boundaries.md` forbids success percentages by name. To know one, a
+  practitioner would have to define success in advance, follow up with every
+  client including those who never came back, and count honestly against a
+  definition they could not quietly move. Nobody in this trade does that.
+- **Three posts claiming twenty-five years** of practice while every other
+  page, and `.env.example`, says thirteen. A reader who notices has no reason
+  to believe either number.
+
+Two posts were rewritten whole, because the promise was their premise rather
+than a line in them:
+
+- **"How Long Do Love Spells Take to Work?"** was a day-by-day forecast of
+  another person's behaviour — days 1–5 they think of you, 5–10 small
+  contacts, 10–21 a decisive move. It now separates what can honestly be
+  timed (the work) from what cannot (anyone's behaviour), and says why the
+  schedule version is built the way it is: every item on it is certain to
+  occur, so the page can never be wrong.
+- **"Signs Your Ex Will Come Back"** taught a grieving person to read dreams,
+  coincidences and intrusive thoughts as evidence, had a section explaining
+  why some people miss the signs, and closed by selling a spell to accelerate
+  the return. A closed loop: the practitioner is right whichever way your
+  life goes, and you keep waiting. It now answers the same search honestly —
+  those experiences are real, they are not signals, and here is why the lists
+  are built that way.
+
+The slugs are unchanged, so nothing that linked to these posts breaks.
+
+The worst single passage on the site was in the generational-curse post: a
+list of recurring family illnesses — kidney failure, heart disease, mental
+illness, infertility — under the line "If you recognize these patterns in
+your family, you are almost certainly dealing with a generational curse." It
+now says that those conditions overwhelmingly have medical and hereditary
+explanations, that those are the ones to pursue first, and to ask a doctor
+specifically about family history.
+
 ## What the page would most like next
 
 In order of how much each would improve the site:
