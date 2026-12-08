@@ -1,0 +1,211 @@
+/* Hallmark base: what the Floor already decided, plus Loom's own controls,
+ * rules, photo frame and indigo band. Imported into layer(base) so element
+ * rules sit under Tailwind's utilities instead of outranking them. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+html {
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  scroll-padding-top: calc(var(--banner-height) + var(--space-xl));
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--color-accent);
+  font-synthesis: none;
+}
+
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4 { max-width: 40ch; font-size: var(--text-lg); line-height: 1.25; }
+
+/* Hanken Grotesk 500 carries item titles and anything that must read as a
+ * label rather than a voice; Caslon never sets below 32px, where its
+ * hairlines break up. */
+h3.title-body, h4.title-body { font-family: var(--font-body); font-weight: 500; letter-spacing: 0; }
+
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+
+ul, ol { margin: 0; padding: 0; }
+
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; color: var(--color-ink-2); }
+
+.num, td.num, .figure { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* --- Loom controls ------------------------------------------------------ */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; line-height: 1.2;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  background: var(--color-accent); color: var(--color-accent-ink);
+  border: 1px solid var(--color-accent);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.btn:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.btn:active { background: var(--color-accent); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+.btn--quiet {
+  background: transparent; color: var(--color-ink);
+  border: 1px solid var(--color-rule-ink);
+}
+.btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-rule-ink); }
+.btn--quiet:active { background: var(--color-paper-3); }
+
+.link {
+  display: inline-block; font-weight: 500;
+  padding-block: var(--space-3xs);
+  border-bottom: 2px solid currentColor; text-decoration: none;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.link:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+input, textarea, select {
+  width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md);
+  background: var(--color-paper);
+  border: 1px solid var(--color-muted); border-radius: 0;
+  font-size: var(--text-md);
+}
+textarea { min-height: 120px; line-height: 1.5; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+input:disabled, textarea:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+::placeholder { color: var(--color-muted); opacity: 1; }
+
+.field-note { display: block; min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
+.field-note[data-state="error"] { color: var(--color-error); }
+
+/* --- Loom surfaces ------------------------------------------------------ */
+
+.rule { border: 0; border-top: var(--rule-hair) solid var(--color-rule); margin: 0; }
+.rule--ink { border-top: var(--rule-ink) solid var(--color-rule-ink); }
+
+.band { background: var(--color-paper-2); }
+.band--sand { background: var(--color-paper-3); }
+.band--indigo { background: var(--color-accent); color: var(--color-accent-ink); }
+.band--indigo h1, .band--indigo h2, .band--indigo h3, .band--indigo h4 { color: var(--color-accent-ink); }
+.band--indigo .lead { color: color-mix(in oklab, var(--color-accent-ink) 82%, var(--color-accent)); }
+.band--indigo .btn { background: var(--color-paper); color: var(--color-accent); border-color: var(--color-paper); }
+.band--indigo .btn:hover { background: var(--color-paper-2); border-color: var(--color-paper-2); }
+.band--indigo .link:hover { border-color: var(--color-paper); color: var(--color-paper); }
+.band--indigo :focus-visible { outline-color: var(--color-accent-ink); }
+
+.photo { margin: 0; }
+.photo img { outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.photo figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); max-width: 46ch; }
+
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); letter-spacing: 0; text-transform: none; }
+
+/* --- Photographs: Loom's treatment, natural sat=-12 con=-4 -------------- */
+[data-slot] { position: relative; overflow: hidden; background: var(--color-paper-3); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+.photo img, [data-slot] > img { filter: saturate(0.88) contrast(0.96); }
+
+/* --- Running prose ------------------------------------------------------ */
+/* Everything rendered from Sanity or MDX. The measure rides here rather than
+ * on each block, so a long article and a two-paragraph service answer are set
+ * the same way. */
+.prose-body { max-width: 66ch; }
+.prose-body > * + * { margin-top: var(--space-md); }
+.prose-body p { color: var(--color-ink-2); line-height: 1.65; }
+.prose-body h3 { margin-top: var(--space-2xl); font-size: var(--text-title); }
+.prose-body h3:first-child { margin-top: 0; }
+.prose-body h4 { margin-top: var(--space-xl); }
+.prose-body ul, .prose-body ol { padding-left: var(--space-lg); color: var(--color-ink-2); }
+.prose-body li + li { margin-top: var(--space-xs); }
+.prose-body blockquote {
+  margin: var(--space-xl) 0; padding-left: var(--space-lg);
+  border-left: var(--rule-ink) solid var(--color-accent);
+  font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.35; color: var(--color-ink);
+}
+.prose-body strong { font-weight: 500; color: var(--color-ink); }
+
+/* A genuine sequence, numbered by the list itself rather than by a label
+ * typed above each step (craft.md § 7, item 7). */
+.counted { counter-reset: step; }
+.counted > li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-md); }
+.counted > li::before {
+  content: counter(step);
+  font-family: var(--font-outlier); font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+/* --- Tables ------------------------------------------------------------- */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); letter-spacing: 0; }
+th, td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: baseline; }
+thead th { border-bottom: var(--rule-ink) solid var(--color-rule-ink); }
+
+/* The hero's copy of the conversation takes a fixed band on a desktop, so the
+ * hero is one screen and the box does not jump as answers arrive. On a phone
+ * a fixed band would push the composer under the fold, so it sizes to its
+ * content and only caps. */
+.gate-band { height: clamp(240px, 44vh, 420px); }
+@media (max-width: 60rem) { .gate-band { height: auto; max-height: 46vh; } }
+
+/* --- The one reveal ----------------------------------------------------- */
+/* Visible by default; the motion only runs where scripting has set .js, so a
+ * failed script leaves a readable page rather than a blank one (62). */
+.js [data-reveal] { opacity: 0; transform: translateY(8px); }
+.js [data-reveal][data-shown="true"] {
+  opacity: 1; transform: none;
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

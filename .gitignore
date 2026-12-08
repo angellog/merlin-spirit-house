@@ -43,3 +43,13 @@ next-env.d.ts
 
 # cPanel deploy bundle (build artifact; exceeds GitHub file size limit)
 dist-cpanel.zip
+
+# Hallmark's working files. The design record that matters is the stamp at
+# the top of src/app/globals.css and docs/redesign-handoff.md; before.json
+# and the screenshots are 23MB of run artefacts.
+.hallmark/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
