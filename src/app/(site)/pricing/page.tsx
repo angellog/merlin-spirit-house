@@ -101,11 +101,11 @@ export default function PricingPage() {
                   <div className="lg:col-span-4">
                     <dt className="title-body mb-2">{tier.name}</dt>
                     <p
-                      className={
+                      className={`font-display tabular-nums leading-none text-ink ${
                         free
-                          ? "font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-none text-ink"
-                          : "num text-lg font-medium text-ink"
-                      }
+                          ? "text-[clamp(2.25rem,5vw,3.5rem)]"
+                          : "text-[clamp(1.5rem,2.6vw,2.25rem)]"
+                      }`}
                     >
                       {tier.price}
                     </p>
@@ -114,7 +114,10 @@ export default function PricingPage() {
                     <p className="mb-4 max-w-[52ch] text-ink-2">{detail?.what}</p>
                     <ul className="border-t border-rule">
                       {detail?.includes.map((line) => (
-                        <li key={line} className="border-b border-rule py-2 text-ink-2">
+                        <li
+                          key={line}
+                          className="border-b border-rule py-2 text-ink-2 last:border-b-0"
+                        >
                           {line}
                         </li>
                       ))}

@@ -122,14 +122,16 @@ export default function ConsultationPage() {
       </section>
 
       <section className="py-[var(--section-gap-s)]">
-        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">What happens after you send it</h2>
-          <ol className="counted border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
+        <div className="container">
+          <h2 className="mb-10 max-w-[16ch]">What happens after you send it</h2>
+          <ol className="counted border-t-2 border-rule-ink">
             {STAGES.map(([title, body]) => (
-              <li key={title} className="border-b border-rule py-5">
-                <div>
-                  <p className="mb-1 font-medium text-ink">{title}</p>
-                  <p className="max-w-[52ch] text-ink-2">{body}</p>
+              <li key={title} className="border-b border-rule py-6">
+                <div className="grid gap-x-8 gap-y-1 lg:grid-cols-12">
+                  <p className="font-medium text-ink lg:col-span-4">{title}</p>
+                  <p className="max-w-[56ch] text-ink-2 lg:col-span-7 lg:col-start-6">
+                    {body}
+                  </p>
                 </div>
               </li>
             ))}
@@ -139,7 +141,7 @@ export default function ConsultationPage() {
 
       <section className="border-y border-rule bg-paper-2 py-[var(--section-gap-s)]">
         <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">What you get out of it</h2>
+          <h2 className="lg:col-span-5">What you are told, and what you are not</h2>
           <ul className="border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
             {LEARN.map((item) => (
               <li key={item} className="border-b border-rule py-4 text-ink">
@@ -151,10 +153,10 @@ export default function ConsultationPage() {
       </section>
 
       <section className="py-[var(--section-gap-s)]">
-        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">What is kept private</h2>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <dl className="border-t-2 border-rule-ink">
+        <div className="container">
+          <h2 className="mb-10 max-w-[16ch]">Who reads it, and who does not</h2>
+          <div>
+            <dl className="grid gap-x-8 border-t-2 border-rule-ink sm:grid-cols-2">
               <div className="border-b border-rule py-4">
                 <dt className="mb-1 font-medium text-ink">Who reads it</dt>
                 <dd className="max-w-[52ch] text-ink-2">

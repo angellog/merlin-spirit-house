@@ -33,7 +33,7 @@ npm run dev                    # http://localhost:3000
 |---|---|
 | `npm run dev` | development server |
 | `npm run build` | production build, then the sitemap |
-| `npm start` | serve the build |
+| `npm start` | serve the build the way production does |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | eslint |
 | `npm test` | 116 unit tests, Node's own runner |
@@ -43,6 +43,13 @@ The unit tests need no browser and no network. The end-to-end suite builds
 the site and drives it at desktop and phone sizes; it is the only place the
 safeguarding behaviour is checked in a real browser, so run it before any
 release. `.github/workflows/ci.yml` runs all five on every pull request.
+
+`npm start` runs `scripts/serve-standalone.sh`, not `next start`. The build
+sets `output: "standalone"`, and `next start` refuses to serve that tree — it
+warns and then returns 500 for every CSS and JS chunk, so the site comes up as
+unstyled HTML. The script copies `.next/static` and `public/` into
+`.next/standalone/` and runs the server Next generated there, which is exactly
+what the host runs. Serve the build any other way at your own risk.
 
 ## Layout
 

@@ -75,6 +75,11 @@ npm run test:e2e           # 66 Playwright checks against the built site
 `.github/workflows/ci.yml` runs all of that on every pull request, so a red
 tick on GitHub means one of them failed before you got to it.
 
+To serve a build locally the way the host does, run `npm start`. It calls
+`scripts/serve-standalone.sh`. Do not reach for `next start`: with
+`output: "standalone"` it warns and then 500s on every chunk, and the site
+renders as unstyled HTML — which looks like a CSS bug and is not one.
+
 For cPanel, `scripts/package-cpanel.sh` and `CPANEL-LAUNCH.md` describe the
 standalone bundle. `next.config.ts` already sets `output: "standalone"` and
 `trailingSlash: true`; every internal link in the site uses the

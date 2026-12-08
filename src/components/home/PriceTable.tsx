@@ -29,7 +29,7 @@ export default function PriceTable() {
           </p>
         </div>
 
-        <table>
+        <table className="table--stack">
           <caption className="visually-hidden">
             What each tier of work costs, in {pricing.currency}
           </caption>
@@ -47,17 +47,23 @@ export default function PriceTable() {
               const free = tier.price.toLowerCase() === "free";
               return (
                 <tr key={tier.name}>
-                  <th scope="row" className="pr-6 font-medium text-ink">
+                  <th scope="row" className="cell-name pr-6 font-medium text-ink">
                     {tier.name}
                   </th>
-                  <td className="pr-6 text-ink-2">{WHAT[tier.name] ?? ""}</td>
-                  <td className="whitespace-nowrap text-right align-baseline">
+                  <td className="cell-what pr-6 text-ink-2">
+                    {WHAT[tier.name] ?? ""}
+                  </td>
+                  <td className="cell-price whitespace-nowrap text-right align-baseline">
+                    {/* One face for four figures that compare in a row: the
+                        display serif, tabular, the free one a step larger
+                        because it is the offer. Three in mono beside one in
+                        Caslon read as two type systems. */}
                     <span
-                      className={
+                      className={`font-display tabular-nums leading-none text-ink ${
                         free
-                          ? "font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none text-ink"
-                          : "num font-medium text-ink"
-                      }
+                          ? "text-[clamp(1.75rem,3vw,2.75rem)]"
+                          : "text-[clamp(1.25rem,1.8vw,1.75rem)]"
+                      }`}
                     >
                       {tier.price}
                     </span>

@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Conversational FAQ",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Counter (/, /consultation/), Ledge (/<service>/, /about/), Banner (the rest)",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "photographs, the practice own 3, no library picks",
+  "photos": [],
+  "entry": "the gate, open and asking, as the hero visual",
+  "fingerprint": "counter-split-index-table-scale-band-statement-close",
+  "sections": [
+   "Counter hero",
+   "Split with photograph",
+   "Index of eight services",
+   "Price table",
+   "Time as a ruled scale",
+   "Indigo band of limits",
+   "Statement",
+   "Close with photograph"
+  ],
+  "signature": "the practice own five qualifying questions, asked in the hero before anyone is handed a phone number",
+  "waived": [
+   "44a",
+   "44c"
+  ],
+  "prompt": "a traditional spiritual healer in Kampala who takes private consultations from people in Britain, Ireland and western Europe",
+  "date": "2026-12-08"
+ }
+]

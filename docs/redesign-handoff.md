@@ -78,7 +78,8 @@ phone number.
 - **Imagery** · photographs, the practice's own 3. No library photographs
   were used, so the footer carries no credit line.
 - **Sweep** · Floor 0 FAIL · Reflex 0 · 3 waived (44a, 44c, and 2b removed
-  when the last gradient went) · 1 dismissed (23) · finish review below.
+  when the last gradient went) · 1 dismissed (23) · finish review: `fix`,
+  eight findings, all eight taken (below).
 
 ## Copy changed, line by line
 
@@ -195,6 +196,65 @@ That test is the check that binds; the static comparison is not.
 
 Everything else the record flagged is recorded in the stamp at the top of
 `src/app/globals.css` with its reason.
+
+## The finish review
+
+Hallmark's last gate is a critique read in fresh context, by someone who did
+not make the thing. It came back `fix`, with eight findings. All eight were
+taken; none was waived.
+
+1. **The dock sat on top of the hero's own Send button.** The floating
+   WhatsApp dock and the inline gate were both on screen at 375px, and the
+   dock covered the control the gate had just asked you to press. Fixed in
+   `GateProvider.registerInline`: an IntersectionObserver watches the inline
+   gate, and `GateDock` renders nothing while it is on screen. Verified in a
+   browser — dock count 0 with the gate in view, 2 after scrolling to y=3000.
+2. **One composition, repeated.** Head-left, body-right ran down the whole
+   service template. "Who writes about {service}" and the consultation page's
+   two middle sections are now full-width head over a two-column body.
+3. **The statement was set too narrow**, so it read as a caption rather than
+   a statement. `max-w-[34ch]`, `clamp(2rem, 5.5vw, 4rem)`, section-gap
+   padding.
+4. **The Ledge hero left 380px of nothing at 375px.** Its `min-height` was
+   unconditional; it now applies from 64rem up only.
+5. **The gate panel was a box with a hole in it** at its resting height.
+   44vh → 34vh.
+6. **Service rows did not look clickable.** A resting 2px rule under the name
+   now says they are.
+7. **Two type systems in the prices** — some figures in Caslon, some in
+   Hanken. All four are Caslon with tabular figures now, and "Free" is a step
+   larger than the rest.
+8. **Six section heads that could have sat on any site.** Rewritten from the
+   service and the page: "What love spells actually are", "From your first
+   message to the work", "What the weeks after look like".
+
+The reviewer also noted the hero no longer named the practitioner. The lead
+now reads "Five questions, then WhatsApp with Prof. Ndaula."
+
+Two things were found in the same pass that the reviewer did not raise:
+
+- **The price table was unreadable at 375px** — three columns in 355px, rows
+  340px tall. `.table--stack` drops the header to screen-reader-only below
+  48rem and lays each row out as name and price on one line with the
+  description full-width beneath. The table went from 690px tall to 491px.
+- **`npm start` did not serve the real site.** `next start` does not work with
+  `output: "standalone"` in Next 16: it warns, then 500s on every chunk, so
+  the page came up as unstyled HTML. This mattered more than it sounds —
+  every screenshot taken against it, and anyone following the README, would
+  have been looking at a site with no CSS and concluded the stylesheet was
+  broken. `scripts/serve-standalone.sh` now assembles the tree the way the
+  host does, and `npm start` and Playwright's `webServer` both use it.
+
+### What the review said not to touch
+
+The two things it named as the design's argument, and warned against diluting
+in any later pass:
+
+- **The gate standing in the hero, where a price and a WhatsApp button
+  normally go.** It is the slowest thing on the page and it is the point.
+- **The plainness of the refusal copy.** "The first conversation is free, and
+  nothing is promised in it" is doing more work than any testimonial on the
+  site. It should not be warmed up.
 
 ## What the page would most like next
 

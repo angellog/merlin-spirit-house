@@ -44,10 +44,10 @@ next-env.d.ts
 # cPanel deploy bundle (build artifact; exceeds GitHub file size limit)
 dist-cpanel.zip
 
-# Hallmark's working files. The design record that matters is the stamp at
-# the top of src/app/globals.css and docs/redesign-handoff.md; before.json
-# and the screenshots are 23MB of run artefacts.
-.hallmark/
+# Hallmark ships its own .hallmark/.gitignore, which already excludes the
+# 23MB of run artefacts (screenshots, before.json, compare.html) and keeps
+# log.json, the rotation record the next build reads. Both of those files
+# are tracked so a fresh clone inherits the rules.
 
 # Playwright
 /test-results/

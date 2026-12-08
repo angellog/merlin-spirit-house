@@ -27,7 +27,10 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "npx next start -p 3100",
+        // The real deployment path: next start does not work with
+        // output:"standalone", so testing against it would test a site with
+        // no stylesheet.
+        command: "PORT=3100 bash scripts/serve-standalone.sh",
         url: "http://127.0.0.1:3100",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

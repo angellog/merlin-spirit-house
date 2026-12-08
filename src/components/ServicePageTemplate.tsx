@@ -144,10 +144,10 @@ export default function ServicePageTemplate({
       <JsonLd data={faqSchema} />
 
       {/* Ledge: the field above, the head resting at its base. */}
-      <section
-        className="flex flex-col justify-end border-b-2 border-rule-ink bg-paper-2 pb-14 pt-[clamp(5rem,18vh,11rem)]"
-        style={{ minHeight: "calc(100svh - 7.5rem)" }}
-      >
+      {/* Ledge: a tall field with the head resting at its base. The field is
+          a desktop composition; on a phone it is 380px of nothing before the
+          first word, so the minimum height only applies from 64rem up. */}
+      <section className="ledge flex flex-col justify-end border-b-2 border-rule-ink bg-paper-2 pb-14 pt-[var(--space-3xl)] lg:pt-[clamp(5rem,18vh,11rem)]">
         <div className="container grid items-end gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h1 className="mb-5">{seoH1}</h1>
@@ -172,7 +172,7 @@ export default function ServicePageTemplate({
             {leadParagraph}
           </p>
           <div className="grid gap-x-8 gap-y-8 border-t-2 border-rule-ink pt-10 lg:grid-cols-12">
-            <h2 className="lg:col-span-5">What this work is</h2>
+            <h2 className="lg:col-span-5">What {title.toLowerCase()} actually are</h2>
             <div className="prose-body lg:col-span-6 lg:col-start-7">
               <PortableTextRenderer value={whatIsSection} />
             </div>
@@ -181,11 +181,16 @@ export default function ServicePageTemplate({
       </section>
 
       <section className="border-y border-rule bg-paper-2 py-[var(--section-gap-s)]">
-        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">Who writes about this</h2>
-          <ul className="border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
+        <div className="container">
+          <h2 className="mb-10 max-w-[18ch]">
+            Who writes about {title.toLowerCase()}
+          </h2>
+          <ul className="grid gap-x-8 border-t-2 border-rule-ink sm:grid-cols-2">
             {whoNeedsSection.map((item) => (
-              <li key={item} className="border-b border-rule py-4 text-ink">
+              <li
+                key={item}
+                className="border-b border-rule py-5 text-lg text-ink"
+              >
                 {item}
               </li>
             ))}
@@ -195,7 +200,7 @@ export default function ServicePageTemplate({
 
       <section className="py-[var(--section-gap-s)]">
         <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">How it actually goes</h2>
+          <h2 className="lg:col-span-5">From your first message to the work</h2>
           <ol className="counted border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
             {processSteps.map((step) => (
               <li key={step} className="border-b border-rule py-5 text-ink">
@@ -209,7 +214,7 @@ export default function ServicePageTemplate({
       <section className="border-t border-rule py-[var(--section-gap-s)]">
         <div className="container grid items-start gap-x-8 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="mb-6">What to expect</h2>
+            <h2 className="mb-6">What the weeks after look like</h2>
             <div className="prose-body">
               <PortableTextRenderer value={whatToExpect} />
             </div>
@@ -276,7 +281,7 @@ export default function ServicePageTemplate({
 
       <section className="py-[var(--section-gap-s)]">
         <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
-          <h2 className="lg:col-span-5">Questions people ask</h2>
+          <h2 className="lg:col-span-5">What people ask about {title.toLowerCase()}</h2>
           <div className="border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
             {faqItems.map((item) => (
               <details key={item.question} className="group border-b border-rule">

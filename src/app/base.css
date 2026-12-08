@@ -186,8 +186,32 @@ thead th { border-bottom: var(--rule-ink) solid var(--color-rule-ink); }
  * hero is one screen and the box does not jump as answers arrive. On a phone
  * a fixed band would push the composer under the fold, so it sizes to its
  * content and only caps. */
-.gate-band { height: clamp(240px, 44vh, 420px); }
+.gate-band { height: clamp(200px, 34vh, 340px); }
 @media (max-width: 60rem) { .gate-band { height: auto; max-height: 46vh; } }
+
+/* The Ledge posture's tall field, from 64rem up only. */
+@media (min-width: 64rem) { .ledge { min-height: calc(100svh - 7.5rem); } }
+
+/* A table restacks on a phone rather than squeezing its middle column into
+ * a five-line sliver: the row's name and its price stay on one line, and the
+ * description runs full width beneath them (craft.md § 9, F25). */
+@media (max-width: 48rem) {
+  .table--stack thead {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .table--stack tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2xs) var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .table--stack th, .table--stack td { padding: 0; border: 0; }
+  .table--stack .cell-price { grid-column: 2; grid-row: 1; text-align: right; }
+  .table--stack .cell-what { grid-column: 1 / -1; }
+}
 
 /* --- The one reveal ----------------------------------------------------- */
 /* Visible by default; the motion only runs where scripting has set .js, so a

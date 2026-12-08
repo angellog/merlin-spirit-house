@@ -54,10 +54,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={personSchema} />
 
-      <section
-        className="flex flex-col justify-end border-b-2 border-rule-ink bg-paper-2 pb-14 pt-[clamp(5rem,18vh,11rem)]"
-        style={{ minHeight: "calc(100svh - 7.5rem)" }}
-      >
+      <section className="ledge flex flex-col justify-end border-b-2 border-rule-ink bg-paper-2 pb-14 pt-[var(--space-3xl)] lg:pt-[clamp(5rem,18vh,11rem)]">
         <div className="container grid items-end gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h1 className="mb-5">

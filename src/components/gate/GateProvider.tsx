@@ -137,9 +137,20 @@ export default function GateProvider({
     if (state.turn > 0 || state.status !== "asking") writeDraft(state);
   }, [state]);
 
+  // Two doors to the same conversation must never be open at once: the dock
+  // is a fixed tab in the same corner as the inline composer's own Send
+  // button, and it was landing on top of it. It hides while the inline gate
+  // is on screen and comes back once the visitor has scrolled past it.
   const registerInline = useCallback((node: HTMLElement | null) => {
     inlineRef.current = node;
-    setInlineActive(Boolean(node));
+    setInlineActive(false);
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInlineActive(entry.isIntersecting),
+      { rootMargin: "-80px 0px -80px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   const open = useCallback(

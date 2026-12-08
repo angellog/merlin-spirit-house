@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="lg:col-span-5">
           <h1 className="mb-5">A conversation before a price</h1>
           <p className="lead mb-7">
-            Five questions, then WhatsApp. Neither costs anything.
+            Five questions, then WhatsApp with Prof. Ndaula.
           </p>
           <Link href="/pricing/" className="link">
             See what the work costs

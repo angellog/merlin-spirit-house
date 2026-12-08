@@ -27,8 +27,11 @@ export default function WorkIndex() {
                 href={service.path}
                 className="group grid gap-x-8 gap-y-1 py-5 transition-colors duration-150 hover:bg-paper-3 lg:grid-cols-12"
               >
+                {/* A resting rule under the name, so a row reads as a way
+                    in rather than as another table of facts; it turns indigo
+                    on hover. */}
                 <h3 className="title-body self-baseline lg:col-span-4">
-                  <span className="border-b-2 border-transparent transition-colors duration-150 group-hover:border-accent">
+                  <span className="border-b-2 border-rule-ink transition-colors duration-150 group-hover:border-accent">
                     {service.name}
                   </span>
                 </h3>

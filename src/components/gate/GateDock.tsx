@@ -11,8 +11,9 @@ import { useGate } from "./GateProvider";
  * live-chat widget. One affordance, one action, no animation.
  */
 export default function GateDock() {
-  const { open, panelOpen, state } = useGate();
-  if (panelOpen) return null;
+  const { open, panelOpen, state, inlineActive } = useGate();
+  // Nothing to dock to while the conversation is already on screen.
+  if (panelOpen || inlineActive) return null;
 
   const resuming = state.turn > 0 && state.status === "asking";
 
