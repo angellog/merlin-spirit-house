@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 
-// faq/page.tsx is a client component (it owns the accordion state), and a
-// client component cannot export `metadata`. Declaring it on the route's
-// layout is the idiomatic way to give such a page a title, description and
-// canonical without splitting the component apart.
+// faq/page.tsx renders a <details> list and needs no client state, but the
+// metadata stays here so the route keeps one place to edit its title,
+// description and canonical.
 
 const clientName = process.env.NEXT_PUBLIC_CLIENT_NAME || "Ndaula";
 const clientTitle = process.env.NEXT_PUBLIC_CLIENT_TITLE || "Prof.";
 
 export const metadata: Metadata = {
-  title: `Frequently Asked Questions — Spells, Healing & Consultations`,
-  description: `Straight answers about voodoo spells, love spells, curse removal, timescales, confidentiality and pricing, from ${clientTitle} ${clientName}. Free consultation available 24/7.`,
+  title: "Questions people ask",
+  description: `Twenty questions people actually ask ${clientTitle} ${clientName}, about spells, healing, timescales, confidentiality and cost, answered without a guarantee attached to any of them.`,
   keywords: [
     "do voodoo spells work",
     "how long do love spells take",
@@ -19,11 +18,12 @@ export const metadata: Metadata = {
     "curse removal questions",
   ],
   openGraph: {
-    title: `Frequently Asked Questions | ${clientTitle} ${clientName}`,
-    description: `Straight answers about spells, healing, timescales, confidentiality and pricing.`,
-    url: `/faq/`,
+    title: `Questions people ask ${clientTitle} ${clientName}`,
+    description:
+      "Straight answers about spells, healing, timescales, confidentiality and cost.",
+    url: "/faq/",
   },
-  alternates: { canonical: `/faq/` },
+  alternates: { canonical: "/faq/" },
 };
 
 export default function FaqLayout({

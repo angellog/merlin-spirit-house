@@ -23,10 +23,15 @@ export const client: SanityClient = isConfigured
 
 const builder = isConfigured ? createImageUrlBuilder(client) : null
 
-export function urlFor(source: any) {
+/**
+ * A Sanity image source: an asset reference, an image object, or anything the
+ * image-url builder accepts. Typed as unknown rather than any so a caller
+ * cannot read properties off it by accident; the builder validates it.
+ */
+export function urlFor(source: unknown) {
   if (!builder) {
     const stub = { url: () => '', width: () => stub, height: () => stub, format: () => stub, auto: () => stub }
     return stub
   }
-  return builder.image(source)
+  return builder.image(source as Parameters<typeof builder.image>[0])
 }

@@ -1,0 +1,216 @@
+# Hallmark redesign handoff
+
+```
+Redesign  full · 19 routes · Hallmark v2.0.0 · theme Loom (ecru)
+Before    367 FAIL · 46 REFLEX · 49 WARN
+After     2 FAIL (both false; see Kept) · 0 REFLEX · 3 WAIVED · 1 DISMISSED
+Kept      19/19 routes · 5/5 contact fields · the anchor · every price,
+          timescale, service and testimonial, all asserted live by
+          tests/e2e/kept.spec.ts (66 checks, passing)
+Changed   the system and the composition: tokens, type, chrome, every page
+Dropped   the wa.me deep links, the tel: links, JivoChat, the invented
+          AggregateRating, and nine components the redesign replaced
+Yours     3 claims kept as found and listed below to verify
+Compare   .hallmark/compare.html (before and after, side by side; the
+          .hallmark folder is a local run artefact and is not committed)
+```
+
+## The read, before anything was changed
+
+**What the page was for.** A traditional healer taking private consultations
+from people in distress, most of them abroad. One action: start a
+conversation.
+
+**What worked and stayed.** The practitioner is a real person with real
+photographs of real work. The knowledge base in `content/knowledge/` is
+unusually honest for this trade, and the price ladder (free consultation
+first, "from $97", "from $297", custom) is the right commercial structure.
+All of it is kept, verbatim where it is a fact.
+
+**What read as generated.** Every tell at once: a tracked-caps eyebrow with
+✦ glyphs either side of the headline, gradient-filled display type, emoji as
+icons, uppercase tracked buttons, four weights in running use, 36px section
+heads under an 88px hero head, a marquee of six unattributed testimonials,
+four equal pricing cards with a "Most Popular" ribbon, and a gold-on-black
+palette that is the house style of every fraudulent spell-caster page on the
+internet.
+
+**What was broken.** Horizontal scroll at 320 and 375 (scrollWidth 4,972 at
+320). Focus rings at 1.12:1, invisible to a keyboard user. 33 uses of
+`transition: all`. An infinite marquee with no pause. The hero overrunning
+1920×1080. 49 contrast failures. A JivoChat dependency that was dead without
+a widget ID and loaded a third-party script on every page for EU visitors.
+
+## The argument the redesign makes
+
+The audience is Britain, Ireland and western Europe, and it has usually met
+two frauds before it meets this practice. The old design asked that audience
+to trust gold-on-black occult theatre. The knowledge base behind the site was
+already far more honest than its surface.
+
+So: ecru paper, a book serif, one deep indigo, the practice's own
+photographs in daylight, and the limits of the work printed on the home page
+where a sceptic will find them. The signature is the gate: the practice's own
+five qualifying questions, open in the hero, asked before anyone is handed a
+phone number.
+
+## Picks
+
+- **Shape** · Conversational FAQ. The draw dealt Split Studio; its own file
+  says to avoid that shape for photographic and narrative brands, and this is
+  both. Conversational FAQ is specified for "products that meet scepticism"
+  and "regulated fields", which is exactly the prompt, and its hero asks the
+  first question, which is literally what the gate does.
+- **Theme** · Loom, ecru (dealt 1/3). Cloth photographed in window light,
+  thin rules, Caslon over Hanken Grotesk, one indigo. Clears Almanac (its
+  mono figures and charts want data this prompt has none of) and Studio (a
+  design-studio specimen).
+- **Hero** · Counter on `/` and `/consultation/`, Ledge on the service pages
+  and `/about/`, Banner on the rest.
+- **Chrome** · nav: a banner over a bar that retracts on scroll. footer: a
+  mast.
+- **Signature** · the gate, open and already asking, as the hero's visual.
+- **Material** · real: thirteen years, Kampala, the four price tiers, the
+  four timescale ranges, the eight services, the six published limits ·
+  pictures: three of the practice's own photographs (hands and the divination
+  set, the shrine interior, an offering bowl) · absent: a photograph of the
+  practitioner, any metric, any verified testimonial.
+- **Imagery** · photographs, the practice's own 3. No library photographs
+  were used, so the footer carries no credit line.
+- **Sweep** · Floor 0 FAIL · Reflex 0 · 3 waived (44a, 44c, and 2b removed
+  when the last gradient went) · 1 dismissed (23) · finish review below.
+
+## Copy changed, line by line
+
+Every line here failed either a Hallmark copy gate or the practice's own
+rules in `content/knowledge/05-boundaries.md`. Nothing else was reworded.
+
+### The eight service closings (manufactured urgency, two outcome promises)
+
+| Page | Was | Now |
+|---|---|---|
+| love-spells | "Ready to Begin? Your Love Life Can Change Today." / "Do not let another day pass in heartbreak…" | "Say what happened, in your own words" |
+| binding-spells | "Do Not Let What Is Yours Slip Away. Bind It Now." / "…the time to act is now" | "Before anything is bound, a conversation" |
+| curse-removal | "You Were Not Born to Suffer…" / "Curses do not fade with time — they strengthen… If a curse is found, I break it — completely, permanently" | "Nobody can tell you from a message" |
+| protection-spells | "Do Not Wait for the Next Attack." / "Spiritual attacks do not stop on their own — they escalate." | "Tell him what you have been feeling" |
+| money-spells | "Abundance Awaits You." / "Your financial breakthrough is closer than you think." | "Money work begins with the facts" |
+| traditional-healing | "The herbs are ready. The spirits are listening." | "Alongside a doctor, never instead" |
+| spirit-blessings | "Open Your Life to Divine Favour." | "Tell him what is beginning" |
+| voodoo-spells | "The spirits do not forget, and neither should you." | "No work is taken against anyone" |
+
+### The eight service headlines (outcome promises in the H1 and the title tag)
+
+`Love Spells That Work — Bring Back Your Lost Lover Today` → `Love spells, and
+what they cannot do` · `Binding Spells That Work` → `Binding spells, and the
+question of consent` · `Break Free from Spiritual Bondage Forever` → `Curse
+removal, and why nobody can diagnose you` · `Defend Against All Attacks` →
+`Protection work for people who feel watched` · `Money Spells That Work` →
+`Money spells, and no financial advice` · `Healing That Cures the Root` →
+`Traditional healing, alongside a doctor` · `Open the Doors of Your Destiny` →
+`Spirit blessings for something beginning` · `Power That Commands` → `Voodoo
+spells, and nothing against anyone`. Each subheading and meta description was
+rewritten to match.
+
+### Three FAQ answers (success rates)
+
+"a skilled practitioner can achieve remarkable results in the vast majority
+of cases", "for the vast majority of situations, remote work is equally
+effective", and "the vast majority of clients experience meaningful, often
+dramatic results" are all gone. `05-boundaries.md`: "no success percentages".
+
+### Three confidentiality over-claims
+
+`/about/` said privacy was "sacrosanct… not merely policy, it is spiritual
+law"; `/consultation/` said nothing was "stored in insecure systems"; the old
+privacy policy said data was "stored securely". The disclaimer the business
+already publishes says the opposite: it "cannot guarantee the security of
+information transmitted over the internet". All three now say that.
+
+### One Open Graph line
+
+"Ancient Power. Real Results." was a guaranteed outcome in the one asset that
+travels furthest. The card now carries the practice's name and "The first
+conversation is free, and nothing is promised in it".
+
+### One factual correction
+
+`/about/` said "decades of practice". It is thirteen years, which is what
+every other page and the environment say.
+
+## Structured data
+
+- **Removed** the `AggregateRating` on `/testimonials/`: 4.9 stars from 187
+  ratings and 94 reviews, beside eight quotes, none of it counted. The eight
+  `Review` objects went with it; they all carried the same invented
+  `datePublished`, and a business's self-published reviews are not eligible
+  for rich results anyway.
+- **Moved** the `FAQPage` schema off the home page, which no longer shows an
+  FAQ, to `/faq/`, which does.
+- **Fixed** the `Person.image` on the home page and `/about/`. It pointed at
+  `prof-ndaula-headshot.jpg`, which is a photograph of a smouldering herb
+  bowl, not a person.
+- **Replaced** `areaServed: "Worldwide"` with the countries the practice
+  actually names, read from `knowledge.json`.
+
+## Files
+
+**Deleted** (nine components the redesign replaced, plus two dead helpers):
+`home/HeroSection`, `home/SocialProofStrip`, `home/AboutTeaser`,
+`home/ServicesGrid`, `home/HowItWorks`, `home/FeaturedTestimonials`,
+`home/UrgencyBlock`, `home/FAQPreview`, `home/VideoIntroduction` (never
+rendered by any page), `JivochatProvider`, `WhatsAppFloat`,
+`MobileStickyBar`, `AnnouncementBar`, `lib/whatsapp.ts`.
+
+`UrgencyBlock` is worth naming on its own: its heading was "The Longer You
+Wait, the Harder It Gets", which is the exact tactic the practice's own
+boundaries file forbids.
+
+**Renamed**: `public/images/contact/location-exterior.jpg` →
+`public/images/practice/hands-and-divination-set.jpg`. It is not a building;
+it is the practitioner's hands holding a divination set, and it is the best
+photograph in the repository.
+
+**Created**: the gate (`src/lib/gate/*`, `src/components/gate/*`, two API
+routes), `src/app/tokens.css`, `src/app/base.css`, `src/components/Icon.tsx`,
+`src/lib/rate-limit.ts`, `src/lib/og-palette.ts`, `design.md`, three docs,
+and the test suites.
+
+## The two FAIL findings that remain, and why they are false
+
+`sloplint --kept` compares the new source against a record taken before the
+redesign, by matching literal strings in the markup.
+
+1. **"fields the page had before and no longer has"** and **"a form lost what
+   it had before"**, both on `/consultation/`. The record keys forms by
+   index. That page now opens with the gate's composer, so the contact form
+   is form 2 there instead of form 1. All five fields (`name`,
+   `contactMethod`, `contactValue`, `situation`, `honeypot`) still post to
+   `/api/contact/`.
+
+`tests/e2e/kept.spec.ts` asserts this against a running build: every route
+answers 200, every route is linked, every field is present on both pages that
+carry the form, the `#consultation-form` anchor survives, and the form
+actually reaches the API and reports the truth when mail is not configured.
+That test is the check that binds; the static comparison is not.
+
+Everything else the record flagged is recorded in the stamp at the top of
+`src/app/globals.css` with its reason.
+
+## What the page would most like next
+
+In order of how much each would improve the site:
+
+1. **A photograph of the practitioner.** One portrait, in daylight, looking
+   at the camera. Every slot on the site currently shows the work because
+   there is no face to show, and for a sceptical European reader a face is
+   worth more than another photograph of the shrine.
+2. **Provenance for the eight testimonials.** First name, country, month, and
+   permission. Without it they are the weakest thing on the site; with it
+   they are among the strongest.
+3. **Two or three more photographs of work in progress**, shot the way
+   `hands-and-divination-set.jpg` was: close, in daylight, no flash. Slots
+   that would take them: the home page's close, the service pages' "what to
+   expect", and `/about/`.
+4. **A short recording of the practitioner speaking**, thirty seconds,
+   answering "what will you not do?". It would carry the home page's limits
+   section better than type can.

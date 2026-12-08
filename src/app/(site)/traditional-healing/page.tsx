@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Traditional African Healing | Herbal Medicine & Ancestral Healing | Prof. Ndaula",
+    title: "Traditional African healing, alongside medicine",
     description:
-      "Traditional African healing with herbal medicine and ancestral rituals for body and spirit. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Herbal and ancestral work that sits beside medical care and never replaces it. What ${CLIENT_TITLE} ${CLIENT_NAME} can help with, and what belongs with a doctor.`,
     keywords: [
       "traditional african healing",
       "herbal medicine",
@@ -28,11 +28,10 @@ export default function TraditionalHealingPage() {
     <ServicePageTemplate
       title="Traditional Healing"
       heroImage="/images/services/traditional-healing.jpg"
-      seoH1="Traditional African Healing — Herbal Medicine & Ancestral Healing That Cures the Root"
-      subheading="The old ways still heal. The ancestors still speak through me."
+      seoH1="Traditional healing, alongside a doctor"
+      subheading="Herbs and ancestral work beside whatever your doctor is doing. Never instead of it."
       leadParagraph={`I am ${clientTitle} ${clientName}, a traditional African healer with over 13 years of experience treating physical, emotional, and spiritual ailments that modern medicine cannot explain or cure. Traditional African healing is the oldest system of medicine on the continent — practiced for thousands of years before modern hospitals existed — and it remains the most effective approach for conditions that have a spiritual root. I do not dismiss Western medicine; I address what it cannot reach. Most physical and emotional problems have a spiritual origin: an ancestral disturbance, a curse, a spiritual blockage, or a disconnection from one's purpose and lineage. When doctors tell you nothing is wrong but your body tells you otherwise, I am the healer you need. My work combines spiritual reading, herbal medicine, ancestral communication, and energy cleansing to treat the whole person — body, mind, and spirit. I have healed thousands, and my practice grows by word of mouth because the results speak for themselves.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20traditional%20healing%20help`}
-      icon="🌿"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function TraditionalHealingPage() {
         { title: "Spirit Blessings", href: "/spirit-blessings/" },
       ]}
       conversionCopy={{
-        heading: "The Ancestors Have Been Waiting for You to Ask.",
-        body: `If you have tried everything and nothing has worked, the answer lies not in the physical world but in the spiritual one. Traditional healing addresses the root cause that other methods cannot reach. Reach out now for a confidential consultation with ${clientTitle} ${clientName}. The herbs are ready. The spirits are listening. Free consultation available.`,
+        heading: "Alongside a doctor, never instead",
+        body: `If you are unwell, keep seeing whoever is treating you. Tell ${clientTitle} ${clientName} what has been happening and he will say honestly where this work can sit beside that. The first conversation is free.`,
       }}
     />
   );

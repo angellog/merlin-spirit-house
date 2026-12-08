@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Binding Spells That Work Fast | Bind a Lover, Secure Commitment | Prof. Ndaula",
+    title: "Binding spells, and the consent question",
     description:
-      "Powerful binding spells cast by Prof. Ndaula — 13 years experience. Bind a lover to you, prevent infidelity, secure commitment and loyalty. Free consultation. WhatsApp +256788546704.",
+      `Why binding work is the most requested and the most often redirected, and what ${CLIENT_TITLE} ${CLIENT_NAME} will and will not take on. The first conversation is free.`,
     keywords: [
       "binding spells that work",
       "bind a lover spell",
@@ -29,12 +29,10 @@ export default function BindingSpellsPage() {
     <ServicePageTemplate
       title="Binding Spells"
       heroImage="/images/hero/ritual-altar.jpg"
-      seoH1="Binding Spells That Work — Bind a Lover, Secure Commitment, Tie What Is Yours"
-      subheading="What is yours must stay yours. I tie it down so nothing can pull it away."
+      seoH1="Binding spells, and the question of consent"
+      subheading="Asked for most often, and redirected from most often. Here is why."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have performed binding spells that hold what belongs to you — your lover's heart, your partner's loyalty, your family's safety, your business commitment. Binding is one of the oldest and most powerful spiritual practices on earth. The ancient Greeks called it katadesmos — the tying-down spell carved into lead tablets and buried at sacred crossroads. In West African Vodun, binding is knot magic — the ritual tying of cords that locks a spiritual bond in place so firmly that no outside force can undo it. I was trained in both traditions, and I use them with precision and authority. When a client comes to me because their lover is slipping away, because a rival is stealing their partner, or because someone they trusted is breaking faith, I bind that bond so tight it cannot be broken. That is what binding spells do — they secure, they hold, they tie what must not come undone.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20a%20binding%20spell%20to%20secure%20my%20relationship`}
-      icon="⛓"
-      badge="Most Requested"
       whatIsSection={[
         {
           _type: "block",
@@ -213,8 +211,8 @@ export default function BindingSpellsPage() {
         { title: "Protection Spells", href: "/protection-spells/" },
       ]}
       conversionCopy={{
-        heading: "Do Not Let What Is Yours Slip Away. Bind It Now.",
-        body: `If your lover is drifting, if loyalty is breaking, if someone is pulling what belongs to you away — the time to act is now. Binding spells hold what must not be lost. Contact ${clientTitle} ${clientName} today for a confidential consultation and let the ancestral binding work begin. Free consultation available now.`,
+        heading: "Before anything is bound, a conversation",
+        body: `This is the work people ask for most often and get redirected from most often, because it is usually really about their own position. Tell ${clientTitle} ${clientName} what is happening and he will say plainly which it is. The first conversation is free.`,
       }}
     />
   );

@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Love Spells That Work | Bring Back Lost Lover | Prof. Ndaula",
+    title: "Love spells, honestly explained",
     description:
-      "Powerful love spells that work fast to bring back lost lovers, stop divorce, attract new love. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `What love work is, who it suits, what it costs and what nobody can promise you about it. The first conversation with ${CLIENT_TITLE} ${CLIENT_NAME} is free.`,
     keywords: [
       "love spells that work",
       "bring back lost lover",
@@ -28,12 +28,10 @@ export default function LoveSpellsPage() {
     <ServicePageTemplate
       title="Love Spells"
       heroImage="/images/services/love-spells.jpg"
-      seoH1="Love Spells That Work — Bring Back Your Lost Lover Today"
-      subheading="The heart knows what it wants. I open the path the spirits have closed."
+      seoH1="Love spells, and what they cannot do"
+      subheading="Work for a relationship that has gone cold, gone quiet, or gone."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have reunited thousands of separated lovers, stopped divorces that seemed inevitable, and drawn soulmates together across impossible distances. Love is the most powerful force in the spirit realm, and when the channels of love are blocked by jealousy, curses, or negative energy, the suffering is unbearable. I do not offer false hope or empty promises. I perform the ancestral work that clears those channels and restores the love that belongs to you. Every love spell I cast begins with a spiritual reading — I see the exact obstacles standing between you and the one you love — and I remove them with precision. My clients call me because my work produces results they can see and feel. I am here because the spirits sent me to heal broken hearts.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20love%20situation`}
-      icon="♥"
-      badge="Most Requested"
       whatIsSection={[
         {
           _type: "block",
@@ -212,8 +210,8 @@ export default function LoveSpellsPage() {
         { title: "Protection Spells", href: "/protection-spells/" },
       ]}
       conversionCopy={{
-        heading: "Ready to Begin? Your Love Life Can Change Today.",
-        body: `Do not let another day pass in heartbreak or loneliness. The spirits are ready to move — are you? Reach out now and let the healing begin. Your consultation with ${clientTitle} ${clientName} is confidential, personal, and the first step toward the love you deserve. Free consultation available now.`,
+        heading: "Say what happened, in your own words",
+        body: `Five questions here, then ${clientTitle} ${clientName} reads them himself. The first conversation is free, nothing is promised in it, and you decide afterwards whether there is anything worth doing.`,
       }}
     />
   );

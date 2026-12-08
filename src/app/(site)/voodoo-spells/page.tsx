@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Voodoo Spells That Work | Authentic Vodun Rituals | Prof. Ndaula",
+    title: "Authentic voodoo spells and Vodun ritual",
     description:
-      "Authentic voodoo spells and West African Vodun rituals for love, justice, protection and retribution. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `What Vodun practice actually is, who it suits, and the work ${CLIENT_TITLE} ${CLIENT_NAME} refuses to take. The first conversation is free.`,
     keywords: [
       "voodoo spells",
       "vodun rituals",
@@ -28,11 +28,10 @@ export default function VoodooSpellsPage() {
     <ServicePageTemplate
       title="Voodoo Spells"
       heroImage="/images/services/voodoo-rituals.jpg"
-      seoH1="Authentic Voodoo Spells & Vodun Rituals — Power That Commands"
-      subheading="Ancient power speaks through the hands of the faithful. I am its vessel."
+      seoH1="Voodoo spells, and nothing against anyone"
+      subheading="Vodun, for people who were wronged. No work is taken to injure a person."
       leadParagraph={`I am ${clientTitle} ${clientName}, an initiated practitioner of West African Vodun with over 13 years of experience commanding the spirits that ordinary healers cannot reach. Voodoo is not evil — it is the most complete and direct spiritual system on earth for communicating with the unseen world. It encompasses healing, protection, justice, love, and retribution. The Loa, the ancestors, the forces of nature — these spirits are real, and they respond to those who know how to approach them with respect and authority. I was initiated through a lineage that stretches back generations, and I carry the spiritual authority that this work demands. When I perform voodoo, every element has a purpose, every word carries power, and every gesture opens a channel between the visible and invisible worlds. My clients come to me when ordinary methods have failed, and the voodoo I perform delivers results that defy explanation.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20voodoo%20matter`}
-      icon="✦"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function VoodooSpellsPage() {
         { title: "Curse Removal", href: "/curse-removal/" },
       ]}
       conversionCopy={{
-        heading: "The Spirits Are Waiting. Are You Ready to Act?",
-        body: `If you have been wronged, if you need protection, if you demand justice where none has come — Vodun offers a path that ordinary methods cannot. Reach out now for a confidential consultation with ${clientTitle} ${clientName}. The spirits do not forget, and neither should you. Free consultation available.`,
+        heading: "No work is taken against anyone",
+        body: `Nothing here is meant to injure or punish a person, however they have behaved. Tell ${clientTitle} ${clientName} what has happened and he will say what can honestly be done. The first conversation is free.`,
       }}
     />
   );

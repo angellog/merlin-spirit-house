@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Money Spells That Work | Wealth & Prosperity Rituals | Prof. Ndaula",
+    title: "Money spells, and what is not advice",
     description:
-      "Money spells that work fast to break financial blockages, attract wealth and open doors of prosperity. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Spiritual work on a financial situation, with no financial advice and no prediction attached. The first conversation with ${CLIENT_TITLE} ${CLIENT_NAME} is free.`,
     keywords: [
       "money spells that work",
       "wealth spells",
@@ -28,11 +28,10 @@ export default function MoneySpellsPage() {
     <ServicePageTemplate
       title="Money Spells"
       heroImage="/images/services/money-spells.jpg"
-      seoH1="Money Spells That Work — Break Financial Blockages & Open Doors of Wealth"
-      subheading="Poverty is not your destiny. The spirits of abundance are ready to move through me."
+      seoH1="Money spells, and no financial advice"
+      subheading="For money that slips away, a business that stalled, a debt that will not move."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have helped thousands of people break free from financial stagnation, crushing debt, and the invisible spiritual forces that keep prosperity locked away from them. In the traditional African understanding, wealth is not merely a matter of hard work or luck — it is a matter of spiritual alignment. When the channels of abundance are blocked by curses, jealousy, ancestral debts, or negative energy, no amount of effort brings prosperity. I know this because I have seen it in thousands of readings. I do not offer empty promises of overnight riches. I perform the ancestral work that clears the blockages, opens the channels, and aligns your spirit with the flow of divine abundance. My clients do not just earn more — they find that money and opportunities flow toward them naturally, as if the universe has finally remembered their name.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20financial%20situation`}
-      icon="◈"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function MoneySpellsPage() {
         { title: "Protection Spells", href: "/protection-spells/" },
       ]}
       conversionCopy={{
-        heading: "Break Free from Financial Struggle. Abundance Awaits You.",
-        body: `You were not born to struggle endlessly. If money keeps slipping away, if doors keep closing, if nothing you do works — there is a spiritual reason. Reach out now and let ${clientTitle} ${clientName} open the channels of prosperity that have been blocked. Your financial breakthrough is closer than you think. Free consultation available now.`,
+        heading: "Money work begins with the facts",
+        body: `No financial advice is given here and no outcome is predicted. Tell ${clientTitle} ${clientName} what has been happening and he will say whether this is work that fits. The first conversation is free.`,
       }}
     />
   );

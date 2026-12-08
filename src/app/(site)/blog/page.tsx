@@ -34,31 +34,38 @@ function getAllPosts() {
 const posts = getAllPosts();
 
 export const metadata: Metadata = {
-  title: "Spiritual Wisdom & Guidance",
-  description: `Explore articles on voodoo, love spells, traditional healing, generational curses, and spiritual wisdom from ${clientTitle} ${clientName}.`,
-  alternates: { canonical: `${clientDomain}/blog` },
+  title: "Writing",
+  description: `Articles by ${clientTitle} ${clientName} on voodoo, traditional healing, love work, generational misfortune and what the practice can and cannot do.`,
+  alternates: { canonical: "/blog/" },
   openGraph: {
-    title: "Spiritual Wisdom & Guidance",
-    description: `Explore articles on voodoo, love spells, traditional healing, generational curses, and spiritual wisdom from ${clientTitle} ${clientName}.`,
-    url: `${clientDomain}/blog`,
+    title: `Writing by ${clientTitle} ${clientName}`,
+    description:
+      "On voodoo, traditional healing, love work and generational misfortune.",
+    url: `${clientDomain}/blog/`,
   },
 };
 
+/**
+ * Shape: Index, hero posture Banner.
+ *
+ * The grid of eight identical cards, each with the same fleur-de-lis glyph
+ * standing in for a picture it does not have, is gone: eight empty frames
+ * (gate 68) carrying one real fact each. Rows carry the same facts and let a
+ * reader scan the dates.
+ */
 export default function BlogPage() {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "Spiritual Wisdom & Guidance",
-    description: `Articles on voodoo, love spells, traditional healing, generational curses, and spiritual wisdom from ${clientTitle} ${clientName}.`,
-    url: `${clientDomain}/blog`,
+    name: `Writing by ${clientTitle} ${clientName}`,
+    description:
+      "Articles on voodoo, traditional healing, love work and generational misfortune.",
+    url: `${clientDomain}/blog/`,
     blogPost: posts.map((post, i) => ({
       "@type": "BlogPosting",
       headline: post.title,
       url: `${clientDomain}/blog/${post.slug}`,
-      author: {
-        "@type": "Person",
-        name: `${clientTitle} ${clientName}`,
-      },
+      author: { "@type": "Person", name: `${clientTitle} ${clientName}` },
       datePublished: post.date,
       position: i + 1,
     })),
@@ -68,48 +75,44 @@ export default function BlogPage() {
     <>
       <JsonLd data={blogSchema} />
 
-      <section className="bg-stars py-24 text-center px-6">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold-primary">
-          Knowledge &amp; Wisdom
-        </p>
-        <h1>Spiritual Wisdom &amp; Guidance</h1>
-        <p className="mt-6 max-w-2xl mx-auto text-lg text-text-secondary">
-          Articles, teachings, and insights from {clientTitle} {clientName} on voodoo, traditional healing, love spells, curses, and the ancient spiritual arts.
-        </p>
+      <section className="border-b border-rule bg-paper-2 pb-[var(--space-xl)] pt-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-6 lg:grid-cols-12">
+          <h1 className="lg:col-span-6">Writing</h1>
+          <p className="lead lg:col-span-5 lg:col-start-8">
+            {posts.length} pieces on the work and its limits.
+          </p>
+        </div>
       </section>
 
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="pb-[var(--section-gap-s)] pt-[var(--space-3xl)]">
+        <div className="container">
+          <ul className="border-t-2 border-rule-ink">
             {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group bg-surface border border-gold-dim/20 rounded-lg overflow-hidden transition-all hover:border-gold-primary/40"
-              >
-                <div className="bg-elevated h-48 flex items-center justify-center">
-                  <span className="text-4xl text-gold-dim">⚜</span>
-                </div>
-                <div className="p-6">
-                  <p className="text-xs text-gold-primary uppercase tracking-wider font-semibold">
-                    {post.category}
-                  </p>
-                  <h3 className="mt-2 text-lg font-semibold text-text-primary font-[family-name:var(--font-heading)] group-hover:text-gold-primary transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-text-muted">
-                    {post.date}
-                  </p>
-                  <p className="mt-3 text-sm text-text-secondary line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                  <span className="mt-4 inline-block text-sm font-semibold text-gold-primary transition-colors group-hover:text-gold-light">
-                    Read More →
-                  </span>
-                </div>
-              </Link>
+              <li key={post.slug} className="border-b border-rule">
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  className="group grid gap-x-8 gap-y-2 py-6 transition-colors duration-150 hover:bg-paper-2 lg:grid-cols-12"
+                >
+                  <div className="lg:col-span-3">
+                    <time className="num text-sm text-muted" dateTime={post.date}>
+                      {post.date}
+                    </time>
+                    {post.category ? (
+                      <p className="text-sm text-muted">{post.category}</p>
+                    ) : null}
+                  </div>
+                  <div className="lg:col-span-8 lg:col-start-5">
+                    <h2 className="title-body mb-2 max-w-[40ch]">
+                      <span className="border-b-2 border-transparent transition-colors duration-150 group-hover:border-accent">
+                        {post.title}
+                      </span>
+                    </h2>
+                    <p className="max-w-[62ch] text-ink-2">{post.excerpt}</p>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

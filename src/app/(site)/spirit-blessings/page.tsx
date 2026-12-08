@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Spirit Blessings & Ancestral Favour | Open Doors of Destiny | Prof. Ndaula",
+    title: "Spirit blessings and ancestral favour",
     description:
-      "Spirit blessings and ancestral favour rituals to open doors of destiny and divine prosperity. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Blessing work for a new house, a marriage, a business or the end of a hard year. What it is, what it costs, and what is not promised.`,
     keywords: [
       "spirit blessings",
       "ancestral favour",
@@ -28,11 +28,10 @@ export default function SpiritBlessingsPage() {
     <ServicePageTemplate
       title="Spirit Blessings"
       heroImage="/images/services/spirit-blessings.jpg"
-      seoH1="Spirit Blessings & Ancestral Favour — Open the Doors of Your Destiny"
-      subheading="When the spirits smile upon you, every door opens and every path clears through my hands."
+      seoH1="Spirit blessings for something beginning"
+      subheading="A house, a marriage, a business, or a hard year finally ending."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have served as a mediator between the living and the spirit world, calling upon ancestral spirits, nature spirits, and divine forces to bestow their favour upon those who seek it. In the West African Vodun and ancestral healing traditions, blessings are not given randomly — they are earned through proper relationship with the spirits, and I know exactly how to establish that relationship. A blessing is not begging or wishing — it is a sacred exchange. The spirits give because they are honoured, and I know precisely how to honour them. When the spirits bless you, obstacles dissolve, opportunities appear, relationships deepen, and a sense of peace and purpose infuses everything you do. My clients come to me feeling stuck, blocked, and spiritually dry — and after a blessing ritual, they describe feeling as though the entire universe has shifted in their favour. That is the power of ancestral favour when it is properly invoked by someone with genuine authority.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20want%20to%20receive%20spirit%20blessings`}
-      icon="✦"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function SpiritBlessingsPage() {
         { title: "Traditional Healing", href: "/traditional-healing/" },
       ]}
       conversionCopy={{
-        heading: "Open Your Life to Divine Favour. The Spirits Are Ready.",
-        body: `If your life feels stuck, if nothing flows, if every step forward meets resistance — the spirits are waiting for you to ask. A blessing is the most powerful way to align yourself with divine abundance. Reach out now and let ${clientTitle} ${clientName} open the channels of favour that have been waiting for you. Free consultation available.`,
+        heading: "Tell him what is beginning",
+        body: `A new house, a marriage, a business, a hard year ending. Five questions here, then ${clientTitle} ${clientName} reads them himself, and the first conversation is free.`,
       }}
     />
   );

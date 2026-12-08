@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Curse Removal & Hex Breaking | Break Generational Curses | Prof. Ndaula",
+    title: "Curse removal, without the diagnosis",
     description:
-      "Curse removal and hex breaking to break generational curses and spiritual bondage permanently. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Nobody can tell you from a message whether you are cursed. What ${CLIENT_TITLE} ${CLIENT_NAME} can do is say honestly whether this is work that fits. The first conversation is free.`,
     keywords: [
       "curse removal",
       "hex breaking",
@@ -28,11 +28,10 @@ export default function CurseRemovalPage() {
     <ServicePageTemplate
       title="Curse Removal"
       heroImage="/images/services/curse-removal.jpg"
-      seoH1="Curse Removal & Hex Breaking — Break Free from Spiritual Bondage Forever"
-      subheading="What was placed upon you by darkness, I remove by the authority of the ancestors."
+      seoH1="Curse removal, and why nobody can diagnose you"
+      subheading="No one can know from a few lines. That is the honest answer."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have broken curses that other healers declared unbreakable. A curse is a deliberate spiritual attack — a concentrated charge of negative energy directed at you by someone with the knowledge and intent to cause harm. Curses affect every dimension of your life: your health, your relationships, your finances, your peace of mind, and even the lives of your children. Some curses are recent and targeted; others are generational, passed down through a bloodline like an invisible inheritance of suffering. Whatever its origin, a curse does not expire on its own — it must be broken by someone with greater spiritual authority than the one who placed it. I carry that authority. I was trained through a lineage of practitioners who specialized in curse removal, and I have dismantled the most powerful and deeply rooted spiritual attacks across dozens of countries. When I break a curse, it stays broken, and I seal the channels so it can never return.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20think%20I%20am%20cursed%20and%20need%20help`}
-      icon="⊘"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function CurseRemovalPage() {
         { title: "Traditional Healing", href: "/traditional-healing/" },
       ]}
       conversionCopy={{
-        heading: "You Were Not Born to Suffer. Freedom Is Possible Today.",
-        body: `If you suspect you are cursed, do not wait. Curses do not fade with time — they strengthen. The longer you carry this burden, the deeper it roots and the harder it becomes to remove. Reach out now for a confidential reading with ${clientTitle} ${clientName}. If a curse is found, I break it — completely, permanently, and with the full authority of the ancestral spirits. You deserve to be free. Free consultation available.`,
+        heading: "Nobody can tell you from a message",
+        body: `No one can know from a few lines whether you are cursed, and anyone who says otherwise is selling. Tell ${clientTitle} ${clientName} what has been happening and he will say honestly whether this is work he can help with. The first conversation is free.`,
       }}
     />
   );

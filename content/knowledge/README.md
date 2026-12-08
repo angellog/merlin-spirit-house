@@ -1,9 +1,14 @@
 # Service knowledge base
 
-Reference material for whoever answers an enquiry — a JivoChat operator, the
-practitioner on WhatsApp, or an AI assistant wired to these files. It is the
-single source of truth for what we say about services, prices, timescales and
-limits.
+Reference material for whoever answers an enquiry: the practitioner on
+WhatsApp, or the conversation on the website. It is the single source of
+truth for what we say about services, prices, timescales and limits.
+
+Since the December 2026 redesign this is not only reference material. The
+website imports `knowledge.json` directly, so the prices on `/pricing/`, the
+timescales on the home page, the eight services in the navigation and the
+service the website's conversation recommends all come from this file. The
+website cannot quote a figure an operator would not.
 
 ## Files
 
@@ -15,7 +20,7 @@ limits.
 | `04-objections.md` | Honest answers to the doubts people actually raise |
 | `05-boundaries.md` | **Read before answering anyone.** What must never be promised, and when to stop and refer out |
 | `06-whatsapp-playbook.md` | The funnel from first reply to booking, with templates |
-| `knowledge.json` | The same facts, machine-readable, for an assistant |
+| `knowledge.json` | The same facts, machine-readable. **The website reads this file at build time.** |
 
 ## Two rules that override everything else
 
@@ -37,10 +42,13 @@ exposure.
 
 ## Keeping this current
 
-Prices and service descriptions are duplicated from the website. When the site
-changes, update these files in the same commit, or operators will quote
-figures the site contradicts. Sources of truth on the site:
+`knowledge.json` is now upstream of the website, not a copy of it. Change a
+price or a timescale here and the site, the conversation and the WhatsApp
+operator all move together on the next build.
 
-- Prices — `src/app/(site)/pricing/page.tsx`
-- Service descriptions — `src/app/(site)/<service>/page.tsx`
-- Limits — `src/app/(site)/disclaimer/page.tsx`
+The markdown files remain authoritative for nuance, and the website's own
+pages still hold their long-form copy:
+
+- Service descriptions, `src/app/(site)/<service>/page.tsx`
+- Limits as published, `src/app/(site)/disclaimer/page.tsx`
+- How the website's conversation uses all of this, `docs/the-gate.md`

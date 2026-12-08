@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Protection Spells | Spiritual Shielding & Defense | Prof. Ndaula",
+    title: "Protection spells and spiritual shielding",
     description:
-      "Protection spells against evil eye, black magic, curses and spiritual attacks. Spiritual shielding by Prof. Ndaula. Free consultation. WhatsApp +256788546704",
+      `For people who feel watched, threatened or relentlessly unlucky. What the work is, what it costs, and what ${CLIENT_TITLE} ${CLIENT_NAME} will not claim about it.`,
     keywords: [
       "protection spells",
       "spiritual shielding",
@@ -28,11 +28,10 @@ export default function ProtectionSpellsPage() {
     <ServicePageTemplate
       title="Protection Spells"
       heroImage="/images/services/protection-spells.jpg"
-      seoH1="Protection Spells & Spiritual Shielding — Defend Against All Attacks"
-      subheading="When the darkness comes for you, the spirits stand in its way through me."
+      seoH1="Protection work for people who feel watched"
+      subheading="For a feeling worth taking seriously, whatever turns out to be behind it."
       leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have built spiritual shields around people, families, and businesses that no enemy can penetrate. In a world where unseen forces attack your health, your relationships, your finances, and your peace of mind, protection is not optional — it is survival. Every culture that practices spiritual work has its own methods of shielding, and the West African Vodun and ancestral healing traditions I carry are among the most powerful on earth. I do not offer vague blessings or weak prayers. I construct invisible barriers that deflect negative energy, repel spiritual attacks, and prevent enemies from reaching you through the spirit realm. My clients come to me under siege — suffering from nightmares, illness, misfortune, and the relentless pressure of spiritual warfare — and I make them untouchable. That is my work, and I have been doing it with consistent results for decades.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20protection%20from%20spiritual%20attack`}
-      icon="⬡"
       whatIsSection={[
         {
           _type: "block",
@@ -211,8 +210,8 @@ export default function ProtectionSpellsPage() {
         { title: "Voodoo Spells", href: "/voodoo-spells/" },
       ]}
       conversionCopy={{
-        heading: "Do Not Wait for the Next Attack. Shield Yourself Now.",
-        body: `If you sense something is wrong, trust that feeling. Spiritual attacks do not stop on their own — they escalate. Contact ${clientTitle} ${clientName} today for a confidential assessment and immediate protection. The spirits will stand between you and whatever darkness comes your way. Free consultation available now.`,
+        heading: "Tell him what you have been feeling",
+        body: `Fear is worth taking seriously whatever is behind it. Five questions here, then ${clientTitle} ${clientName} reads them himself, and the first conversation is free.`,
       }}
     />
   );
