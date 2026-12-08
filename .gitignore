@@ -53,3 +53,10 @@ dist-cpanel.zip
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Written by next-sitemap on every build (see next-sitemap.config.js).
+# Tracking them only produces a lastmod diff on each build; the deploy
+# packaging copies public/ after the build, so the host always gets fresh ones.
+/public/robots.txt
+/public/sitemap.xml
+/public/sitemap-*.xml

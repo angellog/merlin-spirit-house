@@ -77,7 +77,7 @@ phone number.
   practitioner, any metric, any verified testimonial.
 - **Imagery** · photographs, the practice's own 3. No library photographs
   were used, so the footer carries no credit line.
-- **Sweep** · Floor 0 FAIL · Reflex 0 · 3 waived (44a, 44c, and 2b removed
+- **Sweep** · Floor 0 FAIL · Reflex 0 · 2 waived (44a, 44c; 2b was removed rather than waived
   when the last gradient went) · 1 dismissed (23) · finish review: `fix`,
   eight findings, all eight taken (below).
 

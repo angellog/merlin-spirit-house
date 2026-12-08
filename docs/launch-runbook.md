@@ -69,11 +69,30 @@ npm run typecheck          # tsc --noEmit
 npm run lint               # eslint
 npm test                   # 116 unit tests
 npm run build              # next build + next-sitemap
-npm run test:e2e           # 66 Playwright checks against the built site
+npm run test:e2e           # 74 Playwright checks against the built site
 ```
 
 `.github/workflows/ci.yml` runs all of that on every pull request, so a red
 tick on GitHub means one of them failed before you got to it.
+
+### robots.txt and the sitemap
+
+Both are written by `next-sitemap` into `public/` during `npm run build`, and
+neither is committed — a file in `public/` shadows an app route of the same
+name, so `app/robots.ts` and `app/sitemap.ts` used to be dead code whose
+`Disallow` rules never shipped. They are gone; `next-sitemap.config.js` is the
+only thing that writes either, and `tests/e2e/crawl.spec.ts` asserts what the
+server really serves.
+
+Two consequences for a deploy:
+
+- **The build must run on, or before, the host.** A tree without
+  `public/robots.txt` was not built. `scripts/package-cpanel.sh` copies
+  `public/` after the build, so the zip always carries them.
+- **The domain is pinned in the config**, not read from
+  `NEXT_PUBLIC_SITE_URL` — that variable is `localhost` in `.env.local`, and
+  reading it would bake localhost URLs into the sitemap of any build made on
+  a developer's machine. To build for a staging domain, set `SITE_URL`.
 
 To serve a build locally the way the host does, run `npm start`. It calls
 `scripts/serve-standalone.sh`. Do not reach for `next start`: with

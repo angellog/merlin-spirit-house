@@ -29,6 +29,32 @@
    "44c"
   ],
   "prompt": "a traditional spiritual healer in Kampala who takes private consultations from people in Britain, Ireland and western Europe",
-  "date": "2026-12-08"
+  "date": "2026-12-08",
+  "finish_review": {
+   "verdict": "fix",
+   "findings": 8,
+   "taken": 8,
+   "waived": 0,
+   "notes": [
+    "dock covered the hero gate's own Send button at 375px",
+    "one composition repeated down the service template",
+    "statement set too narrow to read as a statement",
+    "Ledge hero left 380px of nothing on a phone",
+    "gate panel rested as a box with a hole in it",
+    "service rows did not look clickable",
+    "two type systems in the price figures",
+    "six section heads that could have sat on any site"
+   ],
+   "do_not_dilute": [
+    "the gate standing in the hero where a price and a WhatsApp button normally go",
+    "the plainness of the refusal copy"
+   ]
+  },
+  "sweep": {
+   "fail": 0,
+   "reflex": 0,
+   "waived": 2,
+   "dismissed": 1
+  }
  }
 ]
