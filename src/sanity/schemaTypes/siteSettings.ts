@@ -30,9 +30,6 @@ export default defineType({
       ],
     }),
     defineField({ name: 'disclaimerText', title: 'Disclaimer Text', type: 'string' }),
-    defineField({ name: 'jivoWidgetId', title: 'Jivo Widget ID', type: 'string' }),
-    defineField({ name: 'jivoProactiveMessage', title: 'Jivo Proactive Message', type: 'string', initialValue: 'Hi! Need help? Chat with us now.' }),
-    defineField({ name: 'jivoEnabled', title: 'Jivo Enabled', type: 'boolean', initialValue: true }),
     defineField({ name: 'ogImage', title: 'OG Image', type: 'image' }),
   ],
 })

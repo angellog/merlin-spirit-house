@@ -1,52 +1,64 @@
-import HeroSection from "@/components/home/HeroSection";
-import SocialProofStrip from "@/components/home/SocialProofStrip";
-import AboutTeaser from "@/components/home/AboutTeaser";
-import ServicesGrid from "@/components/home/ServicesGrid";
-import HowItWorks from "@/components/home/HowItWorks";
-import FeaturedTestimonials from "@/components/home/FeaturedTestimonials";
-import UrgencyBlock from "@/components/home/UrgencyBlock";
-import FAQPreview from "@/components/home/FAQPreview";
 import JsonLd from "@/components/JsonLd";
+import Hero from "@/components/home/Hero";
+import WhoSection from "@/components/home/WhoSection";
+import WorkIndex from "@/components/home/WorkIndex";
+import PriceTable from "@/components/home/PriceTable";
+import TimeScale from "@/components/home/TimeScale";
+import LimitsBand from "@/components/home/LimitsBand";
+import BeliefStatement from "@/components/home/BeliefStatement";
+import CloseSection from "@/components/home/CloseSection";
+import { business, services } from "@/lib/gate/knowledge";
 
 const clientName = process.env.NEXT_PUBLIC_CLIENT_NAME || "Ndaula";
 const clientTitle = process.env.NEXT_PUBLIC_CLIENT_TITLE || "Prof.";
 const clientWhatsapp = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP || "+256788546704";
-const clientLocation = process.env.NEXT_PUBLIC_CLIENT_LOCATION || "Kampala, Uganda";
-const clientDomain = process.env.NEXT_PUBLIC_SITE_URL || "https://merlinspirithouse.com";
+const clientYears = process.env.NEXT_PUBLIC_CLIENT_YEARS || "13";
+const clientDomain =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://merlinspirithouse.com";
 
+/**
+ * Shape: Conversational FAQ. Each section below the hero is a question a
+ * sceptical visitor actually asks, answered in the order they ask it.
+ *
+ * The FAQPage schema that used to sit here has moved to `/faq/`, which is the
+ * page that shows those questions: structured data has to describe what is
+ * visible, and the home page no longer lists them.
+ */
 export default function HomePage() {
+  // The practice has no photograph of the practitioner. Rather than pass off
+  // a picture of a herb bowl as a portrait, as the old markup did, the
+  // organisation's image is the work's own material.
+  const practiceImage = `${clientDomain}/images/practice/hands-and-divination-set.jpg`;
+
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Merlin Spirit House",
-    description: "Traditional spiritual healer and voodoo practitioner offering love spells, curse removal, protection rituals, and ancestral healing. Serving clients worldwide.",
+    name: business.name,
+    description:
+      "Traditional spiritual work by private consultation from Kampala, for clients in Britain, Ireland, western Europe and beyond. The first conversation is free and no outcome is guaranteed.",
     url: clientDomain,
     telephone: clientWhatsapp,
-    email: "contact@merlinspirithouse.com",
+    email: process.env.NEXT_PUBLIC_CLIENT_EMAIL || "contact@merlinspirithouse.com",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Kampala",
       addressCountry: "UG",
     },
-    openingHours: "Mo-Su 00:00-23:59",
     priceRange: "$$",
-    image: `${clientDomain}/opengraph-image.png`,
-    sameAs: [
-      `https://wa.me/${clientWhatsapp.replace(/[^0-9]/g, "")}`,
-    ],
+    image: practiceImage,
+    areaServed: business.serves.map((name) => ({ "@type": "Country", name })),
+    sameAs: [`https://wa.me/${clientWhatsapp.replace(/[^0-9]/g, "")}`],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Spiritual Services",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Love Spells" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Binding Spells" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Voodoo Rituals" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Money Spells" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Protection Spells" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Curse Removal" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Traditional Healing" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Spirit Blessings" } },
-      ],
+      name: "Spiritual services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          url: `${clientDomain}${service.path}`,
+        },
+      })),
     },
   };
 
@@ -54,29 +66,24 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: `${clientTitle} ${clientName}`,
-    jobTitle: "Traditional Spiritual Healer & Voodoo Practitioner",
-    description: `Born into a lineage of traditional healers, ${clientTitle} ${clientName} has practiced ancestral spiritual healing for over 13 years, serving international clients from Uganda, Kenya, UK, USA, Canada, South Africa, and Australia.`,
+    jobTitle: business.role,
+    description: `Born into a lineage of traditional healers, ${clientTitle} ${clientName} has practised ancestral spiritual work for over ${clientYears} years from Kampala, mostly for clients in Britain, Ireland and western Europe.`,
     url: `${clientDomain}/about/`,
-    image: `${clientDomain}/opengraph-image.png`,
+    // No `image`. Schema.org Person.image means a picture OF that person, and
+    // Google renders it as a headshot. The only photographs here are of the
+    // work — hands, the shrine, an offering bowl — and passing one off as his
+    // likeness in structured data is the same kind of claim this site spent
+    // its redesign removing. It goes back the day a portrait exists.
     worksFor: {
       "@type": "Organization",
-      name: "Merlin Spirit House",
+      name: business.name,
       url: clientDomain,
     },
     knowsAbout: [
-      "Love Spells",
-      "Binding Spells",
-      "Voodoo Rituals",
-      "Money Spells",
-      "Protection Spells",
-      "Curse Removal",
-      "Traditional African Healing",
-      "Spirit Blessings",
-      "Ancestral Spiritual Work",
+      ...services.map((service) => service.name),
+      "Traditional African healing",
       "West African Vodun",
-    ],
-    sameAs: [
-      `https://wa.me/${clientWhatsapp.replace(/[^0-9]/g, "")}`,
+      "Ancestral spiritual work",
     ],
     address: {
       "@type": "PostalAddress",
@@ -85,74 +92,18 @@ export default function HomePage() {
     },
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Do voodoo spells really work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `In my 13 years of practice, I have witnessed remarkable transformations. Voodoo is not a parlor trick — it is an ancient spiritual tradition rooted in West African Vodun. When performed by an experienced practitioner with genuine ancestral connection, the results speak for themselves.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does it take to see results?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Most clients begin feeling a shift within 7 to 21 days. Some experience immediate relief, particularly with cleansing and protection work. Love spells and complex curse removal may take longer depending on the depth of the spiritual blockage.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the consultation really free?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Your first consultation is completely free with no obligation. I believe you should have clarity about your situation before making any commitment.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is everything confidential?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. Everything you share is held in complete confidence. I do not discuss, disclose, or share any client's situation with any third party, ever. Your privacy is sacred.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How much does it cost?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Your first consultation is completely free. After that, the cost depends on the type and complexity of the spiritual work needed. I will always explain the full cost before any work begins — no hidden fees, no surprises.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can you help people who are not in Uganda?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Spiritual work transcends physical distance. I work with clients across the world — the UK, USA, Canada, South Africa, Australia, and many other countries. Distance does not diminish the power of the work.",
-        },
-      },
-    ],
-  };
-
   return (
     <>
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={personSchema} />
-      <JsonLd data={faqSchema} />
-      <HeroSection />
-      <SocialProofStrip />
-      <AboutTeaser />
-      <ServicesGrid />
-      <HowItWorks />
-      <FeaturedTestimonials />
-      <UrgencyBlock />
-      <FAQPreview />
+      <Hero />
+      <WhoSection />
+      <WorkIndex />
+      <PriceTable />
+      <TimeScale />
+      <LimitsBand />
+      <BeliefStatement />
+      <CloseSection />
     </>
   );
 }

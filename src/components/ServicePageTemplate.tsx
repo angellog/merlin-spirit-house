@@ -1,42 +1,67 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { PortableTextBlock } from "@portabletext/react";
 import PortableTextRenderer from "@/components/PortableTextRenderer";
 import JsonLd from "@/components/JsonLd";
-import { cleanWhatsappNumber } from "@/lib/whatsapp";
+import GateTrigger from "@/components/gate/GateTrigger";
+import { business, serviceBySlug } from "@/lib/gate/knowledge";
+import type { ServiceSlug } from "@/lib/gate/types";
 
 interface ServicePageTemplateProps {
   title: string;
   seoH1: string;
   subheading: string;
   leadParagraph: string;
-  whatsappPreFill: string;
-  whatIsSection: any[];
+  /**
+   * Kept so the eight call sites need no edit. The gate builds its own
+   * WhatsApp message from the answers it collects, so this is no longer read.
+   */
+  whatsappPreFill?: string;
+  whatIsSection: PortableTextBlock[];
   whoNeedsSection: string[];
   processSteps: string[];
-  whatToExpect: any[];
+  whatToExpect: PortableTextBlock[];
   testimonials: Array<{
     name: string;
     location: string;
     quote: string;
     rating: number;
   }>;
-  faqItems: Array<{ question: string; answer: any[] }>;
+  faqItems: Array<{ question: string; answer: PortableTextBlock[] }>;
   relatedServices: Array<{ title: string; href: string }>;
   conversionCopy: { heading: string; body: string };
-  icon?: string;
-  badge?: string;
   heroImage?: string;
+  /** Path segment for this service, defaulting to the slugified title. */
+  slug?: string;
 }
 
+const CLIENT_NAME = process.env.NEXT_PUBLIC_CLIENT_NAME ?? "";
+const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 const CLIENT_WHATSAPP = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP ?? "";
-const CLIENT_YEARS = process.env.NEXT_PUBLIC_CLIENT_YEARS ?? "";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://merlinspirithouse.com";
 
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Every service page. Shape: Conversational FAQ, hero posture Ledge — a tall
+ * field with the head resting at its base (`layout.md` § 6).
+ *
+ * The photograph waits for "What to expect" rather than filling the hero:
+ * the service photographs vary in quality and several would be a weak first
+ * screen, where the name of the work set large in Caslon never is.
+ */
 export default function ServicePageTemplate({
   title,
   seoH1,
   subheading,
   leadParagraph,
-  whatsappPreFill,
   whatIsSection,
   whoNeedsSection,
   processSteps,
@@ -45,11 +70,47 @@ export default function ServicePageTemplate({
   faqItems,
   relatedServices,
   conversionCopy,
-  icon,
-  badge,
   heroImage,
+  slug,
 }: ServicePageTemplateProps) {
-  const whatsappUrl = `https://wa.me/${cleanWhatsappNumber(CLIENT_WHATSAPP)}?text=${whatsappPreFill}`;
+  const servicePath = `/${slug ?? slugify(title)}/`;
+  const serviceSlug = (slug ?? slugify(title)) as ServiceSlug;
+  const service = serviceBySlug(serviceSlug);
+  const serviceUrl = `${SITE_URL}${servicePath}`;
+  const providerName = `${CLIENT_TITLE} ${CLIENT_NAME}`.trim();
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: title,
+    serviceType: title,
+    description: subheading,
+    url: serviceUrl,
+    provider: {
+      "@type": "Person",
+      name: providerName,
+      jobTitle: business.role,
+      url: `${SITE_URL}/about/`,
+    },
+    areaServed: business.serves.map((name) => ({ "@type": "Country", name })),
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE_URL}/consultation/`,
+      ...(CLIENT_WHATSAPP
+        ? { servicePhone: `+${CLIENT_WHATSAPP.replace(/[^0-9]/g, "")}` }
+        : {}),
+      availableLanguage: { "@type": "Language", name: "English" },
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: title, item: serviceUrl },
+    ],
+  };
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -60,107 +121,83 @@ export default function ServicePageTemplate({
       acceptedAnswer: {
         "@type": "Answer",
         text: item.answer
-          .map((block: any) =>
-            block.children?.map((c: any) => c.text).join("") ?? ""
+          .map((block) =>
+            "children" in block && Array.isArray(block.children)
+              ? block.children
+                  .map((child) =>
+                    typeof child === "object" && child && "text" in child
+                      ? String(child.text)
+                      : ""
+                  )
+                  .join("")
+              : ""
           )
           .join(" "),
       },
     })),
   };
 
+  // "Love Spells" takes a plural verb and "Traditional Healing" does not, so
+  // the section head has to agree with the title rather than assume one.
+  const subject = title.toLowerCase();
+  const isPlural = /s$/.test(subject) && !/ss$/.test(subject);
+
   return (
     <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
 
-      <section className="relative flex min-h-[60vh] items-center justify-center overflow-hidden">
-        {heroImage && (
-          <div className="absolute inset-0">
-            <Image
-              src={heroImage}
-              alt={seoH1}
-              fill
-              priority
-              className="object-cover opacity-30"
-            />
-          </div>
-        )}
-        <div className="bg-stars absolute inset-0 opacity-20" />
-        <div className="bg-gradient-to-b from-deepnight/60 via-deepnight/80 to-deepnight absolute inset-0" />
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-          {icon && (
-            <span className="mb-4 block text-4xl">{icon}</span>
-          )}
-          <h1 className="mb-4 bg-gradient-to-r from-gold-primary to-gold-light bg-clip-text font-[family-name:var(--font-heading)] text-[clamp(2rem,5vw,3.5rem)] font-bold text-transparent">
-            {seoH1}
-          </h1>
-          <p className="mb-8 font-[family-name:var(--font-serif)] text-[1.25rem] italic text-text-primary">
-            {subheading}
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/consultation/"
-              className="inline-block bg-gradient-to-r from-gold-primary to-gold-light px-8 py-4 font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-wider text-deepnight shadow-[0_0_20px_rgba(201,168,76,0.4)] transition-shadow hover:shadow-[0_0_30px_rgba(201,168,76,0.6)]"
-            >
-              ✦ Begin Your Consultation
-            </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-whatsapp px-8 py-4 font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-shadow hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-              Message on WhatsApp
-            </a>
+      {/* Ledge: the field above, the head resting at its base. */}
+      {/* Ledge: a tall field with the head resting at its base. The field is
+          a desktop composition; on a phone it is 380px of nothing before the
+          first word, so the minimum height only applies from 64rem up. */}
+      <section className="ledge flex flex-col justify-end border-b-2 border-rule-ink bg-paper-2 pb-14 pt-[var(--space-3xl)] lg:pt-[clamp(5rem,18vh,11rem)]">
+        <div className="container grid items-end gap-x-8 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h1 className="mb-5">{seoH1}</h1>
+            <p className="lead mb-8">{subheading}</p>
+            {/* The actions sit under the text, not against the right edge,
+                where the persistent dock would land on top of them. */}
+            <div className="flex flex-wrap items-center gap-6">
+              <GateTrigger source="service" service={serviceSlug}>
+                Start a conversation
+              </GateTrigger>
+              <Link href="/pricing/" className="link">
+                What it costs
+              </Link>
+            </div>
           </div>
         </div>
-
-        {badge && (
-          <span className="absolute top-8 right-8 z-10 bg-gradient-to-r from-gold-primary to-gold-light px-4 py-2 font-[family-name:var(--font-heading)] text-xs font-bold uppercase tracking-wider text-bg-deepnight shadow-[0_0_12px_rgba(201,168,76,0.5)]">
-            {badge}
-          </span>
-        )}
       </section>
 
-      <section className="py-16 px-6">
-        <div className="mx-auto max-w-4xl">
-          <p className="font-[family-name:var(--font-serif)] text-[1.15rem] leading-[1.85] text-text-primary">
+      <section className="py-[var(--section-gap-s)]">
+        <div className="container">
+          <p className="mb-14 max-w-[42ch] font-display text-[clamp(1.4rem,2.6vw,2rem)] leading-[1.25] text-ink">
             {leadParagraph}
           </p>
+          <div className="grid gap-x-8 gap-y-8 border-t-2 border-rule-ink pt-10 lg:grid-cols-12">
+            <h2 className="lg:col-span-5">
+              What {subject} actually {isPlural ? "are" : "is"}
+            </h2>
+            <div className="prose-body lg:col-span-6 lg:col-start-7">
+              <PortableTextRenderer value={whatIsSection} />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-text-primary">
-            What Are {title} and How Do They Work?
+      <section className="border-y border-rule bg-paper-2 py-[var(--section-gap-s)]">
+        <div className="container">
+          <h2 className="mb-10 max-w-[18ch]">
+            Who writes about {title.toLowerCase()}
           </h2>
-          <PortableTextRenderer value={whatIsSection} />
-          <hr className="divider-gold" />
-        </div>
-      </section>
-
-      <section className="py-24 px-6 bg-elevated">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-10 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-text-primary">
-            Who This Is For
-          </h2>
-          <ul className="space-y-0">
-            {whoNeedsSection.map((item, i) => (
+          <ul className="grid gap-x-8 border-t-2 border-rule-ink sm:grid-cols-2">
+            {whoNeedsSection.map((item) => (
               <li
-                key={i}
-                className="py-3 border-b border-gold-dim/20 text-text-secondary"
+                key={item}
+                className="border-b border-rule py-5 text-lg text-ink"
               >
-                <span className="text-gold-primary mr-3">✦</span>
                 {item}
               </li>
             ))}
@@ -168,91 +205,103 @@ export default function ServicePageTemplate({
         </div>
       </section>
 
-      <section className="py-24 px-6">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-10 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-text-primary">
-            How the Process Works
-          </h2>
-          <ol className="space-y-8">
-            {processSteps.map((step, i) => (
-              <li key={i} className="flex gap-6">
-                <span className="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-full bg-gold-primary/20 text-gold-primary font-[family-name:var(--font-heading)] font-bold text-lg">
-                  {i + 1}
-                </span>
-                <p className="text-text-secondary leading-relaxed pt-2">{step}</p>
+      <section className="py-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
+          <h2 className="lg:col-span-5">From your first message to the work</h2>
+          <ol className="counted border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
+            {processSteps.map((step) => (
+              <li key={step} className="border-b border-rule py-5 text-ink">
+                {step}
               </li>
             ))}
           </ol>
-          <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-gold-dim">
-            <span>✦ {CLIENT_YEARS}+ Years Experience</span>
-            <span>✦ 100% Confidential</span>
-            <span>✦ Personal Attention</span>
-          </div>
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-elevated">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-text-primary">
-            What to Expect
-          </h2>
-          <PortableTextRenderer value={whatToExpect} />
-        </div>
-      </section>
-
-      <section className="py-24 px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="mb-12 text-center font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-gold-light">
-            Client Experiences with {title}
-          </h2>
-          <div className="grid gap-8 md:grid-cols-2">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className="relative rounded-r-lg border-l-3 border-l-gold-primary bg-surface p-6"
-              >
-                <span className="absolute left-4 top-4 font-serif text-6xl leading-none text-gold-primary/20">
-                  &ldquo;
-                </span>
-                <p className="font-[family-name:var(--font-serif)] italic text-[1.05rem] text-text-primary">
-                  {t.quote}
-                </p>
-                <div className="mt-4">
-                  <span className="font-medium text-text-primary">
-                    {t.name}
-                  </span>
-                  <span className="ml-2 text-sm text-text-muted">
-                    {t.location}
-                  </span>
-                  <div className="mt-1 text-sm text-gold-primary">
-                    {"★".repeat(t.rating)}
-                    {"☆".repeat(5 - t.rating)}
-                  </div>
+      <section className="border-t border-rule py-[var(--section-gap-s)]">
+        <div className="container grid items-start gap-x-8 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="mb-6">What the weeks after look like</h2>
+            <div className="prose-body">
+              <PortableTextRenderer value={whatToExpect} />
+            </div>
+            {service ? (
+              <dl className="mt-8 border-t-2 border-rule-ink">
+                <div className="flex items-baseline justify-between gap-6 border-b border-rule py-3">
+                  <dt className="text-sm text-muted">Starts from</dt>
+                  <dd className="num font-medium">{service.priceFrom}</dd>
                 </div>
-              </div>
-            ))}
+                <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-rule py-3">
+                  <dt className="text-sm text-muted">In past work of this kind</dt>
+                  <dd className="max-w-[30ch] text-right font-medium">
+                    {service.timescale}
+                  </dd>
+                </div>
+              </dl>
+            ) : null}
           </div>
+
+          {heroImage ? (
+            <figure className="photo lg:col-span-6 lg:col-start-7">
+              <Image
+                src={heroImage}
+                alt={`Materials used in ${title.toLowerCase()}`}
+                width={1200}
+                height={900}
+                sizes="(max-width: 60rem) 100vw, 50vw"
+                loading="lazy"
+                className="w-full"
+              />
+              <figcaption>
+                Materials the practice uses for this work. Photographed where
+                the work is done.
+              </figcaption>
+            </figure>
+          ) : null}
         </div>
       </section>
 
-      <section className="py-24 px-6 bg-elevated">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-10 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-text-primary">
-            Frequently Asked Questions About {title}
-          </h2>
-          <div className="space-y-4">
-            {faqItems.map((item, i) => (
-              <details
-                key={i}
-                className="group border border-gold-dim/20 bg-surface"
-              >
-                <summary className="flex cursor-pointer items-center justify-between p-5 font-[family-name:var(--font-heading)] text-sm font-semibold text-text-primary transition-colors hover:text-gold-primary">
+      {testimonials.length ? (
+        <section className="border-y border-rule bg-paper-2 py-[var(--section-gap-s)]">
+          <div className="container">
+            <h2 className="mb-10">What people wrote afterwards</h2>
+            <div className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+              {testimonials.map((item) => (
+                <figure key={item.quote} className="border-t-2 border-rule-ink pt-5">
+                  <blockquote className="font-display text-[clamp(1.1rem,1.6vw,1.4rem)] leading-[1.3] text-ink">
+                    {item.quote}
+                  </blockquote>
+                  <figcaption className="mt-4 text-sm text-muted">
+                    {item.name}, {item.location}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-10 max-w-[58ch] text-sm text-muted">
+              Individual experiences, sent to the practice by the people who
+              wrote them. They are not a guarantee that the same will happen
+              for you.
+            </p>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="py-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
+          <h2 className="lg:col-span-5">What people ask about {title.toLowerCase()}</h2>
+          <div className="border-t-2 border-rule-ink lg:col-span-6 lg:col-start-7">
+            {faqItems.map((item) => (
+              <details key={item.question} className="group border-b border-rule">
+                <summary className="flex cursor-pointer items-baseline justify-between gap-6 py-5 font-medium text-ink">
                   {item.question}
-                  <span className="ml-4 text-gold-primary transition-transform group-open:rotate-45 text-xl">
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-muted transition-transform duration-150 group-open:rotate-45"
+                  >
                     +
                   </span>
                 </summary>
-                <div className="border-t border-gold-dim/20 px-5 pb-5 pt-4">
+                <div className="prose-body pb-6">
                   <PortableTextRenderer value={item.answer} />
                 </div>
               </details>
@@ -261,67 +310,35 @@ export default function ServicePageTemplate({
         </div>
       </section>
 
-      <section className="py-16 px-6">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-8 font-[family-name:var(--font-heading)] text-[clamp(1.25rem,3vw,2rem)] font-semibold text-text-primary">
-            Related Services
-          </h2>
-          <div className="flex flex-wrap gap-4">
-            {relatedServices.map((service, i) => (
-              <Link
-                key={i}
-                href={service.href}
-                className="inline-block border border-gold-dim/30 bg-surface px-6 py-3 font-[family-name:var(--font-heading)] text-sm font-semibold text-gold-primary transition-colors hover:bg-gold-primary/10"
-              >
-                ✦ {service.title}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="mb-4 font-[family-name:var(--font-heading)] text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold text-gold-primary">
-            {conversionCopy.heading}
-          </h2>
-          <p className="mb-8 text-text-primary text-lg leading-relaxed">
-            {conversionCopy.body}
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
-            <Link
-              href="/consultation/"
-              className="inline-block bg-gradient-to-r from-gold-primary to-gold-light px-8 py-4 font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-wider text-bg-deepnight shadow-[0_0_20px_rgba(201,168,76,0.4)] transition-shadow hover:shadow-[0_0_30px_rgba(201,168,76,0.6)]"
-            >
-              ✦ Begin Your Consultation
-            </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-whatsapp px-8 py-4 font-[family-name:var(--font-heading)] text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-shadow hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
-              Message on WhatsApp
-            </a>
+      <section className="band--indigo py-[var(--section-gap-s)]">
+        <div className="container grid items-start gap-x-8 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="mb-5">{conversionCopy.heading}</h2>
+            <p className="lead mb-8">{conversionCopy.body}</p>
+            <GateTrigger source="service" service={serviceSlug}>
+              Start a conversation
+            </GateTrigger>
           </div>
 
-          <p className="mb-6 font-[family-name:var(--font-heading)] text-xl text-gold-primary">
-            {CLIENT_WHATSAPP}
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-6 text-xs text-gold-dim">
-            <span>🔒 100% Confidential &amp; Secure</span>
-            <span>⚡ Typically responds within 1 hour</span>
-          </div>
+          {relatedServices.length ? (
+            <div className="lg:col-span-5 lg:col-start-8">
+              <h3 className="title-body mb-3 text-paper">
+                Work people often ask about alongside this
+              </h3>
+              <ul>
+                {relatedServices.map((related) => (
+                  <li key={related.href} className="border-b border-paper/25">
+                    <Link
+                      href={related.href}
+                      className="block py-3 text-paper transition-colors duration-150 hover:text-paper/75"
+                    >
+                      {related.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </section>
     </>

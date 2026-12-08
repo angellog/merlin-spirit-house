@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Protection Spells | Spiritual Shielding & Defense | Prof. Ndaula",
+    title: "Protection spells and spiritual shielding",
     description:
-      "Protection spells against evil eye, black magic, curses and spiritual attacks. Spiritual shielding by Prof. Ndaula. Free consultation. WhatsApp +256788546704",
+      `For people who feel watched, threatened or relentlessly unlucky. What the work is, what it costs, and what ${CLIENT_TITLE} ${CLIENT_NAME} will not claim about it.`,
     keywords: [
       "protection spells",
       "spiritual shielding",
@@ -28,11 +28,10 @@ export default function ProtectionSpellsPage() {
     <ServicePageTemplate
       title="Protection Spells"
       heroImage="/images/services/protection-spells.jpg"
-      seoH1="Protection Spells & Spiritual Shielding — Defend Against All Attacks"
-      subheading="When the darkness comes for you, the spirits stand in its way through me."
-      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have built spiritual shields around people, families, and businesses that no enemy can penetrate. In a world where unseen forces attack your health, your relationships, your finances, and your peace of mind, protection is not optional — it is survival. Every culture that practices spiritual work has its own methods of shielding, and the West African Vodun and ancestral healing traditions I carry are among the most powerful on earth. I do not offer vague blessings or weak prayers. I construct invisible barriers that deflect negative energy, repel spiritual attacks, and prevent enemies from reaching you through the spirit realm. My clients come to me under siege — suffering from nightmares, illness, misfortune, and the relentless pressure of spiritual warfare — and I make them untouchable. That is my work, and I have been doing it with consistent results for decades.`}
+      seoH1="Protection work for people who feel watched"
+      subheading="For a feeling worth taking seriously, whatever turns out to be behind it."
+      leadParagraph={`I am ${clientTitle} ${clientName}, and protection is the commonest thing I am asked for in over 13 years of practice. People come to me frightened — broken sleep, a heaviness, a sense of being watched — and that is worth taking seriously whatever turns out to be behind it. What I will not tell you is that I can make you untouchable. There is no such thing, and a practitioner who offers it is describing something they cannot deliver. I will also not tell you that a run of bad luck proves someone is working against you. The first conversation costs nothing, and sometimes the honest outcome of it is that no work is needed at all.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20protection%20from%20spiritual%20attack`}
-      icon="⬡"
       whatIsSection={[
         {
           _type: "block",
@@ -42,7 +41,7 @@ export default function ProtectionSpellsPage() {
             {
               _type: "span",
               _key: "ps-wi-s1",
-              text: "Protection spells are among the most essential and ancient forms of spiritual work. In the West African Vodun and ancestral healing traditions, these spells create an invisible barrier around you that deflects negative energy, repels spiritual attacks, and prevents enemies from reaching you through the spirit realm. A spell to protect against the evil eye is different from one that blocks curses, which is different again from one that prevents enemies from sending spirits against you. The healer must first identify the nature and source of the threat, then construct the appropriate spiritual defense. Some protection spells are permanent; others are temporary measures while a deeper problem is resolved.",
+              text: "Protection work is old and it is the commonest thing I am asked for. In the tradition, it is understood as putting something between you and whatever is said to be directed at you, and the form it takes depends on what that is — guarding against the evil eye is a different piece of work from blocking a curse. The first job is working out what is actually going on, which is a conversation rather than a procedure. Some of this work is done once; some of it is a holding measure while something larger is dealt with.",
               marks: [],
             },
           ],
@@ -56,7 +55,7 @@ export default function ProtectionSpellsPage() {
             {
               _type: "span",
               _key: "ps-wi-s2",
-              text: `Protection spells also serve a critical preventive purpose. You do not need to be under active attack to benefit from spiritual shielding. Many clients seek protection before traveling, before entering a new business deal, or during times of vulnerability — after a breakup, during illness, or when facing a jealous rival. Proactive protection is always more effective than emergency defense. A shield built before the attack arrives cannot be breached as easily as one erected under siege. I also teach clients simple daily practices rooted in herbal medicine and ancestral traditions to maintain their shield between sessions. The goal is not just to protect you once — it is to make you spiritually untouchable for good.`,
+              text: `People also ask for it when nothing is wrong — before travelling, before something that matters, or in a bad stretch after a break-up or an illness. That is a reasonable thing to want and I am happy to do it. I will not tell you it makes you untouchable. There is no such thing, and a practitioner who offers it is describing something they cannot deliver. I will also show you the simple daily practices that go with it, because they cost nothing and they do not require me.`,
               marks: [],
             },
           ],
@@ -64,19 +63,19 @@ export default function ProtectionSpellsPage() {
         },
       ]}
       whoNeedsSection={[
-        "You feel watched or followed by an unseen presence that will not leave",
-        "Bad things keep happening to you in an unnatural and relentless pattern",
-        "Someone has threatened to curse you or send spirits against you",
-        "You experience unexplained illness that doctors cannot diagnose or cure",
-        "Your home or business feels heavy, unwelcoming, and spiritually contaminated",
-        "People around you seem to drain your energy or bring you down consistently",
-        "You are going through a major life transition and feel spiritually vulnerable",
-        "You have enemies who are known to practice spiritual work against others",
+        "You feel watched or followed by something you cannot see",
+        "Things keep going wrong in a way that does not feel ordinary to you",
+        "Someone has threatened to curse you or send something against you",
+        "Your home or your business feels heavy to be in",
+        "People around you leave you drained",
+        "You are going through a major change and feel exposed",
+        "You want protection before something begins, with nothing wrong yet",
+        "You want to be told honestly whether any work is needed at all",
       ]}
       processSteps={[
         "Spiritual Reading and Threat Assessment — You contact me and describe the symptoms you are experiencing and any known enemies or sources of spiritual threat. I perform a remote spiritual reading to determine whether you are already under attack, the source of the threat, and the type of protection needed. This reading reveals the exact nature of the spiritual danger you face.",
         "Shield Construction and Ritual Selection — Based on the reading, I select the appropriate ritual — which includes herbal baths, candle shieldings, ancestral wall construction, or mirror spells that reflect attacks back to their sender. I prepare the specific herbs, candles, and materials required for your unique defense. No generic shield covers everything; each protection is built for the specific threat you face.",
-        "Protection Ritual Performance — I perform the protection ritual in sacred space, constructing the spiritual barrier around you, your home, or your business. The ritual is performed within 24 to 48 hours of your consultation. The shield is built layer by layer — each layer addressing a different type of attack. For households, I create a perimeter shield that nothing hostile can cross.",
+        "Protection Ritual Performance — I perform the protection ritual in sacred space, constructing the spiritual barrier around you, your home, or your business. The ritual is performed within 24 to 48 hours of your consultation. Where the work covers a household rather than one person, I will tell you what it covers and what it consists of. I will not tell you that nothing can cross it.",
         "Maintenance Guidance and Reinforcement — After the initial protection, I teach you simple daily practices rooted in ancestral healing and herbal medicine to maintain your shield. If the threat level increases or a new enemy emerges, the shield is reinforced. Regular spiritual check-ups are recommended for those living in environments with high spiritual conflict. I remain available to strengthen your defense whenever needed.",
       ]}
       whatToExpect={[
@@ -88,7 +87,7 @@ export default function ProtectionSpellsPage() {
             {
               _type: "span",
               _key: "ps-we-s1",
-              text: `When you contact me, I ask about the symptoms you are experiencing and any known enemies or sources of spiritual threat. I perform a remote reading to assess your spiritual situation before recommending any work. If protection is needed, the first ritual is performed within 24 to 48 hours. Most clients feel an immediate sense of relief and lightness after the spell is cast — a tangible shift in the energy around them. Client reports consistently describe three signs of protection taking effect: nightmares and night terrors stop completely, the heavy oppressive feeling lifts and is replaced by clarity and calm, and the pattern of unexplained misfortune breaks. Active attacks typically cease within days. Full spiritual fortification takes one to two weeks depending on the severity of the threat. You are never left unprotected at any stage of the process.`,
+              text: `You tell me what has been happening. I do a reading before recommending anything, and sometimes the honest recommendation is that no work is needed. Where it is, the first ritual is usually within a day or two, and in past work the fuller piece has run over a week or two. Those are ranges from experience. I am not going to list the things you will feel afterwards. What people describe varies, including describing nothing, and setting out three signs in advance only teaches you what to report back.`,
               marks: [],
             },
           ],
@@ -121,7 +120,7 @@ export default function ProtectionSpellsPage() {
                 {
                   _type: "span",
                   _key: "ps-faq1-s",
-                  text: "Common signs include a sudden string of bad luck across multiple areas of life, unexplained illness, recurring nightmares, a feeling of heaviness or being watched, relationship breakdowns without cause, and financial problems that appear from nowhere. If these things are happening in a pattern, it is not coincidence. A spiritual reading confirms whether you are under attack and identifies the source.",
+                  text: "What people describe to me is usually some combination of a bad run across several parts of life at once, broken sleep, a heaviness, and a sense of being watched. I am not going to tell you that a pattern proves anything — runs of bad luck are, quite often, runs of bad luck, and a reading is a conversation rather than a test that returns a verdict. If illness is part of what you are describing, start with a doctor.",
                   marks: [],
                 },
               ],
@@ -140,7 +139,7 @@ export default function ProtectionSpellsPage() {
                 {
                   _type: "span",
                   _key: "ps-faq2-s",
-                  text: "Yes. Protection spells are extended to cover your entire household, your children, and your business. Household protection is especially recommended if you suspect someone has been sending negative energy into your home. I create a perimeter shield that nothing hostile can cross. Your entire family becomes spiritually defended.",
+                  text: "Yes — this work is often asked for over a household rather than one person, and that is a normal thing to request. I will describe what I am doing and what it covers. What I will not do is tell you that nothing can cross it.",
                   marks: [],
                 },
               ],
@@ -178,7 +177,7 @@ export default function ProtectionSpellsPage() {
                 {
                   _type: "span",
                   _key: "ps-faq4-s",
-                  text: "Most protection spells are long-lasting, but if the threat level increases or a new enemy emerges, the shield needs reinforcement. I let you know whether your protection is permanent or needs periodic renewal. Regular spiritual check-ups are recommended for those who live in environments with high spiritual conflict.",
+                  text: "Some people ask for it once and never come back; some come back when something changes. I will tell you honestly which I think you need, and that answer is quite often neither. I do not sell a schedule of renewals. If you want to check in, you can, and the conversation is free.",
                   marks: [],
                 },
               ],
@@ -197,7 +196,7 @@ export default function ProtectionSpellsPage() {
                 {
                   _type: "span",
                   _key: "ps-faq5-s",
-                  text: "A properly constructed protection spell by a powerful healer is extremely difficult to breach. However, if you weaken your own shield through fear, doubt, or exposure to corrupting influences, the protection is compromised. Following my guidance for maintaining your spiritual hygiene is essential to keeping the shield intact.",
+                  text: "It might. I would rather say that than give you the usual answer, which is that the work is sound and any failure is down to your fear or your doubt. That answer makes the practitioner right whatever happens and leaves you blaming yourself, and I will not give it to you. If something is not working, tell me, and we will look at it again.",
                   marks: [],
                 },
               ],
@@ -211,8 +210,8 @@ export default function ProtectionSpellsPage() {
         { title: "Voodoo Spells", href: "/voodoo-spells/" },
       ]}
       conversionCopy={{
-        heading: "Do Not Wait for the Next Attack. Shield Yourself Now.",
-        body: `If you sense something is wrong, trust that feeling. Spiritual attacks do not stop on their own — they escalate. Contact ${clientTitle} ${clientName} today for a confidential assessment and immediate protection. The spirits will stand between you and whatever darkness comes your way. Free consultation available now.`,
+        heading: "Tell him what you have been feeling",
+        body: `Fear is worth taking seriously whatever is behind it. Five questions here, then ${clientTitle} ${clientName} reads them himself, and the first conversation is free.`,
       }}
     />
   );
