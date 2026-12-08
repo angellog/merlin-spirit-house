@@ -132,16 +132,25 @@ export default function PricingPage() {
             })}
           </dl>
 
+          {/* These were rendered straight from `pricing.notes` in
+              content/knowledge/knowledge.json, which is the rule list the
+              practice wrote for whoever is answering messages — so the page
+              was showing visitors staff instructions in the imperative:
+              "Quote 'from' figures only", "Never suggest borrowing money".
+              The rules still govern the gate's replies, where they belong;
+              what a reader needs is the commitment those rules produce. */}
           <ul className="mt-10 max-w-[60ch] text-ink-2">
-            {pricing.notes.map((note) => (
+            {[
+              "No hidden fees. Nothing is charged after the work beyond what was agreed before it.",
+              "The “from” figures are a floor, not a price. The exact figure is settled in the free consultation, before anything begins.",
+              "A larger payment does not buy a stronger result, and nobody here will tell you otherwise.",
+              "Nobody here will suggest you borrow money to pay for this.",
+              "Prices are in US dollars, which is what the practice quotes everywhere. Your bank converts at its own rate.",
+            ].map((note) => (
               <li key={note} className="border-b border-rule py-2">
                 {note}
               </li>
             ))}
-            <li className="border-b border-rule py-2">
-              Prices are in US dollars, which is what the practice quotes
-              everywhere. Your bank converts at its own rate.
-            </li>
           </ul>
         </div>
       </section>
