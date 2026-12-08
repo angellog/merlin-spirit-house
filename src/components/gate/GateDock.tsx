@@ -1,7 +1,20 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { WhatsAppMark } from "@/components/Icon";
 import { useGate } from "./GateProvider";
+
+/**
+ * Pages where a floating button must not sit on top of the content.
+ *
+ * /pay/ earns its place here: at 1280x720 the dock covered the line "The
+ * practice will never message you asking for a payment you were not
+ * expecting", which is the anti-fraud warning on a page about money. A
+ * chat button is not worth obscuring that, and the page already offers the
+ * gate in its own copy and in the navigation.
+ */
+const NO_DOCK = ["/pay"];
 
 /**
  * The persistent way in, on every page.
@@ -12,8 +25,11 @@ import { useGate } from "./GateProvider";
  */
 export default function GateDock() {
   const { open, panelOpen, state, inlineActive } = useGate();
+  const pathname = usePathname();
+
   // Nothing to dock to while the conversation is already on screen.
   if (panelOpen || inlineActive) return null;
+  if (NO_DOCK.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return null;
 
   const resuming = state.turn > 0 && state.status === "asking";
 

@@ -192,3 +192,61 @@ test.describe("the pricing page", () => {
     await expect(page.getByText(/the exact figure is settled in the free consultation/i)).toBeVisible();
   });
 });
+
+test.describe("nothing floats over the payment page", () => {
+  /**
+   * Found at 1280x720, where the floating dock sat on top of "The practice
+   * will never message you asking for a payment you were not expecting" —
+   * the anti-fraud line, on the page about money. The dock is suppressed on
+   * /pay/ entirely; this proves it, at the width where it went wrong.
+   */
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 720 },
+    { width: 1024, height: 768 },
+  ]) {
+    test(`no fixed element covers the guidance at ${size.width}x${size.height}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto("/pay/?tier=basic-ritual");
+
+      const covered = await page.evaluate(() => {
+        const fixed = [...document.querySelectorAll("body *")].filter(
+          (el) => getComputedStyle(el).position === "fixed" && el.getBoundingClientRect().width > 0,
+        );
+        const problems: string[] = [];
+        for (const el of fixed) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) continue;
+          const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          const text = under.find(
+            (u) => u !== el && !el.contains(u) && ["P", "LI", "H1", "H2"].includes(u.tagName),
+          );
+          if (text) problems.push(`${el.tagName} covers "${(text.textContent || "").trim().slice(0, 60)}"`);
+        }
+        return problems;
+      });
+
+      expect(covered, `something is floating over the payment copy`).toEqual([]);
+    });
+  }
+
+  test("the dock is gone from /pay/ but still there on the rest of the site", async ({ page }) => {
+    // Counted by what it is — a fixed-position element — rather than by its
+    // words, which also appear in the panel's title and in page copy.
+    const fixedDocks = () =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll("body *")].filter(
+            (el) =>
+              getComputedStyle(el).position === "fixed" &&
+              /talk to the practice|carry on where you stopped/i.test(el.textContent || ""),
+          ).length,
+      );
+
+    await page.goto("/pay/?tier=basic-ritual");
+    expect(await fixedDocks(), "no floating dock belongs on the payment page").toBe(0);
+
+    await page.goto("/pricing/");
+    expect(await fixedDocks(), "the dock should still be everywhere else").toBeGreaterThan(0);
+  });
+});
