@@ -386,11 +386,40 @@ declines, and in several places tell the reader to go elsewhere — to a
 doctor, or to free debt advice, which the money page now names as better at
 its job than this practice is.
 
+### The FAQ
+
+Twenty questions, ten of them rewritten. The worst was question 5 — **"Can
+you cast a spell without the other person knowing?"** — answered **"Yes,
+most spiritual work does not require the other person's knowledge or
+consent."** The gate refuses that request, the service pages now decline it,
+and the FAQ was answering it with yes. It now answers no, and says that
+distance is not the issue, consent is.
+
+Also rewritten: the claimed success rate ("very high", "significant
+improvement in most instances") now says there isn't one and explains what
+it would take to know; the confidentiality answer ("never shared, never
+compromised") now states the limit the disclaimer already states, that
+nothing sent over the internet can be guaranteed and this is not an
+encrypted service; "how do I know if I have a curse on me" no longer says a
+practitioner can determine it; and the lineage answer no longer compares
+itself to a licensed physician, saying instead that there is no regulator,
+no register and no qualification anyone could look up.
+
 `tests/unit/promises.test.ts` is the guard. Fifteen construction patterns,
 checked against every page, with a clause-level refusal guard so that a page
 *declining* a thing does not read as a page offering it — the same technique
 as the negation guard in the safeguarding rules. It fails the build, so this
 cannot come back quietly.
+
+The guard has a self-test, because a guard that excuses sentences will
+otherwise quietly become a way of passing. It feeds the fourteen real
+sentences that were live on the site back through the patterns and asserts
+each is still caught, and feeds the refusals written to replace them through
+and asserts each is still allowed. Writing it found three holes immediately
+— including that the refusal guard was excusing "you are never left
+unprotected", a promise, because it contained the word "never". A refusal
+now has to be a declining construction with a subject, not a negative
+word.
 
 A grammar bug surfaced in the same pass: the service template's head read
 "What traditional healing actually are". It now agrees with the title.

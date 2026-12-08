@@ -31,8 +31,18 @@ const BANNED: [string, RegExp, string][] = [
   ],
   [
     "a guaranteed outcome",
-    /\byou are (?:not just freed|shielded|never left (?:unprotected|wondering|alone))\b/i,
+    /\byou are (?:not just freed|shielded|never left (?:unprotected|wondering|alone|to wonder))\b/i,
     "do not promise a state the practitioner cannot verify",
+  ],
+  [
+    "a guaranteed outcome",
+    /\b(?:attacks?|symptoms?|nightmares?|problems?)\s+(?:typically\s+)?(?:cease|stop|end|lift|disappear)\b/i,
+    "state what the work is, not what it will end",
+  ],
+  [
+    "covert work on a third party",
+    /\battribute their feelings to their own emotions\b/i,
+    "the practice does not work on someone who has not been told",
   ],
   [
     "a result on a timescale",
@@ -110,7 +120,16 @@ const BANNED: [string, RegExp, string][] = [
  * count. Same reasoning as the negation guard in `src/lib/gate/safety.ts`.
  */
 const CLAUSE_BREAK = /[.!?;]|\b(?:but|although|though|however)\b/gi;
-const REFUSAL = /\b(?:not|never|no|decline[sd]?|refuse[sd]?)\b|\bn'?t\b/i;
+const CLAUSE_END = /[.!?;]/;
+
+/**
+ * A refusal is the practice saying it will not do a thing. A bare "never" is
+ * not one — "you are never left unprotected" is a promise, and an early
+ * version of this guard excused it for containing the word. So the pattern
+ * requires a declining construction with a subject, not a negative word.
+ */
+const REFUSAL =
+  /\b(?:I|we)\s+(?:do|did|will|would|am|are|have)\s*n(?:o|')?t\b|\b(?:I|we)\s+(?:never|decline|refuse|avoid)\b|\b(?:is|are)\s+what\s+(?:I|we)\s+(?:decline|refuse)\b|\bnot?\s+(?:take|taking)\s+on\b|\b(?:I|we)\s+(?:am|are)\s+not\s+going\s+to\b|\byou\s+will\s+not\s+find\b|\bwill\s+not\s+(?:claim|tell|promise|give|list|do|perform|offer|take)\b|\bdo\s+not\s+(?:do|perform|offer|take|claim|promise)\b/i;
 
 function declined(source: string, index: number): boolean {
   const before = source.slice(Math.max(0, index - 400), index);
@@ -118,7 +137,14 @@ function declined(source: string, index: number): boolean {
   for (const m of before.matchAll(CLAUSE_BREAK)) {
     clauseStart = (m.index ?? 0) + m[0].length;
   }
-  return REFUSAL.test(before.slice(clauseStart));
+  if (REFUSAL.test(before.slice(clauseStart))) return true;
+
+  // A refusal can sit on either side of the thing refused: "I do not take on
+  // work meant to punish" and "work meant to punish ... is what I decline"
+  // say the same thing. Look forward to the end of the clause too.
+  const after = source.slice(index, index + 400);
+  const end = after.search(CLAUSE_END);
+  return REFUSAL.test(after.slice(0, end === -1 ? after.length : end));
 }
 
 function pagePaths(dir: string): string[] {
@@ -238,4 +264,60 @@ describe("and the blog does not either", () => {
       }
     }
   });
+});
+
+/**
+ * A guard that excuses sentences needs proving, or it quietly becomes a way
+ * of passing. These are the real sentences that were live on the site. Every
+ * one must still be caught, and every refusal written to replace them must
+ * still be allowed.
+ */
+describe("the guard itself", () => {
+  const ALL = [...BANNED, ...BLOG_BANNED];
+
+  function caught(sentence: string): boolean {
+    for (const [, pattern] of ALL) {
+      for (const m of sentence.matchAll(new RegExp(pattern, "gi"))) {
+        if (!declined(sentence, m.index ?? 0)) return true;
+      }
+    }
+    return false;
+  }
+
+  const WAS_LIVE = [
+    "Client reports consistently describe three signs of protection taking effect.",
+    "Active attacks typically cease within days.",
+    "You are never left unprotected at any stage of the process.",
+    "Most clients begin to feel improvement within the first week.",
+    "Physical symptoms that resisted medical treatment begin to ease.",
+    "Vodun can be directed toward justice and retribution when someone has caused genuine harm.",
+    "The person simply feels drawn to you. They attribute their feelings to their own emotions, never to a spell.",
+    "I have performed thousands of binding spells with confirmed results over 13 years of practice.",
+    "If you weaken your own shield through fear, doubt, or exposure to corrupting influences, the protection is compromised.",
+    "In the majority of cases, roughly seventy percent, clients begin to see tangible results.",
+    "I have spent over twenty-five years breaking curses that have haunted families.",
+    "Most money blockages are cleared within 7 to 14 days of the initial ritual.",
+    "If you recognize these patterns in your family, you are almost certainly dealing with a generational curse.",
+    "Over twenty-five years, I have brought back thousands of couples.",
+  ];
+
+  for (const sentence of WAS_LIVE) {
+    it(`still catches: "${sentence.slice(0, 52)}..."`, () => {
+      assert.ok(caught(sentence), "this was live on the site and must be caught");
+    });
+  }
+
+  const REFUSALS = [
+    "I do not take on work meant to punish, injure or control anyone.",
+    "Work aimed at another person, to punish, injure, compel or control them, is what I decline.",
+    "You will not find a success rate on this site, not seventy per cent, not eighty.",
+    "I will not claim consistency, or thousands of confirmed results.",
+    "I am not going to tell you that results appear within days.",
+  ];
+
+  for (const sentence of REFUSALS) {
+    it(`allows the refusal: "${sentence.slice(0, 52)}..."`, () => {
+      assert.ok(!caught(sentence), "a page declining a thing is not a page offering it");
+    });
+  }
 });

@@ -67,7 +67,7 @@ SANITY_REVALIDATE_SECRET
 npm ci
 npm run typecheck          # tsc --noEmit
 npm run lint               # eslint
-npm test                   # 158 unit tests
+npm test                   # 179 unit tests
 npm run build              # next build + next-sitemap
 npm run test:e2e           # 174 Playwright checks against the built site
 ```
