@@ -98,18 +98,22 @@ export default function PricingPage() {
                   key={tier.name}
                   className="grid gap-x-8 gap-y-4 border-b border-rule py-10 first:pt-0 lg:grid-cols-12"
                 >
-                  <div className="lg:col-span-4">
-                    <dt className="title-body mb-2">{tier.name}</dt>
-                    <p
-                      className={`font-display tabular-nums leading-none text-ink ${
+                  {/* The name and the price are one term, and <dt> has to be
+                      a direct child of the row <div> — a second wrapper here
+                      put it two levels below the <dl> and broke the list for
+                      a screen reader. */}
+                  <dt className="lg:col-span-4">
+                    <span className="title-body mb-2 block">{tier.name}</span>
+                    <span
+                      className={`block font-display tabular-nums leading-none text-ink ${
                         free
                           ? "text-[clamp(2.25rem,5vw,3.5rem)]"
                           : "text-[clamp(1.5rem,2.6vw,2.25rem)]"
                       }`}
                     >
                       {tier.price}
-                    </p>
-                  </div>
+                    </span>
+                  </dt>
                   <dd className="lg:col-span-7 lg:col-start-6">
                     <p className="mb-4 max-w-[52ch] text-ink-2">{detail?.what}</p>
                     <ul className="border-t border-rule">

@@ -69,7 +69,11 @@ export default function HomePage() {
     jobTitle: business.role,
     description: `Born into a lineage of traditional healers, ${clientTitle} ${clientName} has practised ancestral spiritual work for over ${clientYears} years from Kampala, mostly for clients in Britain, Ireland and western Europe.`,
     url: `${clientDomain}/about/`,
-    image: practiceImage,
+    // No `image`. Schema.org Person.image means a picture OF that person, and
+    // Google renders it as a headshot. The only photographs here are of the
+    // work — hands, the shrine, an offering bowl — and passing one off as his
+    // likeness in structured data is the same kind of claim this site spent
+    // its redesign removing. It goes back the day a portrait exists.
     worksFor: {
       "@type": "Organization",
       name: business.name,

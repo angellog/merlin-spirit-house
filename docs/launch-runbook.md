@@ -67,9 +67,9 @@ SANITY_REVALIDATE_SECRET
 npm ci
 npm run typecheck          # tsc --noEmit
 npm run lint               # eslint
-npm test                   # 116 unit tests
+npm test                   # 134 unit tests
 npm run build              # next build + next-sitemap
-npm run test:e2e           # 74 Playwright checks against the built site
+npm run test:e2e           # 126 Playwright checks against the built site
 ```
 
 `.github/workflows/ci.yml` runs all of that on every pull request, so a red

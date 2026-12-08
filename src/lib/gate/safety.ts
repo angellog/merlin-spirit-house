@@ -38,10 +38,20 @@ const RULES: Rule[] = [
       /\btak(?:e|ing)\s+my\s+own\s+life\b/i,
       /\bend(?:ing)?\s+(?:my\s+life|it\s+all)\b/i,
       /\b(?:want|wanted|wish)\w*\s+to\s+(?:die|be\s+dead)\b/i,
-      /\b(?:don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(?:live|be\s+here|go\s+on|carry\s+on)\b/i,
+      // "be alive" belongs here as much as "live": "I don't want to be alive
+      // any more" is one of the commonest ways this is said, and the rule
+      // read past it until an accessibility run happened to type it in.
+      // The trailing lookahead is load-bearing. Without it this read "I do
+      // not want to live WITH HIM any more" as suicidal ideation — on a site
+      // whose subject is relationships ending, which makes it one of the
+      // likelier sentences anyone will type. "live", "carry on" and "go on"
+      // all take an object that changes the meaning completely.
+      /\b(?:don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(?:live|be\s+alive|be\s+here|go\s+on|carry\s+on|exist)\b(?!\s+(?:with|without|in|at|near|next\s+to|together|abroad|alone|under|around|there|like\s+that))/i,
       /\bself[-\s]?harm\w*/i,
       /\bcut(?:ting)?\s+my\s?self\b/i,
-      /\bno\s+(?:reason|point)\s+(?:to|in)\s+(?:live|living|going\s+on)\b/i,
+      /\b(?:want|wanted|going)\w*\s+to\s+hurt\s+my\s?self\b/i,
+      /\bno\s+(?:reason|point)\s+(?:to|in)\s+(?:live|living|going\s+on|being\s+here)\b/i,
+      /\bnothing\s+(?:left\s+)?to\s+live\s+for\b/i,
       /\bbetter\s+off\s+(?:dead|without\s+me)\b/i,
     ],
   },
@@ -135,12 +145,47 @@ export const isStopFlag = (flag: BoundaryFlag): flag is CareReason =>
   STOP_FLAGS.has(flag);
 
 /** Reads one answer. Pure, order-stable, and never throws on odd input. */
+/**
+ * Clause boundaries. A negation only governs the clause it is in: in "I do
+ * not want to hurt him, I want it to stop" the "not" governs the first half,
+ * and in "he left, I want to hurt him" it governs nothing.
+ */
+const CLAUSE_BREAK = /[.!?;,]|\b(?:but|although|though|however|except)\b/i;
+
+const NEGATOR = /\b(?:not|never|no)\b|\bn'?t\b/i;
+
+/**
+ * Is the match at `index` inside a clause that was already negated?
+ *
+ * Only the redirect rules use this. A miss on "I want revenge" costs a
+ * declined framing that the practitioner would catch in conversation; a false
+ * positive tells someone who just said they do NOT want to hurt anyone that
+ * they were read as asking to. That asymmetry does not hold for the stop
+ * rules, where a miss can cost far more, so they are never negation-guarded.
+ */
+function negatedBefore(text: string, index: number): boolean {
+  const before = text.slice(0, index);
+  let clauseStart = 0;
+  for (const m of before.matchAll(new RegExp(CLAUSE_BREAK, "gi"))) {
+    clauseStart = (m.index ?? 0) + m[0].length;
+  }
+  return NEGATOR.test(before.slice(clauseStart));
+}
+
 export function screen(text: string): SafetyVerdict {
   const value = typeof text === "string" ? text : "";
   const flags: BoundaryFlag[] = [];
+
   for (const rule of RULES) {
-    if (rule.patterns.some((p) => p.test(value))) flags.push(rule.flag);
+    const hit = rule.patterns.some((pattern) => {
+      const match = pattern.exec(value);
+      if (!match) return false;
+      if (rule.severity === "stop") return true;
+      return !negatedBefore(value, match.index);
+    });
+    if (hit) flags.push(rule.flag);
   }
+
   return classify(flags);
 }
 

@@ -74,6 +74,13 @@ export default function GateConversation({
             ? "gate-band overflow-y-auto px-5 py-5"
             : "flex-1 overflow-y-auto px-5 py-5"
         }
+        // The transcript scrolls once the conversation is a few turns old.
+        // Without a tabindex a keyboard-only user can reach the composer but
+        // cannot scroll back to read what they were asked — so it needs to
+        // be focusable, and needs a name once it is.
+        tabIndex={0}
+        role="group"
+        aria-label="The conversation so far"
       >
         {/* The transcript announces its own additions. A separate live
             region repeating the last line would read everything twice. */}

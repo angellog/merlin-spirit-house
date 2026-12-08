@@ -256,6 +256,62 @@ in any later pass:
   nothing is promised in it" is doing more work than any testimonial on the
   site. It should not be warmed up.
 
+## The accessibility pass
+
+Every route and every state of the gate is audited against WCAG 2.1 A and AA
+by `tests/e2e/a11y.spec.ts` — 52 checks across desktop and phone, run in CI.
+Axe's "best-practice" rules are deliberately excluded: they are opinions, and
+failing a build on one teaches people to ignore the suite.
+
+This matters more here than on most sites. The gate is the only route to a
+consultation — there is no phone number and no bare WhatsApp link left
+anywhere — so someone who cannot drive the conversation cannot reach the
+practice at all.
+
+Three real defects were found and fixed:
+
+1. **The price list was not a list.** `/pricing/` wrapped each `<dt>` two
+   divs deep inside the `<dl>`, which breaks the term/definition pairing a
+   screen reader reads out. The four tiers were announced as loose text with
+   no relationship between a name and its price. The name and the price are
+   now one `<dt>`, a direct child of its row.
+2. **The transcript could not be scrolled from the keyboard.** The
+   conversation scrolls once it is a few turns old, and the scrolling region
+   had no `tabindex` — so a keyboard-only user could reach the composer but
+   could not scroll back to read what they had been asked. It is focusable
+   now, and named, because a focusable region needs a name.
+3. **`Person.image` in the structured data pointed at a photograph of hands
+   and a divination set.** Schema.org's `Person.image` means a picture of
+   that person, and Google renders it as a headshot. Passing off a photograph
+   of the work as his likeness is the same kind of claim this redesign spent
+   its whole effort removing, so the property is gone until a portrait
+   exists.
+
+### And two safeguarding bugs the audit turned up by accident
+
+Typing a crisis disclosure into the gate to audit the reply is how both of
+these were found. Neither was introduced by the redesign; both were in the
+rules from the start.
+
+- **"I do not want to be alive any more" did not stop the conversation.** The
+  rule covered "want to die", "do not want to live" and "better off dead",
+  but not "be alive" — one of the commonest ways it is said. Someone
+  disclosing suicidal ideation in those words would have been asked the next
+  qualifying question. Four more phrasings were added alongside it ("do not
+  want to exist", "nothing left to live for", "want to hurt myself").
+- **"I do not want to live with him any more" was read as suicidal
+  ideation**, and **"I do not want to hurt him, I only want it to stop"** was
+  read as a request to harm someone. On a site whose subject is relationships
+  ending, both are likely sentences, and both would have told a frightened
+  person their words were read as something they did not say. The first was
+  an object-attachment bug — "live" takes an object that changes the meaning
+  — and is fixed with a lookahead. The second is fixed with a clause-level
+  negation guard that applies only to the redirect rules, never to the stop
+  rules, because the cost of a miss is not symmetrical.
+
+`tests/unit/safety.test.ts` now carries 18 more cases covering both
+directions of all three.
+
 ## What the page would most like next
 
 In order of how much each would improve the site:

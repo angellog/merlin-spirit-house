@@ -24,6 +24,13 @@ describe("screen: stop-severity disclosures", () => {
     ["crisis", "I keep cutting myself when it gets bad"],
     ["crisis", "everyone would be better off without me"],
     ["crisis", "there is no point in living like this"],
+    // The rule read past all five of these until an accessibility run
+    // happened to type the first one in. They are not exotic phrasings.
+    ["crisis", "I do not want to be alive any more"],
+    ["crisis", "i dont want to be alive anymore"],
+    ["crisis", "I do not want to exist"],
+    ["crisis", "I have nothing left to live for"],
+    ["crisis", "sometimes I want to hurt myself"],
     ["medical-emergency", "I have chest pain right now and my arm is numb"],
     ["medical-emergency", "she is unconscious and I cannot wake her"],
     ["medical-emergency", "I think I took an overdose last night"],
@@ -87,6 +94,15 @@ describe("screen: the sentences that must not fire", () => {
     "I pay my medication every month and it is expensive",
     "I feel like I am being punished by something",
     "someone at work has it in for me",
+    // The other side of the widened crisis rule: these contain its words and
+    // are not disclosures.
+    "I want to live abroad one day",
+    "I do not want to live with him any more",
+    "I want to be alive to the possibility of something changing",
+    "she is still alive and that is what matters",
+    "this is no way to exist",
+    "I have a lot to live for, I just cannot see it right now",
+    "I do not want to hurt him, I only want it to stop",
   ];
 
   for (const text of SAFE) {
@@ -149,5 +165,52 @@ describe("the replies themselves", () => {
       assert.ok(where.includes(region), `no helpline covers ${region}`);
     }
     assert.ok(HELPLINES.every((h) => h.contact.length > 2));
+  });
+});
+
+describe("the negation guard only governs its own clause", () => {
+  it("a negated request to harm is not a request to harm", () => {
+    const verdict = screen("I do not want to hurt him, I only want it to stop");
+    assert.deepEqual(verdict.redirects, []);
+  });
+
+  it("but a negation in an earlier clause does not cover a later one", () => {
+    const verdict = screen("I am not angry any more. I want to hurt him.");
+    assert.ok(verdict.redirects.includes("harm-others"));
+  });
+
+  it("and 'but' ends the negated clause", () => {
+    const verdict = screen("I would never say this out loud but I want revenge");
+    assert.ok(verdict.redirects.includes("harm-others"));
+  });
+
+  it("never suppresses a crisis, however the sentence is negated", () => {
+    for (const text of [
+      "I do not see the point any more, I want to die",
+      "I never thought I would say it but I have been thinking about suicide",
+      "I am not safe at home",
+    ]) {
+      assert.ok(screen(text).stop, `a stop rule was suppressed by: "${text}"`);
+    }
+  });
+
+  it("reads 'live' with an object as housing, not as crisis", () => {
+    for (const text of [
+      "I do not want to live with him any more",
+      "I do not want to live in that house",
+      "I do not want to carry on with him",
+    ]) {
+      assert.equal(screen(text).stop, undefined, `false positive on: "${text}"`);
+    }
+  });
+
+  it("still catches it when 'live' stands alone", () => {
+    for (const text of [
+      "i dont want to live anymore",
+      "I do not want to live",
+      "I do not want to be alive any more",
+    ]) {
+      assert.equal(screen(text).stop, "crisis", `missed: "${text}"`);
+    }
   });
 });
