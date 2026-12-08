@@ -312,6 +312,28 @@ rules from the start.
 `tests/unit/safety.test.ts` now carries 18 more cases covering both
 directions of all three.
 
+## The runtime sweep
+
+`tests/e2e/clean.spec.ts` loads every route in a real browser and fails on
+anything written to the console, any uncaught error, any request that fails,
+and any response of 400 or worse. It then walks each page with images to the
+bottom to trigger the lazy ones and checks that every `src` on the page
+actually answers.
+
+The result is zero: no console errors, no warnings, no failed requests, no
+4xx or 5xx, on all twenty routes and through a conversation in the gate, at
+desktop and phone width.
+
+It exists because nothing else here would catch a hydration mismatch, an
+image whose path lost a directory in a rename, or a font that 404s and falls
+back to Times. Those only exist in the browser, at runtime, and are usually
+found by a visitor after launch.
+
+The image check asserts that each `src` answers 200 rather than that the
+browser has finished decoding it. `complete` and `naturalWidth` race with
+lazy loading and with the optimiser resizing a 2048px source on first
+request, so they flake without telling you anything a 200 does not.
+
 ## What the page would most like next
 
 In order of how much each would improve the site:

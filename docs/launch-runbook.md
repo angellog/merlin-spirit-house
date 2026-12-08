@@ -69,7 +69,7 @@ npm run typecheck          # tsc --noEmit
 npm run lint               # eslint
 npm test                   # 134 unit tests
 npm run build              # next build + next-sitemap
-npm run test:e2e           # 126 Playwright checks against the built site
+npm run test:e2e           # 174 Playwright checks against the built site
 ```
 
 `.github/workflows/ci.yml` runs all of that on every pull request, so a red
