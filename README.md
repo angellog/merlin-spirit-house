@@ -42,7 +42,7 @@ npm run dev                    # http://localhost:3000
 The unit tests need no browser and no network. The end-to-end suite builds
 the site and drives it at desktop and phone sizes; it is the only place the
 safeguarding behaviour is checked in a real browser, so run it before any
-release.
+release. `.github/workflows/ci.yml` runs all five on every pull request.
 
 ## Layout
 

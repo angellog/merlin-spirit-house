@@ -72,6 +72,9 @@ npm run build              # next build + next-sitemap
 npm run test:e2e           # 66 Playwright checks against the built site
 ```
 
+`.github/workflows/ci.yml` runs all of that on every pull request, so a red
+tick on GitHub means one of them failed before you got to it.
+
 For cPanel, `scripts/package-cpanel.sh` and `CPANEL-LAUNCH.md` describe the
 standalone bundle. `next.config.ts` already sets `output: "standalone"` and
 `trailingSlash: true`; every internal link in the site uses the
