@@ -30,7 +30,7 @@ export default function LoveSpellsPage() {
       heroImage="/images/services/love-spells.jpg"
       seoH1="Love spells, and what they cannot do"
       subheading="Work for a relationship that has gone cold, gone quiet, or gone."
-      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have reunited thousands of separated lovers, stopped divorces that seemed inevitable, and drawn soulmates together across impossible distances. Love is the most powerful force in the spirit realm, and when the channels of love are blocked by jealousy, curses, or negative energy, the suffering is unbearable. I do not offer false hope or empty promises. I perform the ancestral work that clears those channels and restores the love that belongs to you. Every love spell I cast begins with a spiritual reading — I see the exact obstacles standing between you and the one you love — and I remove them with precision. My clients call me because my work produces results they can see and feel. I am here because the spirits sent me to heal broken hearts.`}
+      leadParagraph={`I am ${clientTitle} ${clientName}, and I have done this work for over 13 years, mostly for people whose relationship has broken down and who have run out of people to tell. Love is the thing I am asked about most. What I will not do is tell you I can bring a particular person back, put a date on it, or quote you a number of couples reunited. I have no record that could support a figure like that, and nor does anyone who offers you one. I also do not take on work aimed at making someone act against their own will, or work on a person who does not know about it. The first conversation is free, and it is where I tell you honestly what I think.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20love%20situation`}
       whatIsSection={[
         {
@@ -63,19 +63,19 @@ export default function LoveSpellsPage() {
         },
       ]}
       whoNeedsSection={[
-        "Your partner has grown cold and distant without explanation",
-        "An ex has moved on but you know the love was real",
-        "You keep attracting the wrong kind of partner repeatedly",
-        "Your relationship feels cursed or blocked by outside interference",
-        "You want to deepen commitment or bind your relationship permanently",
-        "Someone is deliberately interfering in your relationship",
-        "You feel a spiritual blockage preventing love from entering your life",
-        "You need to stop a divorce or separation immediately",
+        "Your partner has grown cold or distant and will not say why",
+        "Someone has left and you have not been able to put it down",
+        "You keep ending up in the same kind of relationship",
+        "Something outside the relationship has been interfering with it",
+        "You and your partner both want to repair it",
+        "You feel blocked from relationships altogether",
+        "A separation is happening and you want to talk to someone before you act",
+        "You want to know whether this work is even the right thing to ask for",
       ]}
       processSteps={[
         "Consultation and Spiritual Reading — You contact me via WhatsApp and describe your love situation in full detail. I perform a spiritual reading to identify the root cause of the separation, coldness, or blockage. I tell you honestly whether the spell will work and what kind of results to expect. This reading reveals what no ordinary person can see.",
         "Ritual Preparation — Based on the reading, I select the exact combination of herbs, candle colors, ancestral prayers, and ritual timing required for your unique situation. Every element is chosen for its specific spiritual resonance — I never use generic or one-size-fits-all approaches. The spirits respond to precision, and I prepare with exactitude.",
-        "Spell Casting and Ancestral Invocation — I perform the ritual in sacred space, calling upon the ancestral spirits and the forces of love to open the channels between you and your beloved. The work is done with full authority and decades of proven practice. You do not need to be present — spiritual work transcends physical distance.",
+        "Spell Casting and Ancestral Invocation — I perform the ritual in sacred space, calling upon the ancestral spirits and the forces of love to open the channels between you and your beloved. The work is done as I was taught to and decades of proven practice. You do not need to be present — spiritual work transcends physical distance.",
         "Follow-Up and Confirmation — After the ritual, I monitor the spiritual progress through follow-up readings. I check whether the spirits have accepted the work and whether the energy is moving as intended. If adjustments are needed, I make them. You receive clear guidance on what signs to watch for and when to expect results. I remain available until the work is complete.",
       ]}
       whatToExpect={[
@@ -87,7 +87,7 @@ export default function LoveSpellsPage() {
             {
               _type: "span",
               _key: "ls-we-s1",
-              text: `When you reach out, you receive a response within hours — often sooner. The first conversation is a spiritual assessment where I read the energy around your love situation. You are told honestly whether the spell will work and what to expect. If you proceed, the ritual work begins immediately. Most clients notice shifts within 3 to 14 days: a text from an ex, a sudden change in their partner's behavior, a new romantic connection appearing unexpectedly. Full results typically manifest within one lunar cycle (28 days). Client reports consistently describe three key signs: the target person reaches out without prompting, arguments and coldness dissolve, and the emotional bond intensifies beyond what it was before. You are never left wondering — follow-up support is included, and I stay with you until the work is done.`,
+              text: `You usually hear back the same day. The first conversation is about what happened, in your own words, and it costs nothing. I will tell you what I think — including, often enough, that I do not think there is work here worth you paying for. If we go ahead, the work begins within a few days, and the longer pieces run across a lunar cycle. What I will not do is tell you what they are going to do. Not a text in three days, not a change of heart in a month. I cannot see that, nobody can, and a list of signs to watch for only trains you to read every ordinary thing that happens as proof. You will hear from me about what I have done. The rest you will judge for yourself.`,
               marks: [],
             },
           ],
@@ -120,7 +120,7 @@ export default function LoveSpellsPage() {
                 {
                   _type: "span",
                   _key: "ls-faq1-s",
-                  text: "Yes, when performed by an experienced healer with genuine spiritual authority. Love spells are not magic tricks — they are a form of ancestral energy work practiced across West Africa for generations. The key is having a healer who can accurately read your situation and direct the right kind of spiritual force toward it. I have performed thousands of love spells with consistent results over 13 years.",
+                  text: "I can tell you what I honestly can: this is an old tradition, I have practised it for thirteen years, and people come back and send others. That is the evidence I have. What I will not claim is consistency, or thousands of confirmed results. I do not keep a record that could support it, and neither does anyone else who tells you they do.",
                   marks: [],
                 },
               ],
@@ -139,7 +139,7 @@ export default function LoveSpellsPage() {
                 {
                   _type: "span",
                   _key: "ls-faq2-s",
-                  text: "Most clients begin to notice changes within 3 to 14 days. Full results typically manifest within one lunar cycle (about 28 days). Some complex situations — such as long separations or deep curses on the relationship — require additional work over a longer period. I always set realistic expectations during the initial reading.",
+                  text: "The work itself is usually done within a few days, and the longer pieces across a lunar cycle or more. That is how long the work takes, and it is the only part of this I can put a time on. When anything changes, or whether it does, is not something I can date for you.",
                   marks: [],
                 },
               ],
@@ -158,7 +158,7 @@ export default function LoveSpellsPage() {
                 {
                   _type: "span",
                   _key: "ls-faq3-s",
-                  text: "No. A love spell opens the heart and clears the spiritual blockages that prevent love from flowing. It does not force someone against their will — it awakens what is already there but has been buried by fear, interference, or negative energy. True love cannot be manufactured; it is uncovered and strengthened.",
+                  text: "It should not be, and where someone wants it to be, I decline. In the tradition this work is understood as clearing what sits between two people rather than compelling one of them. But the distinction only means something if a practitioner holds to it, so here is where I hold it: I do not take on work aimed at making a specific person act against their own will, however it is phrased. If that is what you are after, I will say no.",
                   marks: [],
                 },
               ],
@@ -177,7 +177,7 @@ export default function LoveSpellsPage() {
                 {
                   _type: "span",
                   _key: "ls-faq4-s",
-                  text: "Yes, depending on the spiritual connection between you. The longer the separation, the more stubborn the spiritual block, and the more powerful the work required. During the initial reading, I assess whether the connection still exists and what is realistically achievable. I have successfully reunited couples separated for over a decade.",
+                  text: "People ask me this often, usually after a long time of hoping. I am not going to promise you that it can, and I am not going to quote you a decade-long reunion to make the sale. The longer the separation, the more likely it is that the honest answer is no — and that is an answer I would rather give you for free, now, than after you have paid for something. Bring it to the first conversation. It will cost you nothing to hear.",
                   marks: [],
                 },
               ],
@@ -196,7 +196,7 @@ export default function LoveSpellsPage() {
                 {
                   _type: "span",
                   _key: "ls-faq5-s",
-                  text: "No. The person simply feels drawn to you, thinks of you more often, or experiences a change of heart. They attribute their feelings to their own emotions — never to a spell. The work is invisible to the untrained eye. This is how ancestral spiritual work has always functioned.",
+                  text: "This is the question I am most careful about, because of what is usually behind it. I do not do work on a person who does not know about it and has not agreed to it. Covert work on someone else is exactly the kind of request I turn down, and I would rather lose the enquiry than take it. If you are asking because you want someone back and do not want to be embarrassed, that is a different thing, and it is fine — the work I would do in that case is on your side of it, and there is nothing to hide.",
                   marks: [],
                 },
               ],

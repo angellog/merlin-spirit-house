@@ -30,7 +30,7 @@ export default function VoodooSpellsPage() {
       heroImage="/images/services/voodoo-rituals.jpg"
       seoH1="Voodoo spells, and nothing against anyone"
       subheading="Vodun, for people who were wronged. No work is taken to injure a person."
-      leadParagraph={`I am ${clientTitle} ${clientName}, an initiated practitioner of West African Vodun with over 13 years of experience commanding the spirits that ordinary healers cannot reach. Voodoo is not evil — it is the most complete and direct spiritual system on earth for communicating with the unseen world. It encompasses healing, protection, justice, love, and retribution. The Loa, the ancestors, the forces of nature — these spirits are real, and they respond to those who know how to approach them with respect and authority. I was initiated through a lineage that stretches back generations, and I carry the spiritual authority that this work demands. When I perform voodoo, every element has a purpose, every word carries power, and every gesture opens a channel between the visible and invisible worlds. My clients come to me when ordinary methods have failed, and the voodoo I perform delivers results that defy explanation.`}
+      leadParagraph={`I am ${clientTitle} ${clientName}, an initiated practitioner of West African Vodun with over 13 years of practice. Vodun is widely misunderstood: it is a complete system for approaching the unseen world, with its own structure of ritual, offering and invocation, handed down rather than improvised. It is also talked about in terms of justice and retribution, so let me be exact about what happens here. I do not take on work meant to punish, injure or control anyone, whatever they are said to have done, and I will not reframe it as justice in order to accept it. What I do take on is protection, curse work, ancestral work, and work for people whose lives have come apart. If you are after the other thing, I am not your practitioner.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20voodoo%20matter`}
       whatIsSection={[
         {
@@ -41,7 +41,7 @@ export default function VoodooSpellsPage() {
             {
               _type: "span",
               _key: "vs-wi-s1",
-              text: "Voodoo — or Vodun, as it is properly known in its West African origin — is one of the most misunderstood spiritual traditions on earth. Originating in the kingdoms of Dahomey and Kongo and carried across oceans by those who refused to abandon their ancestral ways, Vodun is not darkness or evil. It is a complete spiritual system for communicating with the unseen world. It encompasses healing, protection, justice, love, and retribution. The spirits that Vodun calls upon — the Loa, the ancestors, the forces of nature — are real, and they respond to those who approach them with the proper initiation and authority.",
+              text: "Voodoo — or Vodun, as it is properly known in its West African origin — is one of the most misunderstood spiritual traditions on earth. Originating in the kingdoms of Dahomey and Kongo and carried across oceans by those who refused to abandon their ancestral ways, Vodun is not darkness or evil. It is a complete spiritual system for communicating with the unseen world. It covers healing, protection and matters of the heart. The spirits it calls on — the Loa, the ancestors, the forces of nature — are approached with offerings and invocation by someone who has been initiated to do it. It is also worth saying plainly what I do not take on: I do not do work meant to punish, injure or control anyone. That is a real part of how Vodun is talked about, and it is not part of what I offer.",
               marks: [],
             },
           ],
@@ -55,7 +55,7 @@ export default function VoodooSpellsPage() {
             {
               _type: "span",
               _key: "vs-wi-s2",
-              text: `A voodoo spell differs from other forms of spiritual work in its intensity and precision. It calls upon specific spirits and uses specific materials — bones, herbs, fire, earth, water — each chosen for its resonance with the desired outcome. When I perform voodoo work, every element serves a purpose, every word carries power, and every gesture opens a channel between the visible and invisible worlds. Voodoo spells are used for a wide range of purposes: to bind a lover, to punish a wrongdoer, to protect against enemies, to attract money, to break a curse, to compel truth, to demand justice where none has been given. The power of Vodun lies in its directness — it does not ask politely. It commands. And when performed by a true practitioner, the spirits obey.`,
+              text: `Vodun work is more structured than general spellwork. It calls on named spirits and uses particular materials — herbs, fire, earth, water — chosen by the tradition rather than by preference, and the sequence matters. What I am asked for, and what I take on, is protection, curse work, ancestral work, and work for someone whose relationship has broken down. What I decline is anything aimed at a person: binding someone to you, punishing them, compelling them, or making them act against their own will. You will find practitioners who offer that. I am not one, and the conversation on this site will say so before you ever reach me.`,
               marks: [],
             },
           ],
@@ -63,20 +63,20 @@ export default function VoodooSpellsPage() {
         },
       ]}
       whoNeedsSection={[
-        "Someone has wronged you and the legal system has failed you completely",
-        "You are under spiritual attack and need a stronger defense than prayer alone",
-        "You need to compel someone to tell the truth or fulfill a promise",
-        "Your enemy is using dark forces against you and you must fight back",
-        "You want a love binding that cannot be broken by ordinary means",
-        "You need to break a curse or hex placed upon you through voodoo",
-        "You seek justice for betrayal, theft, or harm done to your family",
-        "You feel called to Vodun as your spiritual path and need authentic guidance",
+        "You are frightened and want a stronger form of protection",
+        "You believe a curse or hex has been placed on you",
+        "You want ancestral work done properly rather than improvised",
+        "A hard thing has been done to you and you want to talk to someone about it",
+        "Your life has come apart and you do not know where to start",
+        "You want a blessing or a cleansing in this tradition specifically",
+        "You feel called to Vodun as a path and want authentic guidance",
+        "You want to know what this tradition actually involves before asking for anything",
       ]}
       processSteps={[
-        "Consultation and Assessment — You contact me and describe your situation in full detail — who is involved, what has happened, and what outcome you seek. Honesty is essential because the spirits see everything, and withholding information weakens the work. I determine whether Vodun is the right approach for your case.",
-        "Spirit Identification and Material Preparation — Based on the assessment, I determine which Loa and ancestral spirits to invoke, what materials are required — bones, herbs, candle colors, offerings — and the precise timing of the ritual according to the spiritual calendar. Each spirit requires specific offerings and invocations. I prepare everything in sacred space.",
-        "Ritual Performance in Sacred Space — I perform the voodoo ritual with full authority and precision. Every chant, every offering, every gesture is executed according to the traditions passed down through my lineage. The spirits are called, the offerings are made, and the spiritual force is directed toward your desired outcome. Voodoo work is never performed carelessly — each ritual is precise, powerful, and conducted with reverence.",
-        "Confirmation Reading and Follow-Up — After the ritual, I perform a follow-up reading to confirm whether the spirits have accepted the work and to assess the direction the energy is moving. If additional steps are needed, I perform them. I remain available for guidance and support throughout the entire process until the results manifest.",
+        "Consultation and assessment — You tell me what has happened and what you are hoping for. I will say whether I think Vodun is the right approach, and whether what you are asking for is something I take on at all. This conversation is free and it commits you to nothing.",
+        "Spirit identification and preparation — Working from that, I determine which Loa and ancestral spirits are involved, what materials and offerings are called for, and the timing the tradition sets for the ritual. I prepare everything myself and tell you what it consists of.",
+        "The ritual — I perform it according to the tradition I was initiated into: the spirits are called, the offerings made, the sequence kept. I tell you when it was done and what it involved.",
+        "Afterwards — I do a follow-up reading and tell you what I see, including when that is nothing much. I stay available for your questions. What I will not do is put a date on a result, or tell you to keep paying until one arrives.",
       ]}
       whatToExpect={[
         {
@@ -87,7 +87,7 @@ export default function VoodooSpellsPage() {
             {
               _type: "span",
               _key: "vs-we-s1",
-              text: `When you contact me, you are asked to describe your situation in complete detail. After the initial assessment, I tell you whether voodoo is the right approach and what to expect in terms of timing and results. Voodoo spells produce strong and fast results — sometimes within 48 hours for simpler workings. More complex cases involving multiple enemies or deep spiritual warfare require a series of rituals over one to three lunar cycles. Client reports consistently describe three signs of voodoo taking effect: the target experiences a sudden change of heart or behavior, obstacles that seemed immovable dissolve without explanation, and a tangible shift in the spiritual atmosphere around the situation becomes noticeable. Throughout the process, I remain available for guidance and support. You are never alone in this work.`,
+              text: `You describe what has been happening, and I tell you whether this is the right approach — which sometimes means telling you it is not, or that what you are asking for is something I do not do. Simpler work is usually done within a few days. Longer work has, in the past, run across one to three lunar cycles. Those are ranges from previous work, not a schedule. I will not give you a list of signs to watch for. A list like that mostly teaches you to read ordinary events as confirmation, and I would rather you judged this for yourself.`,
               marks: [],
             },
           ],
@@ -120,7 +120,7 @@ export default function VoodooSpellsPage() {
                 {
                   _type: "span",
                   _key: "vs-faq1-s",
-                  text: "Vodun is a powerful spiritual system and must be treated with respect. In the hands of an initiated practitioner like myself, it is safe for the client. The danger lies in amateur attempts or working with someone who does not have proper initiation and lineage. I carry genuine spiritual authority passed down through generations, and I conduct every ritual with strict protocols that ensure your safety.",
+                  text: "Nothing I do is done to you — there is no substance to take and nothing physical performed on you — so the honest answer is that the risk to you is not physical. The real risk with this tradition is being told what you want to hear by someone who then keeps charging you for it. That is worth more of your caution than the ritual itself.",
                   marks: [],
                 },
               ],
@@ -139,7 +139,7 @@ export default function VoodooSpellsPage() {
                 {
                   _type: "span",
                   _key: "vs-faq2-s",
-                  text: "Yes. Vodun can be directed toward justice and retribution when someone has caused genuine harm. The Loa judge whether the cause is just. If a person has truly wronged you, the spirits act decisively. If the cause is petty or malicious, the work backfires on the requester. I always assess this honestly before proceeding.",
+                  text: "No. Not here. I understand why people ask, and the wish is usually the result of something genuinely bad being done to them. But I do not take on work meant to punish or harm a person, whatever they have done, and I am not going to make an exception by calling it justice. What I will do instead is protection work, and work on your own position — which is, in my experience, what people actually wanted.",
                   marks: [],
                 },
               ],
@@ -158,7 +158,7 @@ export default function VoodooSpellsPage() {
                 {
                   _type: "span",
                   _key: "vs-faq3-s",
-                  text: "Vodun invokes specific spirits — the Loa and ancestral forces of West African Vodun — using a structured system of ritual, offerings, and invocation. It is more direct and forceful than general spellwork. The rituals involve specific materials and procedures passed down through generations of initiated practitioners. Voodoo commands; it does not request.",
+                  text: "Vodun calls on named spirits — the Loa and the ancestors — through a set structure of ritual, offering and invocation, with materials and procedures handed down rather than improvised. General spellwork is looser. That is the practical difference.",
                   marks: [],
                 },
               ],
@@ -177,7 +177,7 @@ export default function VoodooSpellsPage() {
                 {
                   _type: "span",
                   _key: "vs-faq4-s",
-                  text: "Simple voodoo workings produce results within 24 to 72 hours. More complex rituals — especially those involving multiple targets or deep spiritual warfare — take one to three lunar cycles. I set realistic expectations during your consultation and keep you informed throughout the process.",
+                  text: "The work itself is usually done within a few days for the simpler pieces, and across one to three lunar cycles for the longer ones. That is how long the work takes. How long anything takes to show is a different question, and not one I can answer. I will tell you what I have done and when, and I will not put a date on an outcome.",
                   marks: [],
                 },
               ],
@@ -196,7 +196,7 @@ export default function VoodooSpellsPage() {
                 {
                   _type: "span",
                   _key: "vs-faq5-s",
-                  text: "In some cases, I ask for personal items — a photograph, a piece of clothing, a name written on paper — to connect the spell to the target. Most materials are provided by me. You are told exactly what is needed during the consultation. Nothing unreasonable is ever requested.",
+                  text: "Sometimes a photograph, or a name written down. Most of what is needed I provide, and you are told exactly what it is before you agree to anything. I do not ask for items belonging to another person without their knowledge, and I do not ask for anything you would be uncomfortable handing over. If anyone in this line of work asks you for money to buy materials on top of an agreed price, that is worth questioning.",
                   marks: [],
                 },
               ],

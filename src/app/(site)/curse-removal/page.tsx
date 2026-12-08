@@ -30,7 +30,7 @@ export default function CurseRemovalPage() {
       heroImage="/images/services/curse-removal.jpg"
       seoH1="Curse removal, and why nobody can diagnose you"
       subheading="No one can know from a few lines. That is the honest answer."
-      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have broken curses that other healers declared unbreakable. A curse is a deliberate spiritual attack — a concentrated charge of negative energy directed at you by someone with the knowledge and intent to cause harm. Curses affect every dimension of your life: your health, your relationships, your finances, your peace of mind, and even the lives of your children. Some curses are recent and targeted; others are generational, passed down through a bloodline like an invisible inheritance of suffering. Whatever its origin, a curse does not expire on its own — it must be broken by someone with greater spiritual authority than the one who placed it. I carry that authority. I was trained through a lineage of practitioners who specialized in curse removal, and I have dismantled the most powerful and deeply rooted spiritual attacks across dozens of countries. When I break a curse, it stays broken, and I seal the channels so it can never return.`}
+      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years people have come to me believing something has been put on them. That belief usually arrives after a long run of things going wrong at once, and the fear in it is real whatever is behind it. Here is the part most pages like this leave out: I cannot tell from a message whether you are cursed, and neither can anyone else. A bad run has many explanations and most of them are ordinary. The first conversation is free precisely so that you can describe the whole of it to someone before deciding whether to spend anything — and so that I can tell you, as I often do, that I do not think there is work here for me.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20think%20I%20am%20cursed%20and%20need%20help`}
       whatIsSection={[
         {
@@ -41,7 +41,7 @@ export default function CurseRemovalPage() {
             {
               _type: "span",
               _key: "cr-wi-s1",
-              text: "A curse is a deliberate spiritual attack — a concentrated charge of negative energy directed at you by someone with the knowledge and intent to cause harm. Curses affect every dimension of your life: your health, your relationships, your finances, your peace of mind, and even the lives of your children. Some curses are recent and targeted; others are generational, passed down through a bloodline like an invisible inheritance of suffering. Whatever its origin, a curse does not expire on its own. It must be broken by someone with greater spiritual authority than the one who placed it. Curse removal is one of the most demanding and critical forms of spiritual work in the West African Vodun and ancestral healing traditions, and it requires a practitioner who carries genuine lineage and power.",
+              text: "In the tradition I was taught, a curse is harm deliberately directed at someone by a person with the knowledge to do it. Some are described as recent and aimed at one person; others are described as running in a family across generations. I want to be straight with you about what I can and cannot know. People come to me frightened, often after a long run of things going wrong at once, and that fear is real whatever is behind it. What I cannot do is tell you from a message that you are cursed. Nobody can. Anyone who tells you otherwise before they have spoken to you properly is either guessing or selling. A long run of bad luck has many explanations, and most of them are not this.",
               marks: [],
             },
           ],
@@ -55,7 +55,7 @@ export default function CurseRemovalPage() {
             {
               _type: "span",
               _key: "cr-wi-s2",
-              text: "Once a curse is identified, the removal ritual is tailored to counteract it precisely. Different curses require different methods rooted in ancestral healing and herbal medicine: some are broken through fire rituals that burn away the spiritual attachment, others through herbal cleansings that purify the body and spirit, and still others through ancestral intervention that overrides the curse at its source. Generational curses often require the most intensive work, as the spiritual debt has compounded over generations and must be settled layer by layer. The result, when the work is complete, is total freedom — a lightness and clarity that clients describe as being reborn.",
+              text: "The work is shaped by what the reading suggests. Some of it is fire ritual, some herbal cleansing, some ancestral work. Where the pattern is described as running in a family it is usually done in stages rather than in one sitting. I am not going to tell you how it will end. I do not know. What people have described afterwards varies, and some have described nothing at all.",
               marks: [],
             },
           ],
@@ -63,20 +63,20 @@ export default function CurseRemovalPage() {
         },
       ]}
       whoNeedsSection={[
-        "Your family has suffered the same pattern of misfortune for generations",
-        "You have been told by someone that they cursed you and your life collapsed after",
-        "Your life was going well and then suddenly collapsed without any logical explanation",
-        "You experience recurring health problems that no doctor can diagnose or cure",
-        "You have nightmares about being attacked, choked, or pursued by dark figures",
-        "You feel a heavy, oppressive energy that follows you everywhere and will not lift",
-        "Your relationships keep failing in the exact same way every single time",
-        "You have visited other healers who confirmed a curse but could not remove it",
+        "Your family has seen the same kind of loss repeat across generations",
+        "Someone has told you they cursed you, and things went badly afterwards",
+        "Several parts of your life went wrong at once and you cannot account for it",
+        "You have nightmares of being attacked, choked, or pursued",
+        "You carry a heaviness that does not lift however the day goes",
+        "Your relationships keep ending the same way",
+        "Another practitioner told you there was a curse and then asked for more money",
+        "You want someone to tell you honestly whether this is what it is",
       ]}
       processSteps={[
         "Comprehensive Curse Reading and Mapping — You contact me and describe your symptoms and any information you have about who might have cursed you. I perform a deep spiritual reading to determine the nature of the curse, its source, how long it has been in place, and whether it is a single curse or a layered attack. Some curses are straightforward — a single hex placed by a jealous rival. Others are complex — a network of spiritual bindings placed over years by multiple enemies. The reading reveals all of this before any work begins.",
         "Removal Protocol Design — Based on the reading, I design a removal protocol tailored to the specific curse. I determine which rituals are needed: fire rituals for burning away spiritual attachments, herbal cleansings for purifying the body and spirit, ancestral intervention for overriding the curse at its source, or a combination. For generational curses, I map out the layer-by-layer approach required to settle the accumulated spiritual debt. Each ritual is planned with precision.",
         "Layer-by-Layer Curse Removal — I perform the removal rituals in sequence, each one stripping away a layer of the spiritual bondage. Between sessions, I monitor your progress through follow-up readings to confirm each layer has been fully removed before proceeding to the next. Rushing this process is dangerous — each layer must be cleared completely before the next is addressed. For simple recent curses, a single session suffices. For layered or generational curses, multiple sessions over two to four weeks are required.",
-        "Sealing and Protection Installation — When the final layer of the curse is removed, I perform a sealing ritual that closes the channels the curse used to attach to you. I then install spiritual protection to prevent the curse from being re-attached or replaced by a new one. You are not just freed — you are shielded. I also provide guidance on maintaining your spiritual hygiene to ensure the freedom is permanent. Follow-up readings confirm the curse is completely gone.",
+        "Sealing and Protection Installation — When the final layer of the curse is removed, The last stage is a sealing ritual, and protection work is usually offered after it as a separate piece. I will show you the simple daily practices that go with it, which cost nothing and do not need me. What I will not do is tell you a follow-up reading confirms anything is completely gone. A reading is not a test with a result, and treating it as one is how people end up paying for reassurance indefinitely.",
       ]}
       whatToExpect={[
         {
@@ -87,7 +87,7 @@ export default function CurseRemovalPage() {
             {
               _type: "span",
               _key: "cr-we-s1",
-              text: `When you contact me, you are asked to describe your symptoms and any information about who might have cursed you. I perform a reading — often within hours — to confirm the curse and assess its nature. You receive an honest report of what was found and a clear plan for removal. The first cleansing ritual takes place within 24 to 48 hours. Most clients feel an immediate reduction in the heaviness and oppression they have been carrying. Client reports consistently describe three signs of curse removal taking effect: the persistent feeling of spiritual weight lifts and is replaced by lightness and clarity, the pattern of unexplained misfortune breaks and life begins to flow again, and physical symptoms that resisted medical treatment begin to ease. Full removal of a simple curse is accomplished in a single session; generational or layered curses require several sessions over two to four weeks. Throughout the process, I provide support, guidance, and reassurance. You are not alone in this fight.`,
+              text: `You tell me what has been happening and for how long. I do a reading, usually within a day, and I tell you what I see — which sometimes is that I do not think this is a curse, and that there is nothing here for me to remove. That conversation is free, and it ends there as often as it goes on. If we do go on, the first cleansing is usually within a couple of days, and where the work is done in stages it has in the past run over two to four weeks. Those are ranges from previous work, not promises. I will not tell you what you will feel. I will tell you what I did, and I will tell you if I think it has not worked.`,
               marks: [],
             },
           ],
@@ -120,7 +120,7 @@ export default function CurseRemovalPage() {
                 {
                   _type: "span",
                   _key: "cr-faq1-s",
-                  text: "Common signs include a sudden and unexplained collapse of multiple areas of your life simultaneously, recurring nightmares of being attacked, a persistent feeling of heaviness or oppression, health problems that doctors cannot explain, and a sense that something invisible is actively working against you. If these symptoms appeared suddenly and persist despite your best efforts, a spiritual reading confirms whether a curse is the cause.",
+                  text: "People who come to me about this usually describe some of the same things: several parts of life going wrong at once, broken sleep or recurring bad dreams, a heaviness they cannot shake, and a feeling that something is working against them. None of that is proof of anything, and I will not pretend it is. Every one of those has ordinary explanations, and a reading is a conversation, not a test with a result. If what you are describing is mainly physical, see a doctor first — that is not me being cautious, it is me telling you where the better help is.",
                   marks: [],
                 },
               ],
@@ -139,7 +139,7 @@ export default function CurseRemovalPage() {
                 {
                   _type: "span",
                   _key: "cr-faq2-s",
-                  text: "Yes. Generational curses are among the most common and destructive types. They manifest as recurring patterns of misfortune within a family — every generation suffers the same types of failure, illness, or loss. These curses are usually placed on an ancestor and descend through the bloodline until someone with spiritual authority breaks them permanently. I specialize in this work.",
+                  text: "It is one of the commonest things people ask me about: a pattern they can trace back through a family, where the same kind of loss seems to repeat. In the tradition it is understood as something placed on an ancestor and carried down. Families also repeat themselves for reasons that have nothing to do with the spirit world, and I would be doing you no favours by ignoring that. It is a good thing to bring to a first conversation precisely because there is time to look at it properly before anyone pays anything.",
                   marks: [],
                 },
               ],
@@ -158,7 +158,7 @@ export default function CurseRemovalPage() {
                 {
                   _type: "span",
                   _key: "cr-faq3-s",
-                  text: "Most clients experience an immediate sense of relief, lightness, and clarity. The oppressive symptoms begin to lift within days. Life starts to flow again — opportunities return, health improves, relationships mend. I also install protection after the removal to prevent the curse from being re-attached or replaced. You are not just freed; you are shielded.",
+                  text: "Honestly, it varies, and I am not going to flatten that into a promise. Some people describe feeling lighter quite quickly. Some describe nothing for a while. Some describe nothing at all, and I would rather you heard that here than discovered it later. Protection work is usually done afterwards and is a separate piece of work. It is offered, not assumed.",
                   marks: [],
                 },
               ],
@@ -177,7 +177,7 @@ export default function CurseRemovalPage() {
                 {
                   _type: "span",
                   _key: "cr-faq4-s",
-                  text: "Without protection, yes. That is why I always install a spiritual shield after removing a curse. This shield makes it increasingly difficult — and eventually impossible — for the same person to curse you again. If the enemy is persistent, I also perform a reflecting spell that sends any future attacks back to the sender, which discourages further attempts permanently.",
+                  text: "In the tradition, yes, which is why protection work usually follows. I will not tell you it makes you permanently immune to anything — that is not a claim I can stand behind. I do not do work aimed at sending harm back to a person, whatever they are said to have done. If that is what you are looking for, I am not the right practitioner, and I would rather say so now than take your money first.",
                   marks: [],
                 },
               ],
@@ -196,7 +196,7 @@ export default function CurseRemovalPage() {
                 {
                   _type: "span",
                   _key: "cr-faq5-s",
-                  text: "Not all practitioners carry the same level of spiritual authority. A curse placed by a powerful practitioner requires a healer with greater power to remove it. Additionally, some curses are layered or hidden — if a healer does not perform a thorough reading, they remove one layer while leaving deeper layers intact. I perform a complete diagnostic reading before any removal work, ensuring every layer is identified and dismantled. My lineage specializes in exactly this kind of work.",
+                  text: "There are a few honest answers. One is that the reading was rushed and missed something. One is that the work was not suited to what was actually going on. And one, which you will not often see written on a page like this, is that there was nothing there to remove and the problem was always something else. I take time over the first reading for that reason. It still does not make me right every time.",
                   marks: [],
                 },
               ],

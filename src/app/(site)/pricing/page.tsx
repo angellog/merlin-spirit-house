@@ -37,7 +37,7 @@ const DETAIL: Record<
     what: "Single-focus work: one spell, or a cleansing.",
     includes: [
       "One piece of work, agreed in detail first",
-      "First signs often within one to two weeks",
+      "The work itself done within one to two weeks",
       "One follow-up conversation",
     ],
   },

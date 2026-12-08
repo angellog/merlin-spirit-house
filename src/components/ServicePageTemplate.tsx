@@ -137,6 +137,11 @@ export default function ServicePageTemplate({
     })),
   };
 
+  // "Love Spells" takes a plural verb and "Traditional Healing" does not, so
+  // the section head has to agree with the title rather than assume one.
+  const subject = title.toLowerCase();
+  const isPlural = /s$/.test(subject) && !/ss$/.test(subject);
+
   return (
     <>
       <JsonLd data={serviceSchema} />
@@ -172,7 +177,9 @@ export default function ServicePageTemplate({
             {leadParagraph}
           </p>
           <div className="grid gap-x-8 gap-y-8 border-t-2 border-rule-ink pt-10 lg:grid-cols-12">
-            <h2 className="lg:col-span-5">What {title.toLowerCase()} actually are</h2>
+            <h2 className="lg:col-span-5">
+              What {subject} actually {isPlural ? "are" : "is"}
+            </h2>
             <div className="prose-body lg:col-span-6 lg:col-start-7">
               <PortableTextRenderer value={whatIsSection} />
             </div>

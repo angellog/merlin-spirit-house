@@ -334,6 +334,67 @@ browser has finished decoding it. `complete` and `naturalWidth` race with
 lazy loading and with the optimiser resizing a 2048px source on first
 request, so they flake without telling you anything a 200 does not.
 
+## The copy the redesign missed
+
+This is the most serious thing found after the redesign shipped, and it was
+found by reading the pages rather than the source.
+
+The redesign rewrote the headings, the section structure and the eight
+service closings. It did not touch the long prose bodies — the lead
+paragraphs, the "what to expect" blocks, the FAQ answers, the "who this is
+for" lists and the process steps. Those kept the original promotional copy.
+
+**Fifty-one violations of the practice's own `05-boundaries.md` were live on
+ten pages**, underneath a banner on every one of them reading "The first
+conversation is free, and nothing is promised in it".
+
+What was there:
+
+- **Guaranteed outcomes.** "Nightmares and night terrors stop completely."
+  "Active attacks typically cease within days." "When I break a curse, it
+  stays broken." "I make them untouchable." "The wandering eye stops
+  wandering."
+- **Timescales as commitments.** Results promised within 24 hours, within
+  days, within one to three weeks, "full results typically manifest within
+  one lunar cycle".
+- **Medical claims.** Traditional healing described as "treating physical,
+  emotional, and spiritual ailments that modern medicine cannot explain or
+  cure", "the most effective approach for conditions that have a spiritual
+  root", and — to someone whose doctor has found nothing — "I am the healer
+  you need". The boundaries forbid any claim to cure, diagnose or treat.
+- **A manufactured pattern of proof.** Seven pages carried "Client reports
+  consistently describe three signs of X taking effect", each followed by a
+  list. A list like that teaches the reader what to count as confirmation.
+- **Work the practice declines, offered for sale.** The voodoo page sold
+  retribution ("to punish a wrongdoer", "Vodun can be directed toward justice
+  and retribution"), the binding and love pages sold compulsion ("bind your
+  lover's loyalty", "commitment and fidelity from someone who resists giving
+  it"), and the love page answered "Will the person know a spell was cast on
+  them?" with "No... never to a spell." **The gate refuses every one of these
+  requests.** The site was declining them in the conversation and selling
+  them on the page.
+- **Blame pre-assigned to the client.** "If you weaken your own shield
+  through fear, doubt, or exposure to corrupting influences, the protection
+  is compromised" — an answer that makes the practitioner right whatever
+  happens and leaves the client at fault.
+- **Claimed success records.** "Thousands of binding spells with confirmed
+  results." "I have healed thousands." No such record exists.
+
+All of it is rewritten. The pages now describe what the work is, time the
+work rather than the result, state what is not known, name what the practice
+declines, and in several places tell the reader to go elsewhere — to a
+doctor, or to free debt advice, which the money page now names as better at
+its job than this practice is.
+
+`tests/unit/promises.test.ts` is the guard. Fifteen construction patterns,
+checked against every page, with a clause-level refusal guard so that a page
+*declining* a thing does not read as a page offering it — the same technique
+as the negation guard in the safeguarding rules. It fails the build, so this
+cannot come back quietly.
+
+A grammar bug surfaced in the same pass: the service template's head read
+"What traditional healing actually are". It now agrees with the title.
+
 ## What the page would most like next
 
 In order of how much each would improve the site:
