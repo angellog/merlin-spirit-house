@@ -39,6 +39,11 @@ const ROUTES = [
   "/thank-you/",
   "/traditional-healing/",
   "/voodoo-spells/",
+  // Payment states: nothing asked for, a tier, and a refused link. Money
+  // pages are exactly where a screen-reader user must not be guessing.
+  "/pay/",
+  "/pay/?tier=basic-ritual",
+  "/pay/?amount=450&ref=ACDE-FGHJ&for=Work&sig=forged",
 ];
 
 async function audit(page: Page, context?: string) {

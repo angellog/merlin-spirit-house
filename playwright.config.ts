@@ -34,5 +34,15 @@ export default defineConfig({
         url: "http://127.0.0.1:3100",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
+        // Payments are env-gated, so without these the page renders its
+        // "not switched on" state and the signed-link tests would skip —
+        // passing while proving nothing. These are test values and must
+        // stay test values; the real secret lives only in the host's
+        // environment and is never committed.
+        env: {
+          PAYPAL_ME_HANDLE: process.env.PAYPAL_ME_HANDLE ?? "merlinspirithouse",
+          PAYMENT_LINK_SECRET:
+            process.env.PAYMENT_LINK_SECRET ?? "e2e-only-secret-not-used-anywhere-real-01",
+        },
       },
 });

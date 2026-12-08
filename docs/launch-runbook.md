@@ -61,6 +61,70 @@ SANITY_REVALIDATE_SECRET
    banned, which costs every future enquiry. The number is inlined at build
    time, so replacing a banned one needs a rebuild and redeploy.
 
+## 3b. Taking payment
+
+Payments are **off** until `PAYPAL_ME_HANDLE` is set. With it empty the pay
+page says payment is arranged in conversation, the pricing tiers show no pay
+link, and nothing anywhere is broken. That is a valid way to launch.
+
+### Two things to settle before switching it on
+
+1. **The account must be able to receive.** Ugandan PayPal accounts have
+   historically been able to send but not receive. Confirm it against the
+   real account — try receiving a small payment from someone abroad — before
+   you put a pay link in front of a client.
+2. **It should be a Business account.** PayPal's User Agreement says a
+   personal account whose activity "primarily involves business or
+   commercial activity" may be closed unless it is converted. The realistic
+   failure is a limitation that freezes the balance while PayPal reviews it,
+   which is worst precisely when money is coming in. A Business account also
+   gives the payer buyer protection, which a friends-and-family transfer
+   does not.
+
+### How it works
+
+There is no checkout. PayPal.me is a link, not an API: nothing is held on
+the server, nothing is captured, and no webhook tells the site a payment
+happened. You find out when PayPal tells you. The pay page says all of this
+so nobody is left wondering whether they have paid.
+
+Two ways in:
+
+- **The pricing tiers.** `/pay/?tier=basic-ritual` and
+  `?tier=full-spiritual-work`. The figures come from
+  `content/knowledge/knowledge.json`, the same source the pricing page
+  renders, so the server decides the amount and the URL cannot change it.
+  The free consultation and the custom quote have no pay link, because one
+  has nothing to pay and the other has no figure yet.
+- **A link you generate**, for a price agreed in conversation:
+
+  ```bash
+  PAYMENT_LINK_SECRET=... node scripts/payment-link.mjs 450 "Curse removal, staged over three weeks"
+  ```
+
+  It prints a signed URL and a reference. Paste the URL into WhatsApp. The
+  signature is what stops the person you send it to editing `amount=450`
+  down to `amount=1` — an edited link is refused with an explanation rather
+  than quietly showing a different figure.
+
+### The reference matters more than it looks
+
+PayPal.me carries no metadata. When a payment lands you get a name and an
+amount and nothing else. The reference the page shows is the only thread
+back to the conversation, which is why the page makes so much of it and why
+the generator prints it for you to note down.
+
+### Switching it on
+
+Set `PAYPAL_ME_HANDLE` and `PAYMENT_LINK_SECRET` in the hosting panel and
+restart the app. Both the pay page and the pricing page read them per
+request, so no rebuild is needed and the two cannot end up disagreeing about
+whether payments exist.
+
+That is unlike the `NEXT_PUBLIC_*` values elsewhere in this app, which are
+inlined at build time and do need a rebuild. These two are deliberately not
+`NEXT_PUBLIC_`: the secret must never reach a browser.
+
 ## 4. Build and deploy
 
 ```bash

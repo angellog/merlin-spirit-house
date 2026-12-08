@@ -3,9 +3,26 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import GateTrigger from "@/components/gate/GateTrigger";
 import { business, pricing } from "@/lib/gate/knowledge";
+import { slugify, tierBySlug } from "@/lib/payments/links";
 
 const clientName = process.env.NEXT_PUBLIC_CLIENT_NAME || "Ndaula";
 const clientTitle = process.env.NEXT_PUBLIC_CLIENT_TITLE || "Prof.";
+
+// The pay links appear only once PayPal is actually configured, so the page
+// stays correct on a site that has not set it up.
+//
+// Rendered per request rather than at build. Statically, `payable` was baked
+// in at build time, so setting PAYPAL_ME_HANDLE in the hosting panel left
+// this page saying payments were off while /pay/ — which is dynamic — said
+// they were on. A feature that is half switched on depending on when a
+// variable was set is a trap for whoever operates this, and the page is a
+// list of four prices rendered from a local file, so serving it per request
+// costs almost nothing.
+export const dynamic = "force-dynamic";
+
+function payable() {
+  return Boolean(process.env.PAYPAL_ME_HANDLE?.trim());
+}
 
 export const metadata: Metadata = {
   title: "What the work costs",
@@ -126,6 +143,17 @@ export default function PricingPage() {
                         </li>
                       ))}
                     </ul>
+                    {/* Only the tiers with a figure can be paid from here,
+                        and only once PayPal is switched on. The free tier has
+                        nothing to pay, and "Custom quote" has no figure until
+                        somebody has looked at the situation. */}
+                    {payable() && tierBySlug(slugify(tier.name)) ? (
+                      <p className="mt-5">
+                        <Link href={`/pay/?tier=${slugify(tier.name)}`} className="link">
+                          Pay this now, if it is already agreed
+                        </Link>
+                      </p>
+                    ) : null}
                   </dd>
                 </div>
               );

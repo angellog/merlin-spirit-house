@@ -38,8 +38,19 @@ module.exports = {
     '/robots.txt', '/robots.txt/',               // this file, in its own sitemap
     '/sitemap.xml', '/sitemap.xml/',             // likewise
     '/thank-you', '/thank-you/',                 // reached only after a form post
+    '/pay', '/pay/',                             // noindex: reached only from a link the practice sends
     '/studio', '/studio/*',                      // the Sanity CMS
     '/api/*',
+  ],
+
+  // next-sitemap enumerates statically generated pages, so a route rendered
+  // per request vanishes from the sitemap. /pricing/ is dynamic on purpose
+  // (it reads the PayPal switch at runtime) and is one of the pages people
+  // actually search for, so it is added back by hand. Anything listed here
+  // is also checked by tests/e2e/crawl.spec.ts, which asserts every URL in
+  // the sitemap answers 200.
+  additionalPaths: async (config) => [
+    await config.transform(config, '/pricing/'),
   ],
 
   robotsTxtOptions: {
