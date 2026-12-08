@@ -147,6 +147,32 @@ function declined(source: string, index: number): boolean {
   return REFUSAL.test(after.slice(0, end === -1 ? after.length : end));
 }
 
+
+/**
+ * Client testimonials are excluded from these checks, deliberately and by
+ * the practice owner's decision.
+ *
+ * They do contain what the rules above forbid everywhere else — specific
+ * outcomes on specific timescales ("returned within three weeks", "the
+ * nightmares stopped completely"). That was raised and the owner chose to
+ * keep the page as it stands, with the disclaimer already beneath it.
+ *
+ * This exclusion is written down rather than left to chance: before it, the
+ * testimonials escaped only because one pattern says `stop` and the quote
+ * says "stopped". Tightening any pattern would have failed the build on
+ * copy that is there on purpose, and whoever hit it would have had no way to
+ * know that. If the owner later supplies consented quotes, or decides the
+ * page should meet the same standard as the rest of the site, delete this
+ * and the checks cover it like everything else.
+ */
+const TESTIMONIALS_PAGE = join(PAGES, "testimonials", "page.tsx");
+const TESTIMONIAL_BLOCK = /testimonials=\{\[[\s\S]*?\n\s*\]\}/g;
+
+function scannable(page: string): string {
+  if (page === TESTIMONIALS_PAGE) return "";
+  return readFileSync(page, "utf8").replace(TESTIMONIAL_BLOCK, "");
+}
+
 function pagePaths(dir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir)) {
@@ -168,7 +194,7 @@ describe("no page promises an outcome", () => {
     it(`no page contains ${label}`, () => {
       const offenders: string[] = [];
       for (const page of pages) {
-        const source = readFileSync(page, "utf8");
+        const source = scannable(page);
         for (const match of source.matchAll(new RegExp(pattern, "gi"))) {
           if (declined(source, match.index ?? 0)) continue;
           offenders.push(`${page}: "${match[0]}"`);

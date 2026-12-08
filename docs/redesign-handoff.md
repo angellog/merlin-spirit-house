@@ -474,7 +474,15 @@ In order of how much each would improve the site:
    at the camera. Every slot on the site currently shows the work because
    there is no face to show, and for a sceptical European reader a face is
    worth more than another photograph of the shrine.
-2. **Provenance for the eight testimonials.** First name, country, month, and
+2. **Provenance for the eight testimonials.** This was raised during the
+   copy pass and the owner chose to keep the page as it stands. The
+   testimonials are therefore the one place on the site that still names a
+   specific outcome on a specific timescale — "returned within three weeks",
+   "three separate clients contacted me within ten days", "the nightmares
+   stopped completely" — under a disclaimer saying they are not a guarantee.
+   `tests/unit/promises.test.ts` excludes them explicitly and says why, so
+   that nobody later trips the build on copy that is there on purpose. What
+   would close this: First name, country, month, and
    permission. Without it they are the weakest thing on the site; with it
    they are among the strongest.
 3. **Two or three more photographs of work in progress**, shot the way
