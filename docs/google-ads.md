@@ -135,22 +135,43 @@ these are exempt from. That exemption was a reasonable editorial choice when
 the only audience was visitors. It is not survivable when the audience
 includes a Google policy reviewer.
 
-### The three ways out, in order of preference
+### Decision taken: the testimonials stay as written
 
-1. **Reframe as experience, not outcome.** Keep the voice, drop the causal
-   claim and the timetable. "I came in sceptical and left feeling heard" is
-   publishable; "he came back in three weeks" is not. This keeps a
-   testimonials page and keeps the ads account.
-2. **Noindex the page and remove it from the ad funnel.** Weakest option —
-   Google reviews the site, not just the landing page, and a page reachable
-   from the navigation is part of the site.
-3. **Remove the health claims only, accept the rest.** Clears the
-   account-ending tier (b) but leaves (a) disapprovals. Ads may run and get
-   knocked back repeatedly.
+Asked directly, with the policy text and the penalty in front of them, the
+owner chose to keep the testimonials unchanged. That is a legitimate call —
+they are the site's only social proof, and the practice may reasonably judge
+them worth the exposure. This section is therefore no longer a
+recommendation to change them. It is the record of a known, accepted risk,
+and the rest of this document is written to work around it rather than
+pretend it is gone.
 
-Option 1 is the recommendation. It is a copy task, not an engineering one,
-and the practice's own stated position already says it cannot promise
-outcomes — the testimonials are the one place the site contradicts itself.
+What that decision costs, stated plainly so nobody is surprised later:
+
+- The clause (b) exposure is **not** mitigated by anything below. If a
+  reviewer reads the health testimonials as pretending to provide medical
+  help, the account goes, without warning and without a route back. Nothing
+  in the campaign setup prevents that. It is accepted, not solved.
+- Clause (a) disapprovals should be expected as routine, not as surprises.
+
+### Working within it
+
+Given the decision, the campaign narrows. See section 5 — `/traditional-healing/`
+comes out of the launch set, because that page carries health claims of its
+own in addition to the testimonial block. The remaining mitigations are:
+
+1. **Never sitelink or land on `/testimonials/`.** Already in section 6.
+2. **`noindex` on `/testimonials/`.** Partial at best — Google reviews the
+   site, not just the landing page, and a page in the main navigation is part
+   of the site — but it lowers the chance the page is what a reviewer reads
+   first. A one-line change if wanted.
+3. **Keep the strongest claims off the advertised pages.** This is the one
+   that genuinely helps, because it narrows what a reviewer following the ad
+   actually sees.
+
+Note that the repository's own promise guard, `tests/unit/promises.test.ts`,
+excludes the testimonials by design (`TESTIMONIALS_PAGE`, `TESTIMONIAL_BLOCK`).
+That exclusion is now load-bearing: it is the mechanism by which this decision
+stays in force, so do not "fix" it later without revisiting this section.
 
 ---
 
@@ -210,7 +231,6 @@ Starter Consultation free, Deep Ancestral Work by quote.
 | Ad group | Landing page | Intent |
 | --- | --- | --- |
 | Consultation | `/consultation/` | highest — wants to speak to someone |
-| Traditional healing | `/traditional-healing/` | high |
 | Protection | `/protection-spells/` | medium |
 | Curse removal | `/curse-removal/` | medium |
 | Ancestral / spirit work | `/spirit-blessings/` | medium |
@@ -221,6 +241,25 @@ Deliberately excluded at launch: `/love-spells/`, `/binding-spells/`,
 a binding spell on a named third party is precisely the shape Google's
 dishonest-behaviour policy exists to catch. Prove the account is in good
 standing on the defensible half first.
+
+**`/traditional-healing/` is also excluded, and this is a change from the
+first draft of this document.** It is the highest-intent page after
+`/consultation/`, so losing it hurts. Two things put it out of reach:
+
+- It carries the "no doctor could find the cause" testimonial, which under
+  the decision recorded in section 3 is staying.
+- Its own body copy claims traditional healing "addresses the root cause of
+  illness rather than merely suppressing symptoms", that "most physical and
+  emotional problems have a spiritual origin", that herbs have "medicinal
+  properties", and that "this is the original medicine" — while the same page,
+  two paragraphs away, says "What it is not is medicine. I do not diagnose
+  illness, I do not treat it." The page contradicts itself, and the half a
+  reviewer is likelier to quote is the first half.
+
+If that paragraph is reconciled with the disclaimer the page already carries,
+`/traditional-healing/` becomes advertisable again and should be the first
+ad group added. Until then it stays out, because landing paid traffic there
+points a reviewer straight at the strongest medical claim on the site.
 
 ### Keywords
 
@@ -234,7 +273,8 @@ Consultation
   "speak to a traditional healer"
   "spiritual reading consultation"
 
-Traditional healing
+Traditional healing  — HELD BACK, see section 5. Ready to switch on the
+                       day the body copy is reconciled with the disclaimer.
   [traditional healer]
   [traditional african healer]
   "traditional healing practitioner"
@@ -290,13 +330,16 @@ hook, no "guaranteed", no superlatives about results.
   - `A private conversation about your situation. No promises about outcomes — we will tell you honestly whether this is work we can take.`
   - `Traditional practice, conducted with discretion. Start with a free initial consultation.`
 
-**Traditional healing**
+**Traditional healing** — written, held back with the ad group (section 5)
 
 - Headlines: `Traditional Healing Practice` · `Consult a Traditional Healer`
   · `Private and Confidential`
 - Descriptions:
   - `Traditional spiritual practice by private consultation. We do not replace medical care and will say so plainly.`
   - `Begin with a conversation. Rituals from $97, discussed before anything is agreed.`
+
+Note the second description is only honest if the landing page agrees with it.
+Today it does not, which is the whole reason this group is held back.
 
 **Protection / cleansing**
 
@@ -327,7 +370,9 @@ Do **not** sitelink `/testimonials/` while it stands as written.
 - [ ] `whatsapp_click` and `gate_handoff` imported as Google Ads conversions
 - [ ] Contact form actually delivers (`RESEND_API_KEY` — see
       `CPANEL-LAUNCH.md`, which flags this as unresolved)
-- [ ] Testimonials decision made and applied
+- [x] Testimonials decision made — they stay as written (section 3), and
+      `/testimonials/` and `/traditional-healing/` are out of the ad funnel
+      as a result
 - [ ] Privacy policy reachable from the footer — required by the Data
       collection and use policy, and it is already written
 - [ ] Advertiser identity verification completed in Google Ads; expect it to
