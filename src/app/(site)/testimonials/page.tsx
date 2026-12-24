@@ -51,7 +51,7 @@ const testimonials = [
     name: "James K.",
     location: "Australia",
     rating: 5,
-    quote: "Love spell brought my partner back after six months apart. We had broken up over a misunderstanding that seemed impossible to resolve. After the spell was cast, she reached out to nowhere wanting to talk. We are now engaged and planning our wedding. I am beyond grateful.",
+    quote: "Love spell brought my partner back after six months apart. We had broken up over a misunderstanding that seemed impossible to resolve. After the spell was cast, she reached out of nowhere wanting to talk. We are now engaged and planning our wedding. I am beyond grateful.",
   },
   {
     name: "Elizabeth W.",
