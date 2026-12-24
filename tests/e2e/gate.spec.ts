@@ -179,3 +179,40 @@ test.describe("the panel", () => {
     await expect(dialog.getByText("Question 2 of 5")).toBeVisible();
   });
 });
+
+test.describe("the practice's copy is sent once per conversation", () => {
+  /**
+   * The one-send guard used to be a per-mount ref while the handoff state
+   * persisted in sessionStorage, so finishing on one page and then opening
+   * another with the inline gate posted the whole disclosure again.
+   */
+  test("navigating to a page with the inline gate does not re-send it", async ({ page }) => {
+    const posts: string[] = [];
+    await page.route("**/api/gate/lead", async (route) => {
+      posts.push(route.request().url());
+      await route.fulfill({ status: 200, body: JSON.stringify({ success: true }) });
+    });
+
+    await page.goto("/");
+    await answer(page, SITUATION);
+    await choose(page, "Months");
+    await choose(page, "Counselling or therapy");
+    await choose(page, "A partner or ex");
+    await answer(page, OUTCOME);
+    await choose(page, "United Kingdom");
+    await answer(page, "Marta");
+    await page.getByRole("button", { name: /Send what I have told you/ }).click();
+
+    await expect(gate(page)).toHaveAttribute("data-gate-status", "handoff");
+    await expect.poll(() => posts.length, { timeout: 5000 }).toBe(1);
+
+    // The home page mounts the inline gate, so the handoff block remounts
+    // with the restored state.
+    await page.goto("/pricing/");
+    await page.goto("/");
+    await expect(gate(page)).toHaveAttribute("data-gate-status", "handoff");
+    await page.waitForTimeout(800);
+
+    expect(posts.length, "the disclosure was sent again on another page").toBe(1);
+  });
+});

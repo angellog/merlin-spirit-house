@@ -61,7 +61,25 @@ export function rateLimit(
  */
 export function clientKey(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
+  if (forwarded) {
+    // Read from the RIGHT. A proxy appends the address it saw to whatever the
+    // client already sent, so the leftmost entry is written by the caller:
+    // taking it let anyone rotate `X-Forwarded-For` and land in a fresh
+    // bucket on every request, which defeated the limiter entirely — on an
+    // endpoint that costs money per call.
+    //
+    // The last entry is the one this app's own proxy added. TRUSTED_PROXY_HOPS
+    // says how many proxies sit in front (cPanel/Passenger behind Apache is
+    // one, the default); each extra hop steps one further left.
+    const chain = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const hops = Math.max(1, Number(process.env.TRUSTED_PROXY_HOPS ?? 1) || 1);
+    const index = chain.length - hops;
+    const candidate = chain[index >= 0 ? index : 0];
+    if (candidate) return candidate;
+  }
   return request.headers.get("x-real-ip") ?? "unknown";
 }
 

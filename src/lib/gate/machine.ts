@@ -147,6 +147,7 @@ function enterHandoff(state: GateState): GateState {
   const recommendation = recommend({
     text: transcriptText(state),
     entryService: state.service,
+    assistService: state.assistService,
     flags: state.flags,
     situation: state.answers.situation,
     outcome: state.answers.outcome,
@@ -244,6 +245,15 @@ export function advance(state: GateState, input: GateInput): GateState {
       messages: [
         ...state.messages,
         ...(text ? [message("visitor", text)] : []),
+        // A redirect raised here has to be answered here. This return
+        // records the flag, so the next turn would filter it out of
+        // `newRedirects` as already seen and the framing would never be
+        // declined at all — "punish him" is both a redirect and under the
+        // twenty-character minimum, which is exactly the case that slipped
+        // through.
+        ...newRedirects.map((redirect) =>
+          message("assistant", REDIRECT_REPLIES[redirect], { care: true })
+        ),
         message(
           "assistant",
           "A little more, if you can. He reads these himself, and a line or two is what tells him whether this is something he can help with."
@@ -257,9 +267,8 @@ export function advance(state: GateState, input: GateInput): GateState {
   // 3. Record.
   const answers = { ...state.answers, [state.stepId]: text };
 
-  // 4. Acknowledge: the server's sentence when it passed validation, else the
-  //    scripted one, else nothing. Silence is better than filler.
-  const ack = (input.assist?.acknowledgement ?? SCRIPTED_ACK[state.stepId] ?? "").trim();
+  // 4. Acknowledge, from the script. Silence is better than filler.
+  const ack = (SCRIPTED_ACK[state.stepId] ?? "").trim();
 
   // 5. Advance.
   const following = nextStep(state.stepId);

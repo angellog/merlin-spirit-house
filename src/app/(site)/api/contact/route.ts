@@ -1,7 +1,20 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
+
+/**
+ * This route sends mail, so it is limited for the same reason
+ * /api/gate/lead is — it had no limit at all, and the honeypot that guards
+ * the form is client-side only (the server parses with contactSchema, which
+ * has no honeypot field), so posting straight at the endpoint skipped it.
+ *
+ * Four in ten minutes is more than a person writing honestly needs, having
+ * to write ten characters of situation each time.
+ */
+const LIMIT = 4;
+const WINDOW_MS = 10 * 60_000;
 
 function escapeHtml(value: string): string {
   return value
@@ -13,6 +26,14 @@ function escapeHtml(value: string): string {
 }
 
 export async function POST(request: Request) {
+  const limit = rateLimit(`contact:${clientKey(request)}`, LIMIT, WINDOW_MS);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } }
+    );
+  }
+
   let parsed;
   try {
     parsed = contactSchema.safeParse(await request.json());

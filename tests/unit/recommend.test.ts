@@ -146,3 +146,41 @@ describe("the scoring table", () => {
     assert.deepEqual(a, b);
   });
 });
+
+describe("the model's service guess reaches the recommendation", () => {
+  /**
+   * recommend() has always had an assistService tie-break, but nothing
+   * passed one: the client discarded the hint and enterHandoff never read
+   * it. These assert the wiring, not just the scorer.
+   */
+  it("breaks a tie towards the model's guess rather than the alphabet", () => {
+    // Scores protection-spells and voodoo-spells equally; alphabetically
+    // protection-spells wins, so the guess is what moves it.
+    const tied = { text: "I want a voodoo ritual and protection", flags: [] };
+
+    const withoutHint = recommend({ ...tied });
+    const withHint = recommend({ ...tied, assistService: "voodoo-spells" });
+
+    // Only meaningful if the scorer really did tie these.
+    const scores = scoreServices({ ...tied });
+    const top = scores[0].score;
+    const tiedCount = scores.filter((s) => s.score === top).length;
+    assert.ok(tiedCount > 1, "expected a tie to break");
+
+    assert.notEqual(withoutHint?.slug, "voodoo-spells", "alphabetical pick changed");
+    assert.equal(withHint?.slug, "voodoo-spells");
+  });
+
+  it("never lets the guess override a service the visitor's own words won", () => {
+    const described = {
+      text: "my husband left me and I want him to come back, love, marriage, relationship",
+      flags: [],
+    };
+    const picked = recommend({ ...described, assistService: "money-spells" });
+    assert.notEqual(
+      picked?.slug,
+      "money-spells",
+      "a guess overrode what the visitor actually described",
+    );
+  });
+});

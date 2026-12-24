@@ -15,10 +15,12 @@ import { useGate } from "./GateProvider";
 export default function GateInline() {
   const { registerInline, panelOpen } = useGate();
 
+  // The return matters: registerInline hands back a cleanup that disconnects
+  // its IntersectionObserver, and React 19 only calls it if the ref callback
+  // returns it. Dropping it left one live observer per mount, in the very
+  // mechanism that decides whether the floating dock may cover the page.
   const ref = useCallback(
-    (node: HTMLDivElement | null) => {
-      registerInline(node);
-    },
+    (node: HTMLDivElement | null) => registerInline(node),
     [registerInline]
   );
 

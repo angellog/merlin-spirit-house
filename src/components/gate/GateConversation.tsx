@@ -289,9 +289,16 @@ function CareBlock({ state }: { state: GateState }) {
 }
 
 function HandoffBlock({ state }: { state: GateState }) {
-  // A ref, not state: posting the copy changes nothing on screen, and one
-  // send per handoff must survive React running the effect twice in
-  // development.
+  // The claim lives on the provider, because the flag it sets is part of the
+  // state that persists. A ref here would only cover this mount, and the
+  // handoff state is restored from sessionStorage on the next page — which
+  // meant finishing on /pricing/ and then opening the home page sent the
+  // whole disclosure a second time.
+  const { markLeadSent } = useGate();
+  // Within this mount, a ref; across mounts, the flag on the persisted state.
+  // Both are needed: the ref covers an effect running twice in development,
+  // the flag covers the handoff being restored from sessionStorage on another
+  // page, which used to send the whole disclosure again.
   const sent = useRef(false);
   const lead = buildLead(state);
   const url = buildHandoffUrl(WHATSAPP, lead);
@@ -300,8 +307,9 @@ function HandoffBlock({ state }: { state: GateState }) {
   // The copy the practice keeps is posted once, when the conversation is
   // handed over, and never before: that is what makes the consent real.
   useEffect(() => {
-    if (sent.current) return;
+    if (sent.current || state.leadSent) return;
     sent.current = true;
+    markLeadSent();
     void fetch("/api/gate/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

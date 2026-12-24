@@ -8,6 +8,7 @@ import {
   resetMessageIds,
 } from "../../src/lib/gate/machine";
 import { STEP_ORDER } from "../../src/lib/gate/script";
+import { REDIRECT_REPLIES } from "../../src/lib/gate/safety";
 import type { GateState, StepId } from "../../src/lib/gate/types";
 
 const ANSWERS: Record<StepId, string> = {
@@ -178,13 +179,18 @@ describe("the ways out", () => {
 });
 
 describe("the model layer can only add", () => {
-  it("uses the server's acknowledgement when there is one", () => {
+  // The model no longer returns a sentence: the client applies the scripted
+  // turn immediately and never waits on the call, so one arriving later could
+  // only be swapped into a line already read. It was requested, paid for and
+  // discarded. What it may still do is raise a flag and name a service.
+  it("shows the scripted acknowledgement, whatever the server says", () => {
     const state = advance(createGate({ source: "hero", now: 0 }), {
       text: ANSWERS.situation,
-      assist: { acknowledgement: "That is a hard thing to write down." },
+      assist: { service: "love-spells" },
     });
     assert.ok(
-      state.messages.some((m) => m.text === "That is a hard thing to write down.")
+      state.messages.some((m) => m.text === "Thank you for writing that out."),
+      "the scripted acknowledgement is missing",
     );
     assert.equal(state.stepId, "duration", "the script still owns the order");
   });
@@ -197,5 +203,51 @@ describe("the model layer can only add", () => {
       withAssist.messages.filter((m) => m.stepId).map((m) => m.text),
       without.messages.filter((m) => m.stepId).map((m) => m.text)
     );
+  });
+});
+
+describe("a redirect raised on a too-short answer is still answered", () => {
+  /**
+   * "punish him" is both a redirect framing and under the twenty-character
+   * minimum for the first question. The validation branch returned early
+   * while recording the flag, so the next turn filtered it out as already
+   * seen and the practice never declined the framing at all.
+   */
+  it("declines the framing in the same turn, not never", () => {
+    const start = createGate({ source: "float" });
+    const after = advance(start, { text: "punish him" });
+
+    const said = after.messages.map((m) => m.text).join(" ");
+    assert.ok(
+      said.includes(REDIRECT_REPLIES["harm-others"]),
+      "the decline reply was not shown on the turn that raised it",
+    );
+    assert.ok(said.includes("A little more, if you can."), "still asks for more");
+    assert.deepEqual(after.flags, ["harm-others"]);
+    assert.equal(after.status, "asking");
+    assert.equal(after.stepId, "situation", "the step is not advanced by a short answer");
+  });
+
+  it("does not repeat the decline on the following turn", () => {
+    let state = createGate({ source: "float" });
+    state = advance(state, { text: "punish him" });
+    const before = state.messages.filter((m) => m.text === REDIRECT_REPLIES["harm-others"]).length;
+
+    state = advance(state, {
+      text: "He left me four months ago and will not speak to me at all.",
+    });
+    const after = state.messages.filter((m) => m.text === REDIRECT_REPLIES["harm-others"]).length;
+
+    assert.equal(before, 1);
+    assert.equal(after, 1, "the same decline was shown twice");
+  });
+
+  it("still answers a redirect that arrives on a long enough answer", () => {
+    const start = createGate({ source: "float" });
+    const after = advance(start, {
+      text: "I want you to punish him for everything he did to me over the years.",
+    });
+    const said = after.messages.map((m) => m.text).join(" ");
+    assert.ok(said.includes(REDIRECT_REPLIES["harm-others"]));
   });
 });

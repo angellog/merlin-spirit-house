@@ -45,9 +45,15 @@ interface GateContextValue {
   close: () => void;
   send: (text: string, options?: { decline?: boolean; consented?: boolean }) => void;
   restart: () => void;
-  /** Registered by the inline mount so triggers know it exists. */
-  registerInline: (node: HTMLElement | null) => void;
+  /**
+   * Registered by the inline mount so triggers know it exists. Returns the
+   * cleanup that disconnects the observer; the caller must return it from
+   * its ref callback or the observer is never disconnected.
+   */
+  registerInline: (node: HTMLElement | null) => (() => void) | undefined;
   inlineActive: boolean;
+  /** Records that the practice's copy has been sent, on the persisted state. */
+  markLeadSent: () => void;
 }
 
 const GateContext = createContext<GateContextValue | null>(null);
@@ -198,6 +204,18 @@ export default function GateProvider({
     );
   }, []);
 
+  /**
+   * Records that the practice's copy has gone, on the state that persists.
+   *
+   * The caller does the in-mount dedupe with its own ref; this flag is what
+   * survives into sessionStorage, so a remount on another page sees that the
+   * send already happened instead of repeating a disclosure the visitor
+   * consented to once.
+   */
+  const markLeadSent = useCallback(() => {
+    setState((live) => (live.leadSent ? live : { ...live, leadSent: true }));
+  }, []);
+
   const send = useCallback(
     (text: string, options?: { decline?: boolean; consented?: boolean }) => {
       const current = stateRef.current;
@@ -266,6 +284,18 @@ export default function GateProvider({
           const assist = payload?.assist;
           if (!assist) return;
 
+          // The service guess is kept for the handoff, where it breaks a tie
+          // between two services the local scorer rated equally. It was
+          // being returned and dropped, which left that tie-break
+          // unreachable and the call paying for an answer nothing read.
+          if (assist.service) {
+            setState((live) =>
+              live.assistService === assist.service
+                ? live
+                : { ...live, assistService: assist.service }
+            );
+          }
+
           // A flag the local patterns missed still binds, even though the
           // scripted turn has already run. Only a stop-severity flag acts
           // here: a redirect belongs to the turn that produced it, and
@@ -306,8 +336,20 @@ export default function GateProvider({
       restart,
       registerInline,
       inlineActive,
+      markLeadSent,
     }),
-    [state, panelOpen, pending, open, close, send, restart, registerInline, inlineActive]
+    [
+      state,
+      panelOpen,
+      pending,
+      open,
+      close,
+      send,
+      restart,
+      registerInline,
+      inlineActive,
+      markLeadSent,
+    ]
   );
 
   return <GateContext.Provider value={value}>{children}</GateContext.Provider>;

@@ -140,9 +140,26 @@ export interface GateState {
   /** The entry context, fixed when the gate opens. */
   source: GateSource;
   service?: ServiceSlug;
+  /**
+   * The model's service guess, kept until the handoff so it can break a tie
+   * between two services the local scorer rated equally. It was being
+   * returned by the route and dropped on the floor, which left
+   * `recommend`'s tie-break unreachable.
+   */
+  assistService?: ServiceSlug;
   startedAt: number;
   /** Bumped on every turn; the UI keys its scroll and aria-live off it. */
   turn: number;
+  /**
+   * Set once the practice's copy of the enquiry has been posted.
+   *
+   * It lives in the state, not in a component ref, because the state is what
+   * survives in sessionStorage. A ref is per-mount, so a visitor who finished
+   * the conversation on one page and then opened another with the inline gate
+   * posted the whole disclosure again — more sends than the one they
+   * consented to.
+   */
+  leadSent?: boolean;
 }
 
 export type GateAction = "answer" | "decline" | "consent";
@@ -168,10 +185,17 @@ export interface GateInput {
   now?: number;
 }
 
-/** The constrained shape the model is allowed to return. */
+/**
+ * The constrained shape the model is allowed to return.
+ *
+ * It no longer carries an acknowledging sentence. The client applies the
+ * scripted turn the moment the visitor presses Send and deliberately never
+ * waits on this call, so a sentence arriving a second later could only be
+ * swapped into a line already read — which looks like a glitch. It was being
+ * requested, paid for and then discarded; the scripted acknowledgements in
+ * `script.ts` are what the visitor sees.
+ */
 export interface GateAssist {
-  /** One short sentence acknowledging what was just said. Validated before use. */
-  acknowledgement?: string;
   /** Boundary signals the local rules may have missed. Additive only. */
   flags?: BoundaryFlag[];
   /** The service the answer points at, used only to break a local tie. */
