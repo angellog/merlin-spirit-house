@@ -256,10 +256,17 @@ first draft of this document.** It is the highest-intent page after
   illness, I do not treat it." The page contradicts itself, and the half a
   reviewer is likelier to quote is the first half.
 
-If that paragraph is reconciled with the disclaimer the page already carries,
-`/traditional-healing/` becomes advertisable again and should be the first
-ad group added. Until then it stays out, because landing paid traffic there
-points a reviewer straight at the strongest medical claim on the site.
+Asked whether to reconcile that paragraph with the disclaimer the page
+already carries, the owner chose to leave it. So this exclusion is permanent
+rather than pending: `/traditional-healing/` is not an ad landing page, and
+the keywords and copy below are kept only in case that is revisited. Landing
+paid traffic there would point a reviewer straight at the strongest medical
+claim on the site, and the page would not survive the reading.
+
+That leaves four ad groups instead of six, and the one with the clearest
+commercial intent — someone searching "traditional healer" — cannot be bid
+on at all. This is the main cost of the two copy decisions, and it is worth
+stating in one place rather than discovering it later as thin volume.
 
 ### Keywords
 
@@ -273,8 +280,9 @@ Consultation
   "speak to a traditional healer"
   "spiritual reading consultation"
 
-Traditional healing  — HELD BACK, see section 5. Ready to switch on the
-                       day the body copy is reconciled with the disclaimer.
+Traditional healing  — NOT RUNNING, see section 5. The landing page's copy
+                       stays as written by decision, so this group stays off.
+                       Listed only so it is not rediscovered as an oversight.
   [traditional healer]
   [traditional african healer]
   "traditional healing practitioner"
@@ -330,7 +338,7 @@ hook, no "guaranteed", no superlatives about results.
   - `A private conversation about your situation. No promises about outcomes — we will tell you honestly whether this is work we can take.`
   - `Traditional practice, conducted with discretion. Start with a free initial consultation.`
 
-**Traditional healing** — written, held back with the ad group (section 5)
+**Traditional healing** — written, not running (section 5)
 
 - Headlines: `Traditional Healing Practice` · `Consult a Traditional Healer`
   · `Private and Confidential`
@@ -339,7 +347,7 @@ hook, no "guaranteed", no superlatives about results.
   - `Begin with a conversation. Rituals from $97, discussed before anything is agreed.`
 
 Note the second description is only honest if the landing page agrees with it.
-Today it does not, which is the whole reason this group is held back.
+It does not, which is the whole reason this group is off.
 
 **Protection / cleansing**
 
