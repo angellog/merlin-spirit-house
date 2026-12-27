@@ -1,13 +1,13 @@
 declare global {
   interface Window {
-    jivo_api: {
-      open: () => void;
-      setWidgetColor: (color1: string, color2: string) => void;
-    };
-    jivo_onLoadCallback: () => void;
-    jivo_onMessageSent: () => void;
-    jivo_onIntroduction: () => void;
-    gtag: (...args: unknown[]) => void;
+    /**
+     * Google Analytics, present only when NEXT_PUBLIC_GA_MEASUREMENT_ID is
+     * set. Every call site checks for it first.
+     *
+     * The JivoChat globals that used to be declared here went with the
+     * widget: the site answers its own enquiries now.
+     */
+    gtag?: (...args: unknown[]) => void;
   }
 }
 

@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A second push to the same branch cancels the run still in flight.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck, lint, unit tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        # The practitioner details are inlined at build time, so the build
+        # needs plausible values even though nothing here is deployed. The
+        # real ones live in the hosting panel.
+        env:
+          NEXT_PUBLIC_SITE_URL: https://merlinspirithouse.com
+          NEXT_PUBLIC_CLIENT_NAME: Ndaula
+          NEXT_PUBLIC_CLIENT_TITLE: Prof.
+          NEXT_PUBLIC_CLIENT_YEARS: "13"
+          NEXT_PUBLIC_CLIENT_LOCATION: Kampala, Uganda
+          NEXT_PUBLIC_CLIENT_WHATSAPP: "256788546704"
+          NEXT_PUBLIC_CLIENT_EMAIL: contact@merlinspirithouse.com
+          # Payments are env-gated, and the pricing page is statically
+          # rendered — so without these at BUILD time its pay links are
+          # baked out and the end-to-end job would test a site with the
+          # feature switched off. Test values only; the real secret lives
+          # in the hosting panel and is never in this file.
+          PAYPAL_ME_HANDLE: merlinspirithouse
+          PAYMENT_LINK_SECRET: e2e-only-secret-not-used-anywhere-real-01
+        run: npm run build
+
+      - name: Keep the built site for the end-to-end job
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            .next
+            public
+          retention-days: 1
+          include-hidden-files: true
+
+  e2e:
+    name: the gate, in a browser
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      # The safeguarding behaviour is only checked in a real browser, so this
+      # job is the one that must not be skipped before a release.
+      - name: End-to-end
+        # Must match the values the build above used, or every signed-link
+        # check fails and the payment tests prove nothing.
+        env:
+          PAYPAL_ME_HANDLE: merlinspirithouse
+          PAYMENT_LINK_SECRET: e2e-only-secret-not-used-anywhere-real-01
+        run: npm run test:e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

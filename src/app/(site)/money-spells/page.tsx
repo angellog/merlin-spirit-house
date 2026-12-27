@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Money Spells That Work | Wealth & Prosperity Rituals | Prof. Ndaula",
+    title: "Money spells, and what is not advice",
     description:
-      "Money spells that work fast to break financial blockages, attract wealth and open doors of prosperity. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Spiritual work on a financial situation, with no financial advice and no prediction attached. The first conversation with ${CLIENT_TITLE} ${CLIENT_NAME} is free.`,
     keywords: [
       "money spells that work",
       "wealth spells",
@@ -28,11 +28,10 @@ export default function MoneySpellsPage() {
     <ServicePageTemplate
       title="Money Spells"
       heroImage="/images/services/money-spells.jpg"
-      seoH1="Money Spells That Work — Break Financial Blockages & Open Doors of Wealth"
-      subheading="Poverty is not your destiny. The spirits of abundance are ready to move through me."
-      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have helped thousands of people break free from financial stagnation, crushing debt, and the invisible spiritual forces that keep prosperity locked away from them. In the traditional African understanding, wealth is not merely a matter of hard work or luck — it is a matter of spiritual alignment. When the channels of abundance are blocked by curses, jealousy, ancestral debts, or negative energy, no amount of effort brings prosperity. I know this because I have seen it in thousands of readings. I do not offer empty promises of overnight riches. I perform the ancestral work that clears the blockages, opens the channels, and aligns your spirit with the flow of divine abundance. My clients do not just earn more — they find that money and opportunities flow toward them naturally, as if the universe has finally remembered their name.`}
+      seoH1="Money spells, and no financial advice"
+      subheading="For money that slips away, a business that stalled, a debt that will not move."
+      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years people have come to me about money that will not move. In the tradition I was taught, this is understood as a blockage rather than a matter of effort. I want to be careful here, because money is where this trade does its worst. This work does not create money, I cannot tell you a sum or a date, and if you are in real financial trouble there is free debt advice in Britain and Ireland that is better at this than I am — please use it, with or without me. What I can offer is a free first conversation about what has actually been happening, which quite often ends with me saying there is nothing here I can help with.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20help%20with%20a%20financial%20situation`}
-      icon="◈"
       whatIsSection={[
         {
           _type: "block",
@@ -56,7 +55,7 @@ export default function MoneySpellsPage() {
             {
               _type: "span",
               _key: "ms-wi-s2",
-              text: `There are many forms of money spells, and I use each one for the specific type of financial struggle you face. Some attract new opportunities — clients, jobs, contracts, windfalls. Others unblock stuck payments and debts owed to you. Some protect existing wealth from being drained by envious eyes or spiritual theft. I use a combination of herbal mixtures, candle rituals, ancestral invocation, and prosperity prayers to direct the flow of abundance toward you. Each spell is tailored to the specific nature of your financial struggle. Money spells do not create wealth from nothing — they remove what is blocking it and align your spirit with the energy of abundance. Many clients discover that after a money spell, opportunities appear from nowhere: a promotion suddenly comes through, a debt is repaid unexpectedly, a business deal that was stuck finally closes. The money was always meant for you. The spell simply removed what was standing in the way.`,
+              text: `There are many forms of money spells, and I use each one for the specific type of financial struggle you face. Some attract new opportunities — clients, jobs, contracts, windfalls. Others unblock stuck payments and debts owed to you. Some protect existing wealth from being drained by envious eyes or spiritual theft. I use a combination of herbal mixtures, candle rituals, ancestral invocation, and prosperity prayers to direct the flow of abundance toward you. Each spell is tailored to the specific nature of your financial struggle. Money spells do not create wealth from nothing — they remove what is blocking it and align your spirit with the energy of abundance. I am not going to list the windfalls other people have described. Those lists do one thing: they teach you what to hope for, and then what to report back. What I will say is that this work does not create money, and nobody should tell you otherwise.`,
               marks: [],
             },
           ],
@@ -64,19 +63,19 @@ export default function MoneySpellsPage() {
         },
       ]}
       whoNeedsSection={[
-        "You work hard but money slips through your fingers every single month",
-        "Your business has stagnated despite your best efforts and investments",
-        "You are drowning in debt with no clear way out in sight",
-        "Clients or customers have stopped coming and you do not know why",
-        "Money owed to you is being deliberately withheld by someone",
-        "You suspect someone has placed a financial curse on you or your business",
-        "Every investment you make turns into a loss without explanation",
-        "You feel an invisible ceiling on your earnings that you cannot break through",
+        "You work hard and money will not stay",
+        "Your business has stalled and you cannot see the reason",
+        "Work or customers have dropped away without an obvious cause",
+        "Money owed to you is being withheld",
+        "You believe something has been put on your work or your business",
+        "You feel there is a ceiling on what you can earn",
+        "You want to look at it with someone before spending anything",
+        "You are in real financial difficulty and want to be told honestly what this can and cannot do",
       ]}
       processSteps={[
         "Spiritual Diagnosis and Root Cause Identification — You contact me and describe your financial situation in detail. I perform an ancestral reading to identify the exact root cause of your financial blockage — whether it is a curse, an ancestral debt, spiritual theft by an enemy, or misalignment with the energy of prosperity. Until the cause is known, no ritual can be effective. This reading reveals what no financial advisor can see.",
         "Ritual Selection and Preparation — Based on the diagnosis, I select the appropriate ritual: a prosperity bath, a candle-and-herb working, an ancestral offering, or a combination of these. I prepare the herbal mixtures, select the candle colors, and determine the precise timing according to the spiritual calendar. Every element is chosen for its specific resonance with your unique financial situation.",
-        "Spell Casting and Ancestral Invocation — I perform the money spell ritual in sacred space, calling upon the ancestral spirits and the forces of abundance to open the channels that have been blocked. The work is done with full authority and the precision that comes from decades of practice. You do not need to be physically present — spiritual work transcends distance.",
+        "Spell Casting and Ancestral Invocation — I perform the money spell ritual in sacred space, calling upon the ancestral spirits and the forces of abundance to open the channels that have been blocked. The work is done as I was taught to and the precision that comes from decades of practice. You do not need to be physically present — spiritual work transcends distance.",
         "Follow-Up, Progress Monitoring, and Channel Maintenance — After the ritual, I perform follow-up readings to confirm that the channels of abundance have opened and are flowing correctly. If adjustments are needed, I make them. I also provide guidance on simple practices to keep the channels clear and prevent future blockages. Some situations require a single powerful ritual; others need a series of workings over several weeks. I guide you through every step.",
       ]}
       whatToExpect={[
@@ -88,7 +87,7 @@ export default function MoneySpellsPage() {
             {
               _type: "span",
               _key: "ms-we-s1",
-              text: `After your initial consultation with me, you know exactly what is causing your financial problems and what the healing plan involves. Most money spells begin to show results within one to two weeks: unexpected payments arrive, new opportunities appear, or you notice a tangible shift in the energy around your finances. For deep blockages or long-standing curses, the process takes up to a full lunar cycle. Client reports consistently describe three signs of the money spell taking effect: stuck payments or debts suddenly get released, new clients or job opportunities appear without effort, and a feeling of financial heaviness lifts and is replaced by a sense of flow and possibility. Throughout the work, I check in with you to assess progress and adjust the approach if needed. You are never left to wonder whether the spell is working.`,
+              text: `The first conversation is about what has actually been happening with money — not a reading of your soul, but the facts. It is free, and it quite often ends with me saying there is nothing here I can help with. If we go on, the work is usually done within a week or two, and the longer pieces across a lunar cycle. I cannot tell you that money will arrive, or when. I do not know, and a practitioner who gives you a figure and a date for your finances is doing something worse than guessing. If you are in real financial trouble, please also talk to someone who deals in debt and money properly — in Britain and Ireland that help is free, and it is better at this than I am.`,
               marks: [],
             },
           ],
@@ -121,7 +120,7 @@ export default function MoneySpellsPage() {
                 {
                   _type: "span",
                   _key: "ms-faq1-s",
-                  text: "Money spells remove blockages and align you with prosperity, but they do not create money from nothing. You should expect opportunities to open, payments to arrive, and financial flow to increase — often dramatically. Someone who takes action on the opportunities that appear sees the fastest and greatest results. The wealth comes through real channels; the spell clears the path.",
+                  text: "Not money, no. This work does not create money and I will not imply that it does. I am also not going to tell you what to expect, dramatically or otherwise. Whatever comes to you comes through ordinary channels — work, people, decisions you make. If someone promises you a sum or a timescale for your finances, that is the moment to stop and keep your money.",
                   marks: [],
                 },
               ],
@@ -140,7 +139,7 @@ export default function MoneySpellsPage() {
                 {
                   _type: "span",
                   _key: "ms-faq2-s",
-                  text: "Chronic financial loss has a spiritual root: a curse placed by an envious person, an ancestral debt that has not been settled, or a spiritual drain caused by someone feeding on your prosperity. A reading identifies the exact cause, and a money spell removes it permanently. Without addressing the spiritual root, the financial drain continues regardless of effort.",
+                  text: "Sometimes there is nothing spiritual in it at all, and I would be taking your money to pretend otherwise. Wages that have not moved in years, debt that compounds faster than it can be paid, an illness, a bad contract — these are the commonest reasons people cannot get ahead, and no ritual touches any of them. In the tradition there is a separate idea of a blockage, which is what people come to me about. I will look at it with you. I will not tell you that is what it is before we have spoken, and I will not tell you a reading removes it permanently.",
                   marks: [],
                 },
               ],
@@ -159,7 +158,7 @@ export default function MoneySpellsPage() {
                 {
                   _type: "span",
                   _key: "ms-faq3-s",
-                  text: "A properly performed money spell removes the blockage permanently. However, if you are exposed to new spiritual attacks — from jealous people, for example — the blockages return. Some clients choose regular spiritual maintenance to keep their channels clear. I advise you on what is appropriate during the consultation.",
+                  text: "I do not know, and the structure of that question is worth noticing: it sets up an answer where the work was permanent unless something new arrived, which conveniently means it always worked and you always need more. I do not run a maintenance subscription. If you want to talk again, that conversation is free.",
                   marks: [],
                 },
               ],
@@ -178,7 +177,7 @@ export default function MoneySpellsPage() {
                 {
                   _type: "span",
                   _key: "ms-faq4-s",
-                  text: "Yes, in a positive way. Many clients report receiving promotions, new clients, or unexpected business opportunities shortly after a money spell. The spell opens channels — it does not force specific outcomes. The form the prosperity takes depends on your life circumstances and the actions you take on the opportunities that emerge.",
+                  text: "Nothing I do reaches into your workplace or your accounts. There is no mechanism by which it could, and I would be uneasy if you thought there was. What happens at work will happen through the ordinary means it always does. That is not me being modest about the work; it is the limit of it.",
                   marks: [],
                 },
               ],
@@ -197,7 +196,7 @@ export default function MoneySpellsPage() {
                 {
                   _type: "span",
                   _key: "ms-faq5-s",
-                  text: "Absolutely. Every consultation and every ritual is completely private. Your name, your situation, and the work performed are never shared with anyone. Discretion is a sacred principle in my practice. I treat your financial struggles with the same confidentiality as a doctor treats your health.",
+                  text: "I do not discuss clients, and nothing you tell me is shared or used anywhere. The honest limit is the one the disclaimer on this site also states: conversations travel over WhatsApp and email, and I cannot guarantee the security of anything sent over the internet. I am not an encrypted or anonymous service and I will not describe myself as one. If something is sensitive enough that this matters, tell me and we will keep it out of writing.",
                   marks: [],
                 },
               ],
@@ -211,8 +210,8 @@ export default function MoneySpellsPage() {
         { title: "Protection Spells", href: "/protection-spells/" },
       ]}
       conversionCopy={{
-        heading: "Break Free from Financial Struggle. Abundance Awaits You.",
-        body: `You were not born to struggle endlessly. If money keeps slipping away, if doors keep closing, if nothing you do works — there is a spiritual reason. Reach out now and let ${clientTitle} ${clientName} open the channels of prosperity that have been blocked. Your financial breakthrough is closer than you think. Free consultation available now.`,
+        heading: "Money work begins with the facts",
+        body: `No financial advice is given here and no outcome is predicted. Tell ${clientTitle} ${clientName} what has been happening and he will say whether this is work that fits. The first conversation is free.`,
       }}
     />
   );

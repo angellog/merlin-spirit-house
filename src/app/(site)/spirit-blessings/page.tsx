@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Spirit Blessings & Ancestral Favour | Open Doors of Destiny | Prof. Ndaula",
+    title: "Spirit blessings and ancestral favour",
     description:
-      "Spirit blessings and ancestral favour rituals to open doors of destiny and divine prosperity. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Blessing work for a new house, a marriage, a business or the end of a hard year. What it is, what it costs, and what is not promised.`,
     keywords: [
       "spirit blessings",
       "ancestral favour",
@@ -28,11 +28,10 @@ export default function SpiritBlessingsPage() {
     <ServicePageTemplate
       title="Spirit Blessings"
       heroImage="/images/services/spirit-blessings.jpg"
-      seoH1="Spirit Blessings & Ancestral Favour — Open the Doors of Your Destiny"
-      subheading="When the spirits smile upon you, every door opens and every path clears through my hands."
-      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have served as a mediator between the living and the spirit world, calling upon ancestral spirits, nature spirits, and divine forces to bestow their favour upon those who seek it. In the West African Vodun and ancestral healing traditions, blessings are not given randomly — they are earned through proper relationship with the spirits, and I know exactly how to establish that relationship. A blessing is not begging or wishing — it is a sacred exchange. The spirits give because they are honoured, and I know precisely how to honour them. When the spirits bless you, obstacles dissolve, opportunities appear, relationships deepen, and a sense of peace and purpose infuses everything you do. My clients come to me feeling stuck, blocked, and spiritually dry — and after a blessing ritual, they describe feeling as though the entire universe has shifted in their favour. That is the power of ancestral favour when it is properly invoked by someone with genuine authority.`}
+      seoH1="Spirit blessings for something beginning"
+      subheading="A house, a marriage, a business, or a hard year finally ending."
+      leadParagraph={`I am ${clientTitle} ${clientName}, and for over 13 years I have performed blessings — calling on ancestral spirits, nature spirits and divine forces, with the offerings each one is owed. In the West African Vodun tradition a blessing is an exchange rather than a request, and the form it takes is set by the tradition, not by what you spend. People usually ask for one when something is beginning: a new home, a marriage, a birth, or the end of a hard stretch. I will tell you what was done and what was offered. I will not tell you what follows from it, because I do not know. Of everything I am asked for, this is the one people most often describe as being the point in itself.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20want%20to%20receive%20spirit%20blessings`}
-      icon="✦"
       whatIsSection={[
         {
           _type: "block",
@@ -42,7 +41,7 @@ export default function SpiritBlessingsPage() {
             {
               _type: "span",
               _key: "sb-wi-s1",
-              text: "Spirit blessings are rituals of invocation and offering that call upon ancestral spirits, nature spirits, and divine forces to bestow favour, protection, and prosperity upon a person or household. Unlike spells that target a specific problem, blessings are broader in scope — they align your entire life with the flow of divine grace. When the spirits bless you, obstacles dissolve, opportunities appear, relationships deepen, and a sense of peace and purpose infuses everything you do. A blessed life is not a lucky life — it is a spiritually aligned one. In the ancestral healing traditions of West Africa, this alignment is achieved through precise rituals that honour the spirits and invite their active participation in your life.",
+              text: "Spirit blessings are rituals of invocation and offering that call upon ancestral spirits, nature spirits, and divine forces to bestow favour, protection, and prosperity upon a person or household. Unlike spells that target a specific problem, blessings are broader in scope — they align your entire life with the flow of divine grace. What people describe wanting from it is usually a sense of things being settled rather than any one problem solved. I am not going to tell you what it will bring, because I do not know. In the ancestral healing traditions of West Africa, this alignment is achieved through precise rituals that honour the spirits and invite their active participation in your life.",
               marks: [],
             },
           ],
@@ -56,7 +55,7 @@ export default function SpiritBlessingsPage() {
             {
               _type: "span",
               _key: "sb-wi-s2",
-              text: "Spirit blessings are particularly powerful at key moments in life: before a new venture, after a birth, before marriage, when entering a new home, or when recovering from a period of hardship. They are also deeply valuable as ongoing spiritual maintenance — regular blessings keep your life aligned with divine favour and prevent negative forces from gaining a foothold. A blessed person is harder to curse, harder to harm, and more likely to attract the good things that life has to offer. The rituals involve specific offerings — foods, herbs, candles, drinks — that each spirit favours, combined with ancestral prayers and the channeling of divine energy into your life or home. This is the ancient practice that keeps families and lineages thriving across generations.",
+              text: "Spirit blessings are particularly powerful at key moments in life: before a new venture, after a birth, before marriage, when entering a new home, or when recovering from a period of hardship. They are also deeply valuable as ongoing spiritual maintenance — regular blessings keep your life aligned with divine favour and prevent negative forces from gaining a foothold. People also ask for it simply because something is beginning and they want it marked, which seems to me a decent enough reason on its own. The rituals involve specific offerings — foods, herbs, candles, drinks — that each spirit favours, combined with ancestral prayers and the channeling of divine energy into your life or home. This is the ancient practice that keeps families and lineages thriving across generations.",
               marks: [],
             },
           ],
@@ -64,19 +63,19 @@ export default function SpiritBlessingsPage() {
         },
       ]}
       whoNeedsSection={[
-        "You feel like nothing goes your way no matter how hard you try",
-        "You are starting a new business, job, or venture and want spiritual backing",
-        "You have recently moved into a new home and want it blessed and protected",
-        "Your family seems stuck in a cycle of misfortune and stagnation with no end",
-        "You are preparing for marriage and want ancestral blessing on the union",
-        "You have just recovered from illness or hardship and want spiritual renewal",
-        "You feel spiritually dry and disconnected from divine favour and purpose",
-        "You want to protect your children with ancestral blessings that endure",
+        "Something is beginning — a business, a job, a venture — and you want it marked",
+        "You have moved into a new home",
+        "You are preparing for a marriage and want the union blessed",
+        "A child has been born, or you want a blessing for your children",
+        "You have come through an illness or a hard stretch",
+        "Your family feels stuck and you want something done for it as a whole",
+        "You feel disconnected from your lineage and want to honour it",
+        "You want the ritual itself, for its own sake",
       ]}
       processSteps={[
         "Spirit Identification and Reading — You contact me and describe your situation and what kind of blessing you seek. I perform a spiritual reading to determine which spirits — ancestral, nature, or divine — are most relevant to your situation and most likely to respond. Not every spirit is called for every situation. The reading reveals exactly which forces of the unseen world are aligned with your needs and ready to be invoked.",
         "Offering Preparation and Ritual Design — Based on the reading, I prepare the appropriate offerings: specific foods, herbs, candles, drinks, and other items that each spirit favours. Each spirit requires different offerings and different forms of invocation. I design the blessing ritual to include the correct prayers, the right sequence of offerings, and the proper channeling of divine energy. Everything is prepared in sacred space with full reverence.",
-        "Blessing Ritual and Ancestral Invocation — I perform the blessing ritual, invoking the identified spirits, making the offerings, and channeling divine energy into your life, home, or family. The ritual involves prayer, offering, and the deliberate opening of channels between the spirit world and your life. Some blessings are performed in a single session; others involve a series of rituals over several days for maximum effect. The spirits respond to sincerity and proper honour — and I know how to honour them correctly.",
+        "Blessing Ritual and Ancestral Invocation — I perform the blessing ritual, invoking the identified spirits, making the offerings, and channeling divine energy into your life, home, or family. The ritual involves prayer, offering, and the deliberate opening of channels between the spirit world and your life. Some are done in one sitting; others run as a series of rituals across several days. Which it is depends on what is being asked for, not on what you spend.",
         "Guidance and Blessing Maintenance — After the blessing, I provide guidance on simple personal practices to maintain the blessing and keep your life aligned with divine favour. I also advise on when to seek renewal or additional blessings — at key life transitions or during periods of increased spiritual pressure. Many clients request regular blessings every few months as spiritual maintenance. The goal is a sustained elevation in your spiritual state that continues to benefit you long after the ritual is complete.",
       ]}
       whatToExpect={[
@@ -88,7 +87,7 @@ export default function SpiritBlessingsPage() {
             {
               _type: "span",
               _key: "sb-we-s1",
-              text: `When you contact me, we discuss your situation and what kind of blessing you seek. I determine which spirits to invoke and what offerings are needed. The blessing ritual is typically performed within 24 to 72 hours of your consultation. Many clients report feeling an immediate shift — a sense of lightness, clarity, or warmth — during or shortly after the ritual. Client reports consistently describe three signs of a blessing taking effect: a tangible sense of ease and flow replaces the feeling of being stuck or blocked, unexpected opportunities or reconciliations appear within one to three weeks, and a general elevation in mood and fortune becomes noticeable to the client and those around them. The blessing creates a sustained elevation in your spiritual state that continues to benefit you long after the ritual is complete. Tangible results — such as new opportunities, reconciliations, or financial improvements — typically follow within one to three weeks.`,
+              text: `We talk about what is happening or what is beginning, and I work out which spirits are involved and what offerings are called for. The ritual itself is usually within a few days of that conversation. I will tell you what was done and what was offered. I will not tell you what follows from it, or when, or list the signs you should expect to notice — that last one is the oldest trick in this trade, and it works by making ordinary weeks look like confirmation. Of everything I am asked for, this is the one where people most often describe the ritual itself as the point.`,
               marks: [],
             },
           ],
@@ -159,7 +158,7 @@ export default function SpiritBlessingsPage() {
                 {
                   _type: "span",
                   _key: "sb-faq3-s",
-                  text: "A blessing strengthens your spiritual state, making you more resistant to negative forces. However, if you are already under a specific curse, you need curse removal first and then a blessing afterward. If you are not yet attacked, a blessing provides a layer of general protection that makes it significantly harder for curses to take hold.",
+                  text: "In the tradition they are understood as different pieces of work: a blessing is not a removal, and if someone believes something is already on them that is a separate conversation. I will not tell you a blessing makes a curse significantly harder to take hold, because that is a claim with a number hiding inside it and I have no number.",
                   marks: [],
                 },
               ],
@@ -197,7 +196,7 @@ export default function SpiritBlessingsPage() {
                 {
                   _type: "span",
                   _key: "sb-faq5-s",
-                  text: "Yes. Many people request blessings for their children, spouses, parents, or friends. The spirits extend their favour to anyone, as long as the request is genuine and the offering is made with sincerity. Parental blessings for children are among the most powerful and commonly requested rituals. A blessed child carries that favour throughout their life.",
+                  text: "Yes, and for your own children it is among the commonest things I am asked for. For another adult, I would rather they knew about it. A blessing is not work done against anyone, so it is a softer case than most — but I still do not like doing things to people who have not been told.",
                   marks: [],
                 },
               ],
@@ -211,8 +210,8 @@ export default function SpiritBlessingsPage() {
         { title: "Traditional Healing", href: "/traditional-healing/" },
       ]}
       conversionCopy={{
-        heading: "Open Your Life to Divine Favour. The Spirits Are Ready.",
-        body: `If your life feels stuck, if nothing flows, if every step forward meets resistance — the spirits are waiting for you to ask. A blessing is the most powerful way to align yourself with divine abundance. Reach out now and let ${clientTitle} ${clientName} open the channels of favour that have been waiting for you. Free consultation available.`,
+        heading: "Tell him what is beginning",
+        body: `A new house, a marriage, a business, a hard year ending. Five questions here, then ${clientTitle} ${clientName} reads them himself, and the first conversation is free.`,
       }}
     />
   );

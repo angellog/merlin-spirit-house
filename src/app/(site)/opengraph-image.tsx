@@ -1,9 +1,19 @@
 import { ImageResponse } from "next/og";
+import { OG } from "@/lib/og-palette";
 
-export const alt = "Merlin Spirit House — Traditional Spiritual Healer & Voodoo Spell Caster";
+export const alt =
+  "Merlin Spirit House: traditional spiritual work by private consultation, from Kampala";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+/**
+ * The social preview, in the same material as the site: ecru paper, a rule,
+ * one indigo line, and no claim.
+ *
+ * The line it replaced read "Ancient Power. Real Results." — a guaranteed
+ * outcome in the one piece of the site that travels furthest, and the exact
+ * thing `content/knowledge/05-boundaries.md` forbids anyone here from saying.
+ */
 export default async function Image() {
   return new ImageResponse(
     (
@@ -13,73 +23,64 @@ export default async function Image() {
           width: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#0A0A12",
-          padding: "80px",
+          justifyContent: "space-between",
+          backgroundColor: OG.paper,
+          padding: "72px 80px",
+          fontFamily: "serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 80,
-            height: 80,
-            borderRadius: "50%",
-            border: "3px solid #C9A84C",
-            marginBottom: 40,
-          }}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#C9A84C"
-            strokeWidth="1.5"
-            width="40"
-            height="40"
+        <div style={{ display: "flex", fontSize: 24, color: OG.muted }}>
+          Kampala, Uganda
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 84,
+              lineHeight: 1.05,
+              color: OG.ink,
+              letterSpacing: "-0.01em",
+            }}
           >
-            <path d="M12 2L9 9H2l5.5 4-2 7L12 16l6.5 4-2-7L22 9h-7z" />
-          </svg>
+            Merlin Spirit House
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 28,
+              fontSize: 32,
+              color: OG.ink2,
+              fontFamily: "sans-serif",
+            }}
+          >
+            Traditional spiritual work, by private consultation
+          </div>
         </div>
-        <div
-          style={{
-            fontSize: 64,
-            fontWeight: 700,
-            color: "#C9A84C",
-            letterSpacing: "-0.02em",
-            fontFamily: "serif",
-            textAlign: "center",
-            marginBottom: 20,
-          }}
-        >
-          Merlin Spirit House
-        </div>
-        <div
-          style={{
-            fontSize: 28,
-            color: "#E8D5A3",
-            fontStyle: "italic",
-            textAlign: "center",
-            marginBottom: 40,
-          }}
-        >
-          Ancient Power. Real Results.
-        </div>
-        <div
-          style={{
-            fontSize: 20,
-            color: "#6B6B7B",
-            textAlign: "center",
-          }}
-        >
-          Voodoo Spells · Love Spells · Traditional Healing · Curse Removal
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              display: "flex",
+              height: 4,
+              width: 180,
+              backgroundColor: OG.accent,
+              marginBottom: 24,
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              fontSize: 26,
+              color: OG.muted,
+              fontFamily: "sans-serif",
+            }}
+          >
+            The first conversation is free, and nothing is promised in it
+          </div>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

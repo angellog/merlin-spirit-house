@@ -6,9 +6,9 @@ const CLIENT_TITLE = process.env.NEXT_PUBLIC_CLIENT_TITLE ?? "";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Traditional African Healing | Herbal Medicine & Ancestral Healing | Prof. Ndaula",
+    title: "Traditional African healing, alongside medicine",
     description:
-      "Traditional African healing with herbal medicine and ancestral rituals for body and spirit. Free consultation with Prof. Ndaula. WhatsApp +256788546704",
+      `Herbal and ancestral work that sits beside medical care and never replaces it. What ${CLIENT_TITLE} ${CLIENT_NAME} can help with, and what belongs with a doctor.`,
     keywords: [
       "traditional african healing",
       "herbal medicine",
@@ -28,11 +28,10 @@ export default function TraditionalHealingPage() {
     <ServicePageTemplate
       title="Traditional Healing"
       heroImage="/images/services/traditional-healing.jpg"
-      seoH1="Traditional African Healing — Herbal Medicine & Ancestral Healing That Cures the Root"
-      subheading="The old ways still heal. The ancestors still speak through me."
-      leadParagraph={`I am ${clientTitle} ${clientName}, a traditional African healer with over 13 years of experience treating physical, emotional, and spiritual ailments that modern medicine cannot explain or cure. Traditional African healing is the oldest system of medicine on the continent — practiced for thousands of years before modern hospitals existed — and it remains the most effective approach for conditions that have a spiritual root. I do not dismiss Western medicine; I address what it cannot reach. Most physical and emotional problems have a spiritual origin: an ancestral disturbance, a curse, a spiritual blockage, or a disconnection from one's purpose and lineage. When doctors tell you nothing is wrong but your body tells you otherwise, I am the healer you need. My work combines spiritual reading, herbal medicine, ancestral communication, and energy cleansing to treat the whole person — body, mind, and spirit. I have healed thousands, and my practice grows by word of mouth because the results speak for themselves.`}
+      seoH1="Traditional healing, alongside a doctor"
+      subheading="Herbs and ancestral work beside whatever your doctor is doing. Never instead of it."
+      leadParagraph={`I am ${clientTitle} ${clientName}, a traditional healer with over 13 years of practice: spiritual reading, herbal preparation, ancestral communication, cleansing. It is an old tradition and I was taught it the way it has been taught for generations. What it is not is medicine. I do not diagnose, I do not treat illness, and I do not know what is wrong with your body — a doctor does. If you have been told nothing is wrong and you do not believe it, go back, or ask for a second opinion; that is better advice than anything I could sell you. I will never tell you to stop a treatment or delay seeing someone qualified, and most of the people I work with are seeing a doctor at the same time. That is the right order.`}
       whatsappPreFill={`Hello%20${clientTitle}%20${clientName}%2C%20I%20need%20traditional%20healing%20help`}
-      icon="🌿"
       whatIsSection={[
         {
           _type: "block",
@@ -56,7 +55,7 @@ export default function TraditionalHealingPage() {
             {
               _type: "span",
               _key: "th-wi-s2",
-              text: `When I perform traditional healing, the process includes spiritual reading, herbal treatment, ancestral communication, and energy cleansing. I combine these herbs into remedies that are taken internally, used in spiritual baths, or burned as part of cleansing rituals. This is not alternative medicine in the Western sense — it is the original medicine, tested across generations and refined through centuries of practice. Traditional healing is effective for conditions that modern medicine struggles with: unexplained infertility, chronic misfortune, recurring illness, emotional instability, ancestral disturbances, and spiritual sickness. It is also deeply effective as a complement to Western medicine — many clients use both systems simultaneously, addressing the spiritual dimension that doctors cannot reach. I never advise clients to abandon medical treatment; instead, my spiritual work addresses the underlying causes that physical treatment alone cannot resolve.`,
+              text: `The work has four parts: a spiritual reading, herbal preparation, ancestral communication, and cleansing. The herbs are combined into remedies taken internally, used in baths, or burned. It is a tradition with its own long history, and I was taught it the way it has been taught for generations. What it is not is medicine. I do not diagnose illness, I do not treat it, and I do not know what is wrong with your body — a doctor does. People most often come to me about things they describe as chronic misfortune, a sense of spiritual disturbance, or a pattern they cannot break, and often they are seeing a doctor at the same time. That is the right order. I will never tell you to stop a treatment, leave a prescription, or delay seeing someone qualified, and if you tell me you are thinking about it I will say the same thing then.`,
               marks: [],
             },
           ],
@@ -64,19 +63,19 @@ export default function TraditionalHealingPage() {
         },
       ]}
       whoNeedsSection={[
-        "You have an illness that doctors cannot explain or cure despite repeated visits",
-        "You feel spiritually disconnected from your ancestors and your roots",
-        "You experience chronic bad luck that follows you everywhere without pause",
-        "You have been trying to conceive without success and medical tests show nothing wrong",
-        "You suffer from recurring nightmares or sleep disturbances that exhaust you",
-        "You feel emotionally unstable for no apparent reason and nothing helps",
-        "You have tried everything else — doctors, therapists, other healers — and nothing has worked",
-        "You feel called to reconnect with traditional African spiritual practices and your lineage",
+        "You feel disconnected from your ancestors and your roots",
+        "A run of bad luck has followed you and you want to look at it",
+        "You are exhausted by recurring nightmares or broken sleep",
+        "You want to work alongside the medical care you are already getting",
+        "You have been to doctors, therapists and others, and want a different kind of conversation",
+        "You want to reconnect with traditional African practice and your lineage",
+        "Someone in your family kept this tradition and you want to take it up",
+        "You want an honest answer about whether this is the right place to bring it",
       ]}
       processSteps={[
         "Spiritual Reading and Root Cause Diagnosis — You contact me and describe your symptoms, your history, and what you have already tried. I perform a spiritual reading to identify the root cause — whether it lies in the ancestral realm, in spiritual attack, in energetic imbalance, or in a combination of factors. Every person's illness has a unique spiritual fingerprint, and the treatment must match it precisely. This reading reveals what no medical test can detect.",
         "Personalized Treatment Plan — Based on the reading, I prepare a personalized treatment plan that includes herbal remedies, spiritual baths, ancestral offerings, cleansing rituals, and ongoing spiritual guidance. Herbs are selected for their specific spiritual resonance with your condition and prepared according to traditional methods — some are brewed as teas, others combined into powders or pastes, and some used in spiritual baths. Every remedy is prepared specifically for you; there are no pre-made generic mixtures.",
-        "Healing Ritual and Herbal Remedy Application — I perform the healing rituals and dispatch the herbal remedies within 24 hours. Spiritual rituals are performed according to the appropriate timing in the ancestral calendar. The remedies are prayed over to activate their spiritual properties. You receive clear instructions on how to use each remedy and what to expect as the healing progresses. Spiritual work is not limited by distance — I treat clients across the world effectively.",
+        "Ritual and remedies — the rituals are performed on their own timing in the ancestral calendar, and any remedies are usually prepared and sent within a day or two of that. You receive clear instructions on how to use each remedy and what to expect as the healing progresses. Spiritual work is not limited by distance — I treat clients across the world effectively.",
         "Follow-Up Sessions and Progress Monitoring — After the initial treatment, I monitor your progress through follow-up readings and adjust the approach if needed. Chronic conditions or deep ancestral issues require several weeks of treatment. I give you a realistic timeline during the initial consultation. Follow-up sessions ensure that the healing is progressing and I remain available for ongoing spiritual guidance until you are fully restored.",
       ]}
       whatToExpect={[
@@ -88,7 +87,7 @@ export default function TraditionalHealingPage() {
             {
               _type: "span",
               _key: "th-we-s1",
-              text: `Your first contact with me is a conversation about your symptoms, your history, and what you have already tried. I then perform a spiritual reading to see what is happening in the spirit realm. You receive an honest assessment of your situation, including whether traditional healing is the right approach and what kind of results you can expect. If you proceed, the healing work begins immediately. Herbal remedies are prepared and dispatched within 24 hours. Spiritual rituals are performed according to the appropriate timing. Most clients begin to feel improvement within the first week, with deeper healing unfolding over the following weeks. Client reports consistently describe three signs of healing taking effect: physical symptoms that resisted medical treatment begin to ease, a sense of spiritual reconnection and clarity emerges, and the pattern of misfortune or illness breaks. Ongoing support is always available, and I stay with you until the healing is complete.`,
+              text: `The first conversation is about what has been happening, how long it has gone on, and what you have already tried. It costs nothing and it does not commit you to anything. I then do a reading, and I tell you what I see — including, sometimes, that this is not the right kind of help and you should look elsewhere. If you decide to go on, preparation of any remedies usually starts within a day or two, and the ritual work is set by its own timing rather than by a calendar. In past work this kind of thing has run over several weeks. That is a range from experience, not a schedule I can hold you to. What I cannot tell you is what it will do. I do not know, nobody does, and anyone who gives you a date and an outcome is selling you something. What I can tell you is that you will hear from me throughout, that you can stop at any point, and that I will say so plainly if I think it is not working.`,
               marks: [],
             },
           ],
@@ -178,7 +177,7 @@ export default function TraditionalHealingPage() {
                 {
                   _type: "span",
                   _key: "th-faq4-s",
-                  text: "Simple ailments improve within days. Chronic conditions or deep ancestral issues require several weeks or months of treatment. I give you a realistic timeline during the initial consultation based on the spiritual reading. I never rush the process — healing must unfold at the pace the spirit dictates for lasting results.",
+                  text: "I cannot give you a timeline for an improvement, because I would be making it up. What I can time is the work: shorter pieces take days, longer ones run over weeks. If what you are describing is a physical condition, the timeline that matters is your doctor's, not mine. Please do not wait on me instead of them. I give you a realistic account of the work during the first conversation based on the spiritual reading. I never rush the process — healing must unfold at the pace the spirit dictates for lasting results.",
                   marks: [],
                 },
               ],
@@ -211,8 +210,8 @@ export default function TraditionalHealingPage() {
         { title: "Spirit Blessings", href: "/spirit-blessings/" },
       ]}
       conversionCopy={{
-        heading: "The Ancestors Have Been Waiting for You to Ask.",
-        body: `If you have tried everything and nothing has worked, the answer lies not in the physical world but in the spiritual one. Traditional healing addresses the root cause that other methods cannot reach. Reach out now for a confidential consultation with ${clientTitle} ${clientName}. The herbs are ready. The spirits are listening. Free consultation available.`,
+        heading: "Alongside a doctor, never instead",
+        body: `If you are unwell, keep seeing whoever is treating you. Tell ${clientTitle} ${clientName} what has been happening and he will say honestly where this work can sit beside that. The first conversation is free.`,
       }}
     />
   );

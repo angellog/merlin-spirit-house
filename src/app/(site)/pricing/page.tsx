@@ -1,198 +1,252 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { cleanWhatsappNumber } from "@/lib/whatsapp";
+import GateTrigger from "@/components/gate/GateTrigger";
+import { business, pricing } from "@/lib/gate/knowledge";
+import { slugify, tierBySlug } from "@/lib/payments/links";
 
 const clientName = process.env.NEXT_PUBLIC_CLIENT_NAME || "Ndaula";
 const clientTitle = process.env.NEXT_PUBLIC_CLIENT_TITLE || "Prof.";
-const clientWhatsapp = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP || "+256788546704";
-const clientDomain = process.env.NEXT_PUBLIC_SITE_URL || "https://merlinspirithouse.com";
+
+// The pay links appear only once PayPal is actually configured, so the page
+// stays correct on a site that has not set it up.
+//
+// Rendered per request rather than at build. Statically, `payable` was baked
+// in at build time, so setting PAYPAL_ME_HANDLE in the hosting panel left
+// this page saying payments were off while /pay/ — which is dynamic — said
+// they were on. A feature that is half switched on depending on when a
+// variable was set is a trap for whoever operates this, and the page is a
+// list of four prices rendered from a local file, so serving it per request
+// costs almost nothing.
+export const dynamic = "force-dynamic";
+
+function payable() {
+  return Boolean(process.env.PAYPAL_ME_HANDLE?.trim());
+}
 
 export const metadata: Metadata = {
-  title: "Spiritual Healing Pricing & Packages | Free Consultation | Merlin Spirit House",
-  description: `Free initial consultation with ${clientTitle} ${clientName}. Basic rituals from $97, full spiritual work from $297. No hidden fees. WhatsApp ${clientWhatsapp}.`,
+  title: "What the work costs",
+  description: `The first consultation with ${clientTitle} ${clientName} is free. Basic ritual work from $97, full spiritual work from $297, and nothing charged that was not agreed first.`,
   alternates: { canonical: "/pricing/" },
 };
 
-const tiers = [
-  {
-    name: "Starter Consultation",
-    price: "Free",
-    featured: false,
-    features: [
-      "20-minute WhatsApp assessment",
-      "Situation diagnosis",
-      "Recommended service path",
+/**
+ * Shape: a catalogue of four tiers as ruled rows, hero posture Banner.
+ *
+ * The four equal cards with a "Most popular" ribbon are gone: a ribbon on a
+ * $297 tier is a nudge, and `content/knowledge/02-pricing.md` says to lead
+ * with the free consultation every time instead.
+ */
+const DETAIL: Record<
+  string,
+  { what: string; includes: string[]; }
+> = {
+  "Starter Consultation": {
+    what: "The first conversation, on WhatsApp, after the five questions on this site.",
+    includes: [
+      "He reads what you wrote himself",
+      "An honest answer on whether this is work he can help with",
+      "The service that fits, named, with its cost",
+      "No obligation and nothing to pay",
     ],
-    cta: "Book Free Consultation",
-    ctaHref: "/consultation/",
   },
-  {
-    name: "Basic Ritual",
-    price: "From $97",
-    featured: false,
-    features: [
-      "Single-focus spell or cleansing",
-      "7–14 day timeline",
-      "1 follow-up check-in",
+  "Basic Ritual": {
+    what: "Single-focus work: one spell, or a cleansing.",
+    includes: [
+      "One piece of work, agreed in detail first",
+      "The work itself done within one to two weeks",
+      "One follow-up conversation",
     ],
-    cta: "Get Started",
-    ctaHref: "whatsapp",
   },
-  {
-    name: "Full Spiritual Work",
-    price: "From $297",
-    featured: true,
-    features: [
-      "Complex multi-layer work (love, curse, money)",
-      "14–30 day timeline",
-      "Ongoing support throughout",
+  "Full Spiritual Work": {
+    what: "Layered work, often staged over several weeks.",
+    includes: [
+      "Several pieces of work, sequenced",
+      "Commonly several weeks, sometimes staged",
+      "Contact throughout, not only at the end",
     ],
-    cta: "Begin Your Work",
-    ctaHref: "whatsapp",
   },
-  {
-    name: "Deep Ancestral Work",
-    price: "Custom Quote",
-    featured: false,
-    features: [
-      "Generational curse removal",
-      "Spirit communication and blessing",
-      "Full ancestral alignment",
-      "Timeline varies",
+  "Deep Ancestral Work": {
+    what: "Generational work, scoped after a consultation.",
+    includes: [
+      "Scope and cost settled before anything begins",
+      "Reviewed as it progresses rather than booked in advance",
+      "No end date set at the start",
     ],
-    cta: "Discuss Your Case",
-    ctaHref: "whatsapp",
   },
-];
+};
 
-const serviceSchema = {
+const offerSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Spiritual Healing & Voodoo Spell Casting",
-  provider: {
-    "@type": "Person",
-    name: "Prof. Ndaula",
-  },
+  name: "Traditional spiritual work",
+  provider: { "@type": "Person", name: `${clientTitle} ${clientName}` },
+  areaServed: business.serves.map((name) => ({ "@type": "Country", name })),
   offers: {
     "@type": "Offer",
     price: "0",
-    priceCurrency: "USD",
-    description: "Free initial consultation — no obligation",
+    priceCurrency: pricing.currency,
+    description: "The first consultation, free and with no obligation",
   },
 };
 
 export default function PricingPage() {
-  const waNumber = cleanWhatsappNumber(clientWhatsapp);
-  const whatsappBaseUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(`Hello ${clientTitle} ${clientName}, I am interested in your spiritual services.`)}`;
-
   return (
     <>
-      <JsonLd data={serviceSchema} />
+      <JsonLd data={offerSchema} />
 
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-16">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-gold-primary">
-              Transparent Pricing
-            </p>
-            <h1>Spiritual Healing Pricing &amp; Packages</h1>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-text-secondary">
-              Every journey begins with a free consultation. {clientTitle} {clientName} will assess your situation and recommend the right path — with full transparency on cost before any work begins.
-            </p>
-          </div>
+      <section className="border-b border-rule bg-paper-2 pb-[var(--space-xl)] pt-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-6 lg:grid-cols-12">
+          <h1 className="lg:col-span-6">What the work costs</h1>
+          <p className="lead lg:col-span-5 lg:col-start-8">
+            Agreed before anything begins. Nothing charged after it.
+          </p>
+        </div>
+      </section>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {tiers.map((tier) => {
-              const href = tier.ctaHref === "whatsapp" ? whatsappBaseUrl : tier.ctaHref;
-              const isWhatsapp = tier.ctaHref === "whatsapp";
-
+      <section className="pb-[var(--section-gap-s)] pt-[var(--space-3xl)]">
+        <div className="container">
+          <dl className="border-t-2 border-rule-ink">
+            {pricing.tiers.map((tier) => {
+              const detail = DETAIL[tier.name];
+              const free = tier.price.toLowerCase() === "free";
               return (
                 <div
                   key={tier.name}
-                  className={`relative rounded-2xl border p-8 flex flex-col ${
-                    tier.featured
-                      ? "border-transparent bg-gradient-to-b from-gold-primary/20 to-surface ring-2 ring-gold-primary/60"
-                      : "border-gold-dim bg-surface"
-                  }`}
+                  className="grid gap-x-8 gap-y-4 border-b border-rule py-10 first:pt-0 lg:grid-cols-12"
                 >
-                  {tier.featured && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-gold-primary to-gold-dim px-4 py-1 text-xs font-semibold uppercase tracking-wider text-deepnight font-[family-name:var(--font-heading)]">
-                      Most Popular
+                  {/* The name and the price are one term, and <dt> has to be
+                      a direct child of the row <div> — a second wrapper here
+                      put it two levels below the <dl> and broke the list for
+                      a screen reader. */}
+                  <dt className="lg:col-span-4">
+                    <span className="title-body mb-2 block">{tier.name}</span>
+                    <span
+                      className={`block font-display tabular-nums leading-none text-ink ${
+                        free
+                          ? "text-[clamp(2.25rem,5vw,3.5rem)]"
+                          : "text-[clamp(1.5rem,2.6vw,2.25rem)]"
+                      }`}
+                    >
+                      {tier.price}
                     </span>
-                  )}
-
-                  <h3 className="font-[family-name:var(--font-heading)] text-xl font-semibold text-text-primary">
-                    {tier.name}
-                  </h3>
-
-                  <p className="mt-4 text-3xl font-bold font-[family-name:var(--font-heading)] text-gold-primary">
-                    {tier.price}
-                  </p>
-
-                  <ul className="mt-8 space-y-3 flex-1">
-                    {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3">
-                        <span className="mt-0.5 shrink-0 text-gold-primary">◈</span>
-                        <span className="text-sm text-text-secondary font-[family-name:var(--font-serif)]">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={href}
-                    target={isWhatsapp ? "_blank" : undefined}
-                    rel={isWhatsapp ? "noopener noreferrer" : undefined}
-                    className={`mt-8 inline-flex h-12 w-full items-center justify-center rounded-full text-sm font-semibold uppercase tracking-wider font-[family-name:var(--font-heading)] transition-all ${
-                      tier.featured
-                        ? "bg-gradient-to-r from-gold-primary to-gold-dim text-deepnight hover:brightness-110"
-                        : "border-2 border-gold-primary text-gold-primary hover:bg-gold-primary hover:text-deepnight"
-                    }`}
-                  >
-                    {isWhatsapp && (
-                      <svg className="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.038 2.149.002 1.135.826 2.129 1.213 2.678.388.549 2.285 3.674 5.603 5.162.783.338 1.392.539 1.866.689.784.249 1.497.214 2.061.131.628-.099 1.927-.787 2.199-1.553.272-.767.272-1.424.194-1.553-.075-.149-.273-.223-.57-.371z" />
-                        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.694-1.358A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.607-.798-6.382-2.143l-.446-.345-3.138.908.929-3.005-.381-.48A9.945 9.945 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
-                      </svg>
-                    )}
-                    {tier.cta}
-                  </a>
+                  </dt>
+                  <dd className="lg:col-span-7 lg:col-start-6">
+                    <p className="mb-4 max-w-[52ch] text-ink-2">{detail?.what}</p>
+                    <ul className="border-t border-rule">
+                      {detail?.includes.map((line) => (
+                        <li
+                          key={line}
+                          className="border-b border-rule py-2 text-ink-2 last:border-b-0"
+                        >
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                    {/* Only the tiers with a figure can be paid from here,
+                        and only once PayPal is switched on. The free tier has
+                        nothing to pay, and "Custom quote" has no figure until
+                        somebody has looked at the situation. */}
+                    {payable() && tierBySlug(slugify(tier.name)) ? (
+                      <p className="mt-5">
+                        <Link href={`/pay/?tier=${slugify(tier.name)}`} className="link">
+                          Pay this now, if it is already agreed
+                        </Link>
+                      </p>
+                    ) : null}
+                  </dd>
                 </div>
               );
             })}
+          </dl>
+
+          {/* These were rendered straight from `pricing.notes` in
+              content/knowledge/knowledge.json, which is the rule list the
+              practice wrote for whoever is answering messages — so the page
+              was showing visitors staff instructions in the imperative:
+              "Quote 'from' figures only", "Never suggest borrowing money".
+              The rules still govern the gate's replies, where they belong;
+              what a reader needs is the commitment those rules produce. */}
+          <ul className="mt-10 max-w-[60ch] text-ink-2">
+            {[
+              "No hidden fees. Nothing is charged after the work beyond what was agreed before it.",
+              "The “from” figures are a floor, not a price. The exact figure is settled in the free consultation, before anything begins.",
+              "A larger payment does not buy a stronger result, and nobody here will tell you otherwise.",
+              "Nobody here will suggest you borrow money to pay for this.",
+              "Prices are in US dollars, which is what the practice quotes everywhere. Your bank converts at its own rate.",
+            ].map((note) => (
+              <li key={note} className="border-b border-rule py-2">
+                {note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-y border-rule bg-paper-2 py-[var(--section-gap-s)]">
+        <div className="container">
+          <h2 className="visually-hidden">Why two of them say &ldquo;from&rdquo;</h2>
+          <p className="max-w-[18ch] font-display text-[clamp(1.75rem,4.5vw,3.25rem)] leading-[1.08] text-ink">
+            A fixed price beside work nobody has looked at yet is a number
+            somebody invented.
+          </p>
+          <div className="mt-10 grid gap-x-8 gap-y-6 lg:grid-cols-12">
+            <p className="max-w-[46ch] text-ink-2 lg:col-span-5">
+              What a situation needs is settled in the free consultation, and
+              the figure is agreed there before anything starts.
+            </p>
+            <p className="max-w-[46ch] text-ink-2 lg:col-span-5 lg:col-start-7">
+              The &ldquo;from&rdquo; is the floor, not the price. If the scope
+              grows you are told before the work, not after it.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-surface">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <span className="text-4xl text-gold-primary">◈</span>
-          <h2 className="mt-6 font-[family-name:var(--font-heading)] text-2xl font-semibold text-gold-primary">
-            No Hidden Fees. No Surprises.
-          </h2>
-          <p className="mt-4 text-lg text-text-secondary font-[family-name:var(--font-serif)]">
-            The full cost is explained before any work begins.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
-              href={whatsappBaseUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-14 items-center justify-center rounded-full bg-whatsapp px-8 font-[family-name:var(--font-heading)] text-sm font-semibold uppercase tracking-wider text-white transition-all hover:brightness-110 animate-pulse-whatsapp"
-            >
-              <svg className="mr-2 h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.038 2.149.002 1.135.826 2.129 1.213 2.678.388.549 2.285 3.674 5.603 5.162.783.338 1.392.539 1.866.689.784.249 1.497.214 2.061.131.628-.099 1.927-.787 2.199-1.553.272-.767.272-1.424.194-1.553-.075-.149-.273-.223-.57-.371z" />
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.694-1.358A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.607-.798-6.382-2.143l-.446-.345-3.138.908.929-3.005-.381-.48A9.945 9.945 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
-              </svg>
-              WhatsApp {clientTitle} {clientName}
-            </a>
-            <Link
-              href="/consultation/"
-              className="inline-flex h-14 items-center justify-center rounded-full border-2 border-gold-primary px-8 font-[family-name:var(--font-heading)] text-sm font-semibold uppercase tracking-wider text-gold-primary transition-all hover:bg-gold-primary hover:text-deepnight"
-            >
-              Free Consultation
+      <section className="py-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
+          <h2 className="lg:col-span-5">If it is more than you have</h2>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ul className="border-t-2 border-rule-ink">
+              <li className="border-b border-rule py-4 text-ink-2">
+                Say so. The consultation costs nothing, so you can find out
+                whether this is even the right work before money comes up.
+              </li>
+              <li className="border-b border-rule py-4 text-ink-2">
+                Ask what matters most. A basic ritual often addresses the
+                urgent part, with more later if it helps.
+              </li>
+              <li className="border-b border-rule py-4 text-ink-2">
+                Nobody here will suggest you borrow, and no larger payment
+                buys a stronger result.
+              </li>
+              <li className="border-b border-rule py-4 text-ink-2">
+                There is no discount that expires, because a deadline aimed at
+                a worried person is a sales tactic, not a price.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band--indigo py-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="mb-5">Nothing is charged before you have spoken</h2>
+            <p className="lead mb-8">
+              The free consultation exists so nobody has to pay to find out
+              whether this is work that can help them.
+            </p>
+            <GateTrigger source="pricing">Start a conversation</GateTrigger>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="mb-4 text-paper/85">
+              If a figure here is genuinely out of reach, say so. Nobody is
+              pushed into spending money they do not have, and there is no
+              discount that expires.
+            </p>
+            <Link href="/consultation/" className="link text-paper">
+              What happens in the first conversation
             </Link>
           </div>
         </div>

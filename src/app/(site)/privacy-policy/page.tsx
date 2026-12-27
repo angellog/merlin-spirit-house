@@ -1,81 +1,194 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const clientEmail = process.env.NEXT_PUBLIC_CLIENT_EMAIL || "info@merlinspirithouse.com";
+const clientEmail =
+  process.env.NEXT_PUBLIC_CLIENT_EMAIL || "contact@merlinspirithouse.com";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy policy for Merlin Spirit House. Learn how we collect, use, and protect your personal information.",
+  title: "Privacy",
+  description:
+    "What this website collects, when it collects it, where it goes, and what you can ask to have deleted.",
+  alternates: { canonical: "/privacy-policy/" },
 };
+
+/**
+ * Shape: Long Document, hero posture Banner.
+ *
+ * Rewritten rather than restyled, because the site's data flows changed: the
+ * five-question conversation holds its answers in the visitor's own browser
+ * and sends nothing until they consent, and the third-party live chat that
+ * used to load on every page has been removed. A privacy notice that
+ * describes neither of those would be wrong, which for a European audience
+ * is the one kind of wrong that matters most here.
+ */
+const SECTIONS: [string, () => React.ReactNode][] = [
+  [
+    "The conversation on this site",
+    () => (
+      <>
+      <p>
+        The five questions you can answer before being passed to WhatsApp run
+        in your own browser. Your answers are kept in your browser&rsquo;s
+        session storage so that moving between pages does not lose them, and
+        they are cleared when you close the tab.
+      </p>
+      <p>
+        Nothing is sent to the practice until you choose the button that says
+        so at the end. At that moment, and only then, your answers are emailed
+        to the practice and carried into the WhatsApp message you send. If you
+        stop, close the panel or decline, nothing leaves your browser.
+      </p>
+      <p>
+        If an assistant key is configured, one answer at a time is sent to
+        Anthropic&rsquo;s API so the conversation can acknowledge what you
+        wrote in natural language. Nothing is stored there by this site, and
+        the conversation works the same way with that turned off.
+      </p>
+    </>
+    ),
+  ],
+  [
+    "What else is collected",
+    () => (
+      <>
+      <p>
+        When you write through the contact form, by email or on WhatsApp, we
+        receive what you choose to put in the message: a name, a way to reach
+        you, and what you want help with.
+      </p>
+      <p>
+        The server briefly uses your IP address to rate-limit the enquiry
+        endpoints, so that they cannot be abused. It is not written to a
+        database and not kept.
+      </p>
+    </>
+    ),
+  ],
+  [
+    "What it is used for",
+    () => (
+      <p>
+      Answering you, and nothing else. It is not sold, not rented, not shared
+      with a third party for their own purposes, and not used to market
+      anything to you.
+    </p>
+    ),
+  ],
+  [
+    "How long it is kept",
+    () => (
+      <p>
+      Enquiries reach the practice by email and stay in that mailbox and on
+      WhatsApp. You can ask for yours to be deleted at any time by writing to{" "}
+      <a className="link" href={`mailto:${clientEmail}`}>
+        {clientEmail}
+      </a>
+      , and it will be.
+    </p>
+    ),
+  ],
+  [
+    "Cookies and measurement",
+    () => (
+      <>
+      <p>
+        This site sets no advertising cookies and runs no advertising pixels.
+        The conversation uses your browser&rsquo;s session storage, which is
+        not a cookie and is cleared with the tab.
+      </p>
+      <p>
+        If Google Analytics is configured for this deployment it sets its own
+        cookies to count visits. It is not enabled unless a measurement ID is
+        set, and nothing you type into the conversation or the form is sent to
+        it.
+      </p>
+    </>
+    ),
+  ],
+  [
+    "Who else is involved",
+    () => (
+      <ul>
+      <li>
+        <strong>Resend</strong> delivers enquiry emails to the practice.
+      </li>
+      <li>
+        <strong>WhatsApp, owned by Meta</strong>, carries the conversation once
+        you open it, under its own terms.
+      </li>
+      <li>
+        <strong>Anthropic</strong>, only where an assistant key is configured,
+        reads one answer at a time to phrase a reply.
+      </li>
+      <li>
+        <strong>Google Analytics</strong>, only where a measurement ID is
+        configured.
+      </li>
+    </ul>
+    ),
+  ],
+  [
+    "Your rights",
+    () => (
+      <p>
+      Under the UK GDPR and the EU GDPR you can ask what is held about you, ask
+      for it to be corrected or erased, ask for processing to be restricted or
+      objected to, and ask for a copy. Write to{" "}
+      <a className="link" href={`mailto:${clientEmail}`}>
+        {clientEmail}
+      </a>{" "}
+      and it will be dealt with. If you are in the UK or the EU you may also
+      complain to your national data protection authority.
+    </p>
+    ),
+  ],
+  [
+    "Security, honestly",
+    () => (
+      <p>
+      Messages over the internet pass through systems this practice does not
+      control. Nothing here is end-to-end encrypted by us, and we will not tell
+      you otherwise. Write what you are comfortable writing.
+    </p>
+    ),
+  ],
+];
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="py-24">
-      <div className="mx-auto max-w-3xl px-6">
-        <h1>Privacy Policy</h1>
-        <p className="mt-2 text-sm text-text-muted">Last updated: January 1, 2025</p>
-
-        <div className="mt-12 space-y-12">
-          <div>
-            <h2>Information We Collect</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              When you contact us through our website, WhatsApp, email, or live chat, we may collect personal information including your name, email address, phone number, and details about your situation that you voluntarily provide. This information is collected only when you choose to share it with us and is necessary for providing our spiritual consultation services.
-            </p>
-          </div>
-
-          <div>
-            <h2>How We Use Information</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              The information you provide is used solely for the purpose of delivering spiritual consultation services, responding to your inquiries, scheduling sessions, and communicating with you about your consultation. We do not use your information for marketing purposes, nor do we sell, rent, or share your personal data with any third party for their own commercial use.
-            </p>
-          </div>
-
-          <div>
-            <h2>Data Storage</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              Personal information shared during consultations is stored securely and treated with the highest level of confidentiality. We retain your information only for as long as necessary to provide our services or as required by applicable law. You may request deletion of your personal data at any time by contacting us directly.
-            </p>
-          </div>
-
-          <div>
-            <h2>Cookies</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              Our website may use cookies and similar tracking technologies to improve your browsing experience, analyze site traffic, and understand how visitors interact with our content. You can control cookie preferences through your browser settings. Essential cookies are required for the website to function properly and cannot be disabled.
-            </p>
-          </div>
-
-          <div>
-            <h2>Third-Party Services</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              Our website uses the following third-party services:
-            </p>
-            <ul className="mt-4 space-y-3">
-              <li className="flex items-start gap-3">
-                <span className="mt-1 shrink-0 text-gold-primary">◈</span>
-                <span className="text-text-secondary"><strong className="text-text-primary">Jivochat</strong> — Provides our live chat functionality. Jivochat may collect chat transcripts and basic visitor information as part of their service. Their privacy policy applies to data they collect independently.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-1 shrink-0 text-gold-primary">◈</span>
-                <span className="text-text-secondary"><strong className="text-text-primary">Google Analytics</strong> — Helps us understand website traffic and usage patterns through anonymized data. Google Analytics uses cookies to collect information about how visitors use our site. This data is aggregated and does not personally identify individual visitors.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Your Rights</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              Under applicable data protection regulations, including the General Data Protection Regulation (GDPR), you have the following rights regarding your personal data: the right to access, the right to rectification, the right to erasure, the right to restrict processing, the right to data portability, and the right to object to processing. To exercise any of these rights, please contact us using the details below.
-            </p>
-          </div>
-
-          <div>
-            <h2>Contact</h2>
-            <p className="mt-4 text-text-secondary leading-relaxed">
-              For any questions or concerns about this privacy policy or how your data is handled, please contact us at <a href={`mailto:${clientEmail}`} className="text-gold-primary hover:underline">{clientEmail}</a> or visit our <Link href="/contact" className="text-gold-primary hover:underline">contact page</Link>.
-            </p>
-          </div>
+    <>
+      <section className="border-b border-rule bg-paper-2 pb-[var(--space-xl)] pt-[var(--section-gap-s)]">
+        <div className="container grid gap-x-8 gap-y-6 lg:grid-cols-12">
+          <h1 className="lg:col-span-6">Privacy</h1>
+          <p className="lead lg:col-span-5 lg:col-start-8">
+            What is collected, where it goes, how to delete it.
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="pb-[var(--section-gap-s)] pt-[var(--space-3xl)]">
+        <div className="container">
+          <div className="border-t-2 border-rule-ink">
+            {SECTIONS.map(([heading, body]) => (
+              <div
+                key={heading}
+                className="grid gap-x-8 gap-y-4 border-b border-rule py-10 lg:grid-cols-12"
+              >
+                <h2 className="text-title lg:col-span-4">
+                  <span className="title-body">{heading}</span>
+                </h2>
+                <div className="prose-body lg:col-span-7 lg:col-start-6">
+                  {body()}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <Link href="/disclaimer/" className="link mt-10">
+            What this work is and is not
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

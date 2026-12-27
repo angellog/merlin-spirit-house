@@ -1,294 +1,215 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cleanWhatsappNumber } from "@/lib/whatsapp";
+import { useEffect, useRef, useState } from "react";
+import Icon from "@/components/Icon";
+import GateTrigger from "@/components/gate/GateTrigger";
+import { services } from "@/lib/gate/knowledge";
 
-const serviceLinks = [
-  { href: "/love-spells", label: "Love Spells" },
-  { href: "/binding-spells", label: "Binding Spells" },
-  { href: "/voodoo-spells", label: "Voodoo Spells" },
-  { href: "/money-spells", label: "Money Spells" },
-  { href: "/protection-spells", label: "Protection Spells" },
-  { href: "/traditional-healing", label: "Traditional Healing" },
-  { href: "/spirit-blessings", label: "Spirit Blessings" },
-  { href: "/curse-removal", label: "Curse Removal" },
-];
+/**
+ * Nav: a banner over a bar that retracts on scroll (Hallmark `nav:` field).
+ *
+ * The banner carries the one thing a visitor needs before anything else — the
+ * first conversation costs nothing, and what hour it is where the practitioner
+ * is — and scrolls away. The bar stays.
+ */
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "#services", label: "Services", hasDropdown: true },
-  { href: "/about", label: "About" },
-  { href: "/testimonials", label: "Testimonials" },
-  { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
+const DESTINATIONS = [
+  { href: "/about/", label: "About" },
+  { href: "/pricing/", label: "Prices" },
+  { href: "/testimonials/", label: "Testimonials" },
+  { href: "/blog/", label: "Writing" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const whatsapp = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP || "";
-  const tagline = process.env.NEXT_PUBLIC_CLIENT_TAGLINE || "";
-  const brandName = "Merlin Spirit House";
+  // Both menus are stored as the path they were opened on, so a navigation
+  // closes them without an effect that sets state (React's cascading-render
+  // rule) and without a stale panel surviving a route change.
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const [servicesPath, setServicesPath] = useState<string | null>(null);
+  const menuOpen = menuPath === pathname;
+  const servicesOpen = servicesPath === pathname;
+  const setMenuOpen = (open: boolean) => setMenuPath(open ? pathname : null);
+  const setServicesOpen = (open: boolean) => setServicesPath(open ? pathname : null);
+  const [retracted, setRetracted] = useState(false);
+  const lastY = useRef(0);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
   useEffect(() => {
-    setMobileOpen(false);
-    setDropdownOpen(false);
-  }, [pathname]);
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        // Only retract once the banner has gone; above that the bar is still
+        // part of the page rather than chrome covering it.
+        setRetracted(y > 160 && y > lastY.current);
+        lastY.current = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
-  const handleDropdownEnter = () => {
-    if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
-    setDropdownOpen(true);
-  };
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onClick = (event: MouseEvent) => {
+      if (!servicesRef.current?.contains(event.target as Node)) {
+        setServicesPath(null);
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [servicesOpen]);
 
-  const handleDropdownLeave = () => {
-    dropdownTimeoutRef.current = setTimeout(() => setDropdownOpen(false), 150);
-  };
-
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(href + "/");
-  };
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-[9999] border-b border-white/5 bg-elevated backdrop-blur-md"
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="flex items-center gap-2 font-[family-name:var(--font-heading)] text-xl font-bold text-gold-primary"
-          >
-            <span>✦</span>
-            <span>{brandName}</span>
-          </Link>
-          {tagline && (
-            <span className="hidden text-[0.7rem] text-text-muted lg:inline">
-              {tagline}
-            </span>
-          )}
+    <>
+      <div className="border-b border-rule bg-paper-2">
+        <div className="container py-2">
+          <p className="text-sm text-ink-2">
+            The first conversation is free, and nothing is promised in it.
+          </p>
         </div>
-
-        <div className="hidden items-center gap-6 font-[family-name:var(--font-body)] text-[0.9rem] lg:flex">
-          {navLinks.map((link) =>
-            link.hasDropdown ? (
-              <div
-                key={link.href}
-                ref={dropdownRef}
-                className="relative"
-                onMouseEnter={handleDropdownEnter}
-                onMouseLeave={handleDropdownLeave}
-              >
-                <button
-                  type="button"
-                  className={`flex items-center gap-1 transition-colors hover:text-gold-primary ${
-                    pathname.startsWith("/love-spells") ||
-                    pathname.startsWith("/binding-spells") ||
-                    pathname.startsWith("/voodoo-spells") ||
-                    pathname.startsWith("/money-spells") ||
-                    pathname.startsWith("/protection-spells") ||
-                    pathname.startsWith("/traditional-healing") ||
-                    pathname.startsWith("/spirit-blessings") ||
-                    pathname.startsWith("/curse-removal")
-                      ? "text-gold-primary"
-                      : "text-text-secondary"
-                  }`}
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
-                >
-                  {link.label} <span className="text-xs">▾</span>
-                </button>
-                {dropdownOpen && (
-                  <div
-                    className="absolute left-0 top-full mt-2 w-56 rounded-lg border border-white/10 bg-elevated py-2 shadow-2xl"
-                    onMouseEnter={handleDropdownEnter}
-                    onMouseLeave={handleDropdownLeave}
-                  >
-                    {serviceLinks.map((svc) => (
-                      <Link
-                        key={svc.href}
-                        href={svc.href}
-                        className={`block px-4 py-2 text-[0.85rem] transition-colors hover:bg-white/5 hover:text-gold-primary ${
-                          isActive(svc.href)
-                            ? "text-gold-primary"
-                            : "text-text-secondary"
-                        }`}
-                        onClick={() => setDropdownOpen(false)}
-                      >
-                        {svc.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`transition-colors hover:text-gold-primary ${
-                  isActive(link.href)
-                    ? "text-gold-primary"
-                    : "text-text-secondary"
-                }`}
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-
-          <a
-            href={`https://wa.me/${cleanWhatsappNumber(whatsapp)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-whatsapp px-5 py-2 text-[0.85rem] font-semibold text-white transition-all hover:brightness-110"
-          >
-            WhatsApp Now
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary transition-colors hover:text-gold-primary lg:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          <svg
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            {mobileOpen ? (
-              <path d="M6 6l12 12M6 18L18 6" />
-            ) : (
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
       </div>
 
-      {mobileOpen && (
+      <nav
+        aria-label="Main"
+        className="sticky top-0 border-b-2 border-rule-ink bg-paper transition-transform duration-200 ease-out"
+        style={{
+          zIndex: "var(--z-sticky-nav)",
+          transform: retracted ? "translateY(-101%)" : "translateY(0)",
+        }}
+      >
+        <div className="container flex h-16 items-center justify-between gap-6">
+          <Link
+            href="/"
+            aria-label="Merlin Spirit House, home"
+            className="whitespace-nowrap font-display text-xl leading-none text-ink"
+          >
+            Merlin Spirit House
+          </Link>
+
+          <div className="hidden items-center gap-6 xl:flex">
+            <div ref={servicesRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                className="flex h-11 items-center gap-1 whitespace-nowrap text-sm font-medium text-ink"
+                onClick={() => setServicesOpen(!servicesOpen)}
+              >
+                The work
+                <Icon name="chevron-down" size={16} />
+              </button>
+              {servicesOpen ? (
+                <div className="absolute left-0 top-full mt-2 w-64 border border-rule-ink bg-paper py-2">
+                  {services.map((service) => (
+                    <Link
+                      key={service.path}
+                      href={service.path}
+                      className={`block px-4 py-2 text-sm transition-colors duration-150 hover:bg-paper-2 ${
+                        isActive(service.path) ? "font-medium text-accent" : "text-ink"
+                      }`}
+                    >
+                      {service.name}
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+
+            {DESTINATIONS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex h-11 items-center whitespace-nowrap text-sm transition-colors duration-150 hover:text-accent ${
+                  isActive(item.href) ? "font-medium text-accent" : "text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <GateTrigger source="nav" className="btn">
+              Start a conversation
+            </GateTrigger>
+          </div>
+
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center text-ink xl:hidden"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close the menu" : "Open the menu"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} size={24} />
+          </button>
+        </div>
+      </nav>
+
+      {menuOpen ? (
         <div
-          className="fixed inset-0 top-0 z-[10000] flex flex-col bg-deepnight lg:hidden"
+          className="fixed inset-0 overflow-y-auto bg-paper xl:hidden"
+          style={{ zIndex: "var(--z-modal)" }}
         >
-          <div className="flex h-16 items-center justify-between px-6">
-            <Link
-              href="/"
-              className="font-[family-name:var(--font-heading)] text-xl font-bold text-gold-primary"
-              onClick={() => setMobileOpen(false)}
-            >
-              ✦ {brandName}
+          <div className="container flex h-16 items-center justify-between border-b-2 border-rule-ink">
+            <Link href="/" className="font-display text-xl text-ink">
+              Merlin Spirit House
             </Link>
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary transition-colors hover:text-gold-primary"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close menu"
+              className="flex h-11 w-11 items-center justify-center text-ink"
+              aria-label="Close the menu"
+              onClick={() => setMenuOpen(false)}
             >
-              <svg
-                width="24"
-                height="24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M6 6l12 12M6 18L18 6" />
-              </svg>
+              <Icon name="close" size={24} />
             </button>
           </div>
 
-          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-6 py-4 font-[family-name:var(--font-body)] text-[1rem]">
-            {navLinks.map((link) =>
-              link.hasDropdown ? (
-                <div key={link.href}>
-                  <button
-                    type="button"
-                    className={`flex w-full items-center justify-between py-3 transition-colors hover:text-gold-primary ${
-                      pathname.startsWith("/love-spells") ||
-                      pathname.startsWith("/binding-spells") ||
-                      pathname.startsWith("/voodoo-spells") ||
-                      pathname.startsWith("/money-spells") ||
-                      pathname.startsWith("/protection-spells") ||
-                      pathname.startsWith("/traditional-healing") ||
-                      pathname.startsWith("/spirit-blessings") ||
-                      pathname.startsWith("/curse-removal")
-                        ? "text-gold-primary"
-                        : "text-text-secondary"
-                    }`}
-                    onClick={() => setDropdownOpen(!dropdownOpen)}
-                  >
-                    {link.label} <span className="text-xs">▾</span>
-                  </button>
-                  {dropdownOpen && (
-                    <div className="ml-4 flex flex-col gap-1 border-l border-white/10 pl-4">
-                      {serviceLinks.map((svc) => (
-                        <Link
-                          key={svc.href}
-                          href={svc.href}
-                          className={`py-2 text-[0.9rem] transition-colors hover:text-gold-primary ${
-                            isActive(svc.href)
-                              ? "text-gold-primary"
-                              : "text-text-secondary"
-                          }`}
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {svc.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`py-3 transition-colors hover:text-gold-primary ${
-                    isActive(link.href)
-                      ? "text-gold-primary"
-                      : "text-text-secondary"
-                  }`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
+          <div className="container py-6">
+            <h2 className="title-body mb-3 text-muted">The work</h2>
+            <ul className="mb-8 border-t border-rule">
+              {services.map((service) => (
+                <li key={service.path} className="border-b border-rule">
+                  <Link href={service.path} className="block py-3 text-ink">
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-            <div className="mt-4">
-              <a
-                href={`https://wa.me/${cleanWhatsappNumber(whatsapp)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-[0.95rem] font-semibold text-white transition-all hover:brightness-110"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-                WhatsApp Now
-              </a>
-            </div>
-          </nav>
+            <ul className="mb-8 border-t border-rule">
+              {DESTINATIONS.map((item) => (
+                <li key={item.href} className="border-b border-rule">
+                  <Link href={item.href} className="block py-3 text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <GateTrigger source="nav" className="btn w-full">
+              Start a conversation
+            </GateTrigger>
+          </div>
         </div>
-      )}
-    </nav>
+      ) : null}
+    </>
   );
 }

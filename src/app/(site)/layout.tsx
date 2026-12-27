@@ -1,12 +1,9 @@
 import ConditionalSanityLive from "@/components/ConditionalSanityLive";
-import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import MobileStickyBar from "@/components/MobileStickyBar";
-import JivochatProvider from "@/components/JivochatProvider";
 import Analytics from "@/components/Analytics";
 import ConversionTracking from "@/components/ConversionTracking";
+import GateRoot from "@/components/gate/GateRoot";
 
 export default function SiteLayout({
   children,
@@ -14,18 +11,19 @@ export default function SiteLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex flex-col min-h-full">
-      <Analytics />
-      <ConversionTracking />
-      <AnnouncementBar />
-      <Navbar />
-      <div className="h-16" /> {/* Spacer for fixed Navbar */}
-      <main className="flex-1">{children}</main>
-      <Footer />
-      <WhatsAppFloat />
-      <MobileStickyBar />
-      <JivochatProvider />
-      <ConditionalSanityLive />
-    </div>
+    <GateRoot>
+      <div className="flex min-h-screen flex-col">
+        <Analytics />
+        <ConversionTracking />
+        <Navbar />
+        {/*
+          The dock sits over the foot of the page on a phone, so the last
+          section needs room to clear it.
+        */}
+        <main className="flex-1 pb-20 xl:pb-0">{children}</main>
+        <Footer />
+        <ConditionalSanityLive />
+      </div>
+    </GateRoot>
   );
 }

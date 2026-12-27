@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored tooling: the Hallmark design skill ships its own scripts and
+    // is upgraded by replacing the folder, so this project does not lint it.
+    ".claude/**",
+    ".hallmark/**",
   ]),
 ]);
 

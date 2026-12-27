@@ -2,29 +2,25 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[60vh] items-center">
-      <div className="mx-auto max-w-lg px-6 text-center">
-        <span className="text-6xl">✦</span>
-        <h1 className="mt-6 font-[family-name:var(--font-heading)] text-4xl font-bold text-gold-primary">
-          Lost Your Way?
-        </h1>
-        <p className="mt-4 font-[family-name:var(--font-serif)] italic text-lg text-text-secondary">
-          This page doesn&apos;t exist. Sometimes the spirits lead us somewhere
-          unexpected — let&apos;s get you back on the path.
-        </p>
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Link
-            href="/"
-            className="inline-flex h-12 items-center justify-center rounded bg-gradient-to-r from-gold-primary to-gold-light px-8 text-sm font-[family-name:var(--font-heading)] font-semibold uppercase tracking-wider text-[#0A0A12] transition-all hover:shadow-[0_0_35px_rgba(201,168,76,0.6)]"
-          >
-            Return Home
-          </Link>
-          <Link
-            href="/consultation"
-            className="inline-flex h-12 items-center justify-center rounded-full border border-gold-dim px-8 text-sm font-semibold text-text-primary transition-all hover:border-gold-primary hover:text-gold-primary"
-          >
-            Get Help Now
-          </Link>
+    <section
+      className="flex items-center bg-paper py-[var(--section-gap-s)]"
+      style={{ minHeight: "100svh" }}
+    >
+      <div className="container grid gap-x-8 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="num mb-6 text-sm text-muted">404</p>
+          <h1 className="mb-5">That page is not here</h1>
+          <p className="lead mb-8">
+            It may have been renamed, or the link may be wrong.
+          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/" className="btn">
+              Back to the start
+            </Link>
+            <Link href="/pricing/" className="link">
+              What the work costs
+            </Link>
+          </div>
         </div>
       </div>
     </section>

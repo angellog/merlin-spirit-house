@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,23 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cPanel deploy bundle (build artifact; exceeds GitHub file size limit)
+dist-cpanel.zip
+
+# Hallmark ships its own .hallmark/.gitignore, which already excludes the
+# 23MB of run artefacts (screenshots, before.json, compare.html) and keeps
+# log.json, the rotation record the next build reads. Both of those files
+# are tracked so a fresh clone inherits the rules.
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Written by next-sitemap on every build (see next-sitemap.config.js).
+# Tracking them only produces a lastmod diff on each build; the deploy
+# packaging copies public/ after the build, so the host always gets fresh ones.
+/public/robots.txt
+/public/sitemap.xml
+/public/sitemap-*.xml

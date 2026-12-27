@@ -97,10 +97,6 @@ async function main() {
         },
         disclaimerText:
           "Spiritual services are offered for guidance and spiritual balance. Results may vary. No specific outcome is guaranteed.",
-        jivoWidgetId: "",
-        jivoProactiveMessage:
-          "Whatever you're going through, you don't have to face it alone. Chat now — it's free and confidential.",
-        jivoEnabled: true,
       },
     },
   ])
